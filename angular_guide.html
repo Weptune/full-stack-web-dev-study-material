@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular & TypeScript — Complete Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161d;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --accent: #4f9eff;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --accent4: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --code-bg: #0a0c12;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR */
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 0;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 20px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .nav-item {
+    display: block;
+    padding: 8px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(79,158,255,0.06);
+  }
+
+  .nav-section {
+    padding: 14px 20px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #334155;
+    font-weight: 700;
+  }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    max-width: 900px;
+    padding: 48px 52px;
+    overflow-x: hidden;
+  }
+
+  .page-header {
+    margin-bottom: 56px;
+  }
+
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-header p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* CONCEPT SECTIONS */
+  .topic-section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topic-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .topic-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .concept-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .concept-card p {
+    color: #94a3b8;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .concept-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .concept-card ul li {
+    color: #94a3b8;
+    font-size: 14px;
+    padding: 4px 0 4px 16px;
+    position: relative;
+  }
+
+  .concept-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* CODE BLOCKS */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .kw { color: #a78bfa; }
+  .str { color: #34d399; }
+  .type { color: #60a5fa; }
+  .fn { color: #f9a825; }
+  .cm { color: #475569; font-style: italic; }
+  .num { color: #f87171; }
+  .dec { color: #fb7185; }
+  .tag { color: #38bdf8; }
+  .attr { color: #a78bfa; }
+
+  /* EXAM QUESTIONS */
+  .exam-block {
+    margin-top: 28px;
+    border-left: 3px solid var(--accent2);
+    padding-left: 20px;
+  }
+
+  .exam-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .question {
+    background: rgba(167,139,250,0.06);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .answer-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: all 0.15s;
+    margin-bottom: 12px;
+  }
+
+  .answer-toggle:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  .answer {
+    display: none;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 12px;
+  }
+
+  .answer.visible { display: block; }
+
+  .answer p {
+    color: #94a3b8;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+
+  .answer strong { color: var(--accent3); }
+
+  /* COMPARISON TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: #94a3b8;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 100px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .badge-blue { background: rgba(79,158,255,0.15); color: var(--accent); }
+  .badge-purple { background: rgba(167,139,250,0.15); color: var(--accent2); }
+  .badge-green { background: rgba(52,211,153,0.15); color: var(--accent3); }
+  .badge-red { background: rgba(248,113,113,0.15); color: var(--accent4); }
+
+  .callout {
+    background: rgba(79,158,255,0.07);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+
+  .callout strong { color: var(--accent); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">Angular Exam Guide</div>
+
+  <div class="nav-section">TypeScript</div>
+  <a class="nav-item" href="#ts-basics">1. TypeScript Basics</a>
+  <a class="nav-item" href="#ts-types">2. Data Types</a>
+  <a class="nav-item" href="#ts-functions">3. Functions</a>
+  <a class="nav-item" href="#ts-interfaces">4. Interfaces & Classes</a>
+  <a class="nav-item" href="#ts-generics">5. Generics</a>
+
+  <div class="nav-section">Angular Core</div>
+  <a class="nav-item" href="#ng-intro">6. Angular Introduction</a>
+  <a class="nav-item" href="#ng-architecture">7. Architecture & MVC</a>
+  <a class="nav-item" href="#ng-components">8. Components</a>
+  <a class="nav-item" href="#ng-modules">9. Modules</a>
+  <a class="nav-item" href="#ng-directives">10. Structural Directives</a>
+  <a class="nav-item" href="#ng-databinding">11. Data Binding</a>
+
+  <div class="nav-section">Advanced</div>
+  <a class="nav-item" href="#ng-rxjs">12. RxJS & Observables</a>
+  <a class="nav-item" href="#ng-router">13. Angular Router</a>
+  <a class="nav-item" href="#ng-http">14. HttpClient</a>
+  <a class="nav-item" href="#ng-forms">15. Forms</a>
+  <a class="nav-item" href="#ng-material">16. Angular Material</a>
+  <a class="nav-item" href="#ng-animations">17. Animations</a>
+  <a class="nav-item" href="#ng-testing">18. Testing</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <div class="page-header">
+    <h1>Front-End JavaScript Frameworks with Angular</h1>
+    <p>Complete concept-by-concept exam preparation — every topic explained with solved exam questions</p>
+  </div>
+
+  <!-- ===================== TOPIC 1 ===================== -->
+  <section class="topic-section" id="ts-basics">
+    <div class="topic-header">
+      <div class="topic-num">1</div>
+      <h2>TypeScript — What It Is & Why It Matters</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Core Definition</h3>
+      <p>TypeScript is a <strong>superset of JavaScript</strong> developed and maintained by Microsoft. Being a superset means every valid JavaScript file is also valid TypeScript — TypeScript simply adds more features on top.</p>
+      <p>The most important addition is <strong>static typing</strong>: you declare the type of variables, function parameters, and return values at the time of writing code. Errors are then caught at <strong>compile time</strong> (before the code runs) rather than at runtime (when users encounter bugs).</p>
+      <p>TypeScript cannot run directly in browsers. It must first be <strong>transpiled</strong> (converted) to JavaScript using the TypeScript compiler (tsc). This means the developer writes TypeScript, the compiler produces JavaScript, and the browser runs that JavaScript.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Key Features</h3>
+      <ul>
+        <li><strong>Static Typing</strong> — declare types explicitly; compiler catches mismatches</li>
+        <li><strong>IDE Support & Tooling</strong> — better autocompletion, refactoring, inline documentation</li>
+        <li><strong>ES6+ Compatibility</strong> — works with modern JS features (arrow functions, destructuring, etc.)</li>
+        <li><strong>Interfaces & Types</strong> — define contracts for object shapes</li>
+        <li><strong>Code Readability</strong> — self-documenting code; types serve as inline documentation</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Install & Compile Commands</h3>
+      <pre><span class="cm">// Step 1: Install TypeScript globally via npm</span>
+<span class="kw">npm</span> install typescript
+
+<span class="cm">// Step 2: Compile a .ts file to .js</span>
+<span class="kw">npx</span> tsc demo.ts
+
+<span class="cm">// Step 3: Run the compiled JavaScript</span>
+<span class="kw">node</span> demo.js</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. "TypeScript is a superset of JavaScript" — explain precisely what this means and what practical advantage it provides over plain JavaScript during development.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>Being a superset means TypeScript includes all of JavaScript's features and adds additional capabilities on top — specifically static typing, interfaces, generics, and decorators. Any valid JavaScript code is also valid TypeScript code, so existing JS codebases can be migrated incrementally.</p>
+          <p>The main practical advantage is <strong>compile-time error detection</strong>. In JavaScript, a type mismatch (e.g., passing a string where a number was expected) only fails at runtime — potentially in production. TypeScript catches these the moment you write them, acting like a continuous code review tool. This reduces bugs, improves maintainability, and makes large-scale team projects much safer.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Describe the compilation pipeline for a TypeScript-based Angular application. What is the role of transpilation, and why can't TypeScript run directly in a browser?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>The pipeline is: <strong>TypeScript source (.ts) → TypeScript Compiler (tsc) → JavaScript (.js) → Browser execution</strong>.</p>
+          <p>Browsers implement the ECMAScript standard, which only defines JavaScript. TypeScript's type annotations, interfaces, decorators, and generics are not part of ECMAScript and are therefore not understood by any browser's JavaScript engine. Transpilation strips all TypeScript-specific syntax and outputs standard JavaScript that any browser can run. In Angular, this happens automatically via the Angular CLI during <code>ng serve</code> or <code>ng build</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 2 ===================== -->
+  <section class="topic-section" id="ts-types">
+    <div class="topic-header">
+      <div class="topic-num">2</div>
+      <h2>TypeScript Data Types</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Primitive Types</h3>
+      <p>TypeScript shares JavaScript's primitive types: <code>number</code>, <code>string</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>symbol</code>, and <code>bigint</code>.</p>
+      <pre><span class="kw">let</span> userName: <span class="type">string</span> = <span class="str">"Shanmukh"</span>;
+<span class="kw">let</span> userAge: <span class="type">number</span> = <span class="num">30</span>;
+<span class="kw">let</span> isActive: <span class="type">boolean</span> = <span class="kw">true</span>;</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Special Types</h3>
+      <ul>
+        <li><strong>any</strong> — disables type checking entirely. Use sparingly; it defeats the purpose of TypeScript.</li>
+        <li><strong>void</strong> — used as the return type for functions that don't return a value.</li>
+        <li><strong>never</strong> — used for functions that <em>never</em> return (throw an error, or run an infinite loop).</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Composite Types</h3>
+      <pre><span class="cm">// Union type: accepts string OR number</span>
+<span class="kw">let</span> id: <span class="type">string</span> | <span class="type">number</span>;
+
+<span class="cm">// Array (two notations — identical meaning)</span>
+<span class="kw">let</span> scores: <span class="type">number</span>[] = [<span class="num">90</span>, <span class="num">85</span>, <span class="num">92</span>];
+<span class="kw">let</span> names: <span class="type">Array</span>&lt;<span class="type">string</span>&gt; = [<span class="str">"Alice"</span>, <span class="str">"Bob"</span>];
+
+<span class="cm">// Tuple: fixed-length, fixed-type ordered array</span>
+<span class="kw">let</span> user: [<span class="type">string</span>, <span class="type">number</span>] = [<span class="str">"John"</span>, <span class="num">25</span>];
+
+<span class="cm">// Enum: named set of numeric constants</span>
+<span class="kw">enum</span> <span class="type">Status</span> { Active, Inactive, Pending }
+<span class="kw">let</span> userStatus: <span class="type">Status</span> = <span class="type">Status</span>.Active; <span class="cm">// = 0</span>
+
+<span class="cm">// Object type (using type alias)</span>
+<span class="kw">type</span> <span class="type">Book</span> = {
+  title: <span class="type">string</span>;
+  author: <span class="type">string</span>;
+  year: <span class="type">number</span>;
+  language?: <span class="type">string</span>; <span class="cm">// optional property</span>
+  <span class="kw">readonly</span> x: <span class="type">number</span>; <span class="cm">// cannot be changed after init</span>
+};</pre>
+    </div>
+
+    <div class="callout">
+      <strong>Exam tip:</strong> Know the difference between <code>void</code> and <code>never</code>. A <code>void</code> function executes and returns <code>undefined</code>. A <code>never</code> function <em>never</em> finishes executing normally — it either throws or loops forever.
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Differentiate between a Tuple and an Array in TypeScript. When would you use a Tuple over a regular array? Write a code example showing both.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>An <strong>Array</strong> is a dynamic collection of elements all of the same type. Its length can change and all elements share one type declaration.</p>
+          <p>A <strong>Tuple</strong> is a fixed-length array where each position has a specific, potentially different type. It is used when you know exactly how many values you have and what type each one is.</p>
+          <pre><span class="cm">// Array: all elements are numbers, any length</span>
+<span class="kw">let</span> scores: <span class="type">number</span>[] = [<span class="num">90</span>, <span class="num">85</span>, <span class="num">77</span>];
+
+<span class="cm">// Tuple: exactly 2 elements — first string, then number</span>
+<span class="kw">let</span> person: [<span class="type">string</span>, <span class="type">number</span>] = [<span class="str">"Alice"</span>, <span class="num">30</span>];
+<span class="cm">// person[0] is always string, person[1] is always number</span>
+<span class="cm">// person[2] = "extra" → compile error: out of bounds</span></pre>
+          <p><strong>Use a Tuple</strong> when representing a known structure like a CSV row, a key-value pair, or the return of a function with multiple typed values (e.g., <code>[boolean, string]</code> for success/message).</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Explain TypeScript Enums with a practical example. What numeric values do enum members get by default, and how can you override them?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>An Enum defines a set of named constants. By default, members are assigned <strong>auto-incrementing integers starting from 0</strong>.</p>
+          <pre><span class="kw">enum</span> <span class="type">Direction</span> { North, South, East, West }
+<span class="cm">// North=0, South=1, East=2, West=3</span>
+
+<span class="cm">// Override starting value:</span>
+<span class="kw">enum</span> <span class="type">HttpStatus</span> { OK = <span class="num">200</span>, NotFound = <span class="num">404</span>, ServerError = <span class="num">500</span> }
+
+<span class="cm">// String enums (more readable in logs/debugging):</span>
+<span class="kw">enum</span> <span class="type">Role</span> { Admin = <span class="str">"ADMIN"</span>, User = <span class="str">"USER"</span>, Guest = <span class="str">"GUEST"</span> }</pre>
+          <p>Enums improve readability and prevent magic numbers. Instead of using <code>if (status === 2)</code> you write <code>if (status === Status.Pending)</code>.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q3. What is the difference between the <code>any</code> type, the <code>void</code> type, and the <code>never</code> type in TypeScript? Give a concrete example of when each is appropriately used.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// any — opts out of type checking entirely</span>
+<span class="kw">let</span> data: <span class="type">any</span> = fetchFromAPI(); <span class="cm">// acceptable when shape is truly unknown</span>
+
+<span class="cm">// void — function runs but returns nothing</span>
+<span class="kw">function</span> <span class="fn">logMessage</span>(msg: <span class="type">string</span>): <span class="type">void</span> {
+  console.log(msg);
+  <span class="cm">// no return statement needed</span>
+}
+
+<span class="cm">// never — function CANNOT finish normally</span>
+<span class="kw">function</span> <span class="fn">throwError</span>(message: <span class="type">string</span>): <span class="type">never</span> {
+  <span class="kw">throw new</span> <span class="fn">Error</span>(message); <span class="cm">// always throws, never returns</span>
+}</pre>
+          <p>Key distinction: <code>void</code> means "returns undefined"; <code>never</code> means "never reaches a return point at all." The TypeScript compiler ensures <code>never</code>-typed functions truly never return.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 3 ===================== -->
+  <section class="topic-section" id="ts-functions">
+    <div class="topic-header">
+      <div class="topic-num">3</div>
+      <h2>TypeScript Functions</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Function Syntax & Optional/Default Parameters</h3>
+      <pre><span class="cm">// Basic function with typed parameters and return type</span>
+<span class="kw">function</span> <span class="fn">add</span>(a: <span class="type">number</span>, b: <span class="type">number</span>): <span class="type">number</span> {
+  <span class="kw">return</span> a + b;
+}
+
+<span class="cm">// Default parameter: used if caller omits the argument</span>
+<span class="cm">// Optional parameter (?): may or may not be provided</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name: <span class="type">string</span> = <span class="str">"Guest"</span>, greeting?: <span class="type">string</span>): <span class="type">string</span> {
+  <span class="kw">if</span> (greeting) {
+    <span class="kw">return</span> <span class="str">`${greeting}, ${name}!`</span>;
+  }
+  <span class="kw">return</span> <span class="str">`Hello, ${name}!`</span>;
+}
+greet(<span class="str">"John"</span>);      <span class="cm">// → "Hello, John!"</span>
+greet();           <span class="cm">// → "Hello, Guest!"  (default kicks in)</span>
+greet(<span class="str">"Sam"</span>, <span class="str">"Hi"</span>); <span class="cm">// → "Hi, Sam!"</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Function Types (Type Aliases for Functions)</h3>
+      <p>You can define a type that describes the signature of a function. This is useful when passing functions as arguments or storing them in variables.</p>
+      <pre><span class="kw">type</span> <span class="type">MathOperation</span> = (a: <span class="type">number</span>, b: <span class="type">number</span>) => <span class="type">number</span>;
+
+<span class="kw">const</span> add: <span class="type">MathOperation</span> = (a, b) => a + b;
+<span class="kw">const</span> subtract: <span class="type">MathOperation</span> = (a, b) => a - b;
+<span class="cm">// TypeScript knows add and subtract must accept two numbers and return a number</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Function Overloads</h3>
+      <p>Overloads let a single function accept different parameter types and behave differently based on what it receives. You declare multiple signatures first, then write one implementation that handles all cases.</p>
+      <pre><span class="cm">// Overload signatures (declaration only)</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name: <span class="type">string</span>): <span class="type">string</span>;
+<span class="kw">function</span> <span class="fn">greet</span>(age: <span class="type">number</span>): <span class="type">string</span>;
+
+<span class="cm">// Single implementation that handles both</span>
+<span class="kw">function</span> <span class="fn">greet</span>(param: <span class="type">string</span> | <span class="type">number</span>): <span class="type">string</span> {
+  <span class="kw">if</span> (<span class="kw">typeof</span> param === <span class="str">"string"</span>) {
+    <span class="kw">return</span> <span class="str">`Hello, ${param}!`</span>;
+  } <span class="kw">else</span> {
+    <span class="kw">return</span> <span class="str">`Hello, age ${param}!`</span>;
+  }
+}</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Arrow Functions & <code>this</code> Context</h3>
+      <p>Arrow functions provide concise syntax. Unlike regular functions, they do <strong>not</strong> have their own <code>this</code> — they inherit <code>this</code> from the surrounding lexical scope. This is especially important in Angular when using callbacks inside class methods.</p>
+      <pre><span class="cm">// Arrow function</span>
+<span class="kw">const</span> multiply = (a: <span class="type">number</span>, b: <span class="type">number</span>): <span class="type">number</span> => a * b;
+
+<span class="cm">// Regular function has its own 'this' (refers to object)</span>
+<span class="kw">const</span> person = {
+  name: <span class="str">"Alice"</span>,
+  greet: <span class="kw">function</span>() {
+    console.log(<span class="str">`Hello, ${<span class="kw">this</span>.name}!`</span>); <span class="cm">// 'this' = person</span>
+  }
+};
+
+<span class="cm">// Arrow function in class: 'this' refers to the class instance</span>
+<span class="kw">class</span> <span class="type">Timer</span> {
+  seconds = <span class="num">0</span>;
+  start() {
+    setInterval(() => {
+      <span class="kw">this</span>.seconds++; <span class="cm">// arrow fn: 'this' is the Timer instance</span>
+    }, <span class="num">1000</span>);
+  }
+}</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Write a TypeScript function <code>formatData</code> that is overloaded: when called with a <code>number</code>, it returns that number formatted with a currency symbol (e.g., "₹1500"); when called with a <code>Date</code>, it returns the date as a "DD/MM/YYYY" string. Show the full overload declarations and implementation.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// Overload declarations</span>
+<span class="kw">function</span> <span class="fn">formatData</span>(value: <span class="type">number</span>): <span class="type">string</span>;
+<span class="kw">function</span> <span class="fn">formatData</span>(value: <span class="type">Date</span>): <span class="type">string</span>;
+
+<span class="cm">// Single implementation handles both</span>
+<span class="kw">function</span> <span class="fn">formatData</span>(value: <span class="type">number</span> | <span class="type">Date</span>): <span class="type">string</span> {
+  <span class="kw">if</span> (<span class="kw">typeof</span> value === <span class="str">"number"</span>) {
+    <span class="kw">return</span> <span class="str">`₹${value}`</span>;
+  } <span class="kw">else</span> {
+    <span class="kw">const</span> d = value.getDate().toString().padStart(<span class="num">2</span>, <span class="str">'0'</span>);
+    <span class="kw">const</span> m = (value.getMonth() + <span class="num">1</span>).toString().padStart(<span class="num">2</span>, <span class="str">'0'</span>);
+    <span class="kw">const</span> y = value.getFullYear();
+    <span class="kw">return</span> <span class="str">`${d}/${m}/${y}`</span>;
+  }
+}
+
+console.log(<span class="fn">formatData</span>(<span class="num">1500</span>));          <span class="cm">// "₹1500"</span>
+console.log(<span class="fn">formatData</span>(<span class="kw">new</span> <span class="fn">Date</span>(<span class="str">"2025-01-15"</span>))); <span class="cm">// "15/01/2025"</span></pre>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Explain the difference between an optional parameter and a default parameter in TypeScript. Can a function have both? Demonstrate with code, and explain what happens if the caller passes <code>undefined</code> explicitly for a default parameter.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>An <strong>optional parameter</strong> (<code>param?: type</code>) may or may not be provided. Inside the function, its value is either the provided value or <code>undefined</code>.</p>
+          <p>A <strong>default parameter</strong> (<code>param: type = default</code>) uses the default value when the argument is <em>omitted or explicitly passed as <code>undefined</code></em>.</p>
+          <pre><span class="kw">function</span> <span class="fn">createUser</span>(
+  name: <span class="type">string</span>,
+  role: <span class="type">string</span> = <span class="str">"viewer"</span>,  <span class="cm">// default parameter</span>
+  email?: <span class="type">string</span>             <span class="cm">// optional parameter</span>
+): <span class="type">string</span> {
+  <span class="kw">const</span> emailPart = email ? <span class="str">`, email: ${email}`</span> : <span class="str">""</span>;
+  <span class="kw">return</span> <span class="str">`User: ${name}, role: ${role}${emailPart}`</span>;
+}
+
+createUser(<span class="str">"Alice"</span>);                      <span class="cm">// "User: Alice, role: viewer"</span>
+createUser(<span class="str">"Bob"</span>, <span class="str">"admin"</span>);             <span class="cm">// "User: Bob, role: admin"</span>
+createUser(<span class="str">"Carol"</span>, <span class="kw">undefined</span>, <span class="str">"c@x.com"</span>); <span class="cm">// role → "viewer" (default kicks in!)</span></pre>
+          <p>Passing <code>undefined</code> explicitly for a default parameter triggers the default value — this is a subtle but exam-worthy behaviour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 4 ===================== -->
+  <section class="topic-section" id="ts-interfaces">
+    <div class="topic-header">
+      <div class="topic-num">4</div>
+      <h2>Interfaces, Classes & Inheritance</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Interfaces</h3>
+      <p>An interface defines a <strong>contract</strong> — a description of what properties and methods an object must have. Unlike a <code>type</code> alias, interfaces are specifically designed for object shapes and support declaration merging.</p>
+      <pre><span class="kw">interface</span> <span class="type">User</span> {
+  id: <span class="type">number</span>;
+  name: <span class="type">string</span>;
+  email: <span class="type">string</span>;
+  display(): <span class="type">void</span>; <span class="cm">// method signature (no body here)</span>
+}
+
+<span class="cm">// An object must satisfy all required properties</span>
+<span class="kw">let</span> newUser: <span class="type">User</span> = {
+  id: <span class="num">1</span>,
+  name: <span class="str">"Alice"</span>,
+  email: <span class="str">"alice@example.com"</span>,
+  display() { console.log(<span class="kw">this</span>.name); }
+};</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Classes & Access Modifiers</h3>
+      <p>TypeScript adds three access modifiers to class members:</p>
+      <ul>
+        <li><strong>public</strong> — accessible from anywhere (default)</li>
+        <li><strong>protected</strong> — accessible within the class and its subclasses only</li>
+        <li><strong>private</strong> — accessible only within the class itself</li>
+      </ul>
+      <pre><span class="kw">class</span> <span class="type">Person</span> {
+  <span class="kw">public</span> name: <span class="type">string</span>;
+  <span class="kw">protected</span> age: <span class="type">number</span>;
+  <span class="kw">private</span> jobTitle: <span class="type">string</span>;
+
+  constructor(name: <span class="type">string</span>, age: <span class="type">number</span>, jobTitle: <span class="type">string</span>) {
+    <span class="kw">this</span>.name = name;
+    <span class="kw">this</span>.age = age;
+    <span class="kw">this</span>.jobTitle = jobTitle;
+  }
+
+  getDetails(): <span class="type">string</span> {
+    <span class="kw">return</span> <span class="str">`${<span class="kw">this</span>.name} is ${<span class="kw">this</span>.age} years old.`</span>;
+  }
+}
+
+<span class="kw">class</span> <span class="type">Employee</span> <span class="kw">extends</span> <span class="type">Person</span> {
+  constructor(name: <span class="type">string</span>, age: <span class="type">number</span>, <span class="kw">public</span> department: <span class="type">string</span>) {
+    <span class="kw">super</span>(name, age); <span class="cm">// must call parent constructor</span>
+    <span class="cm">// this.age is accessible (protected)</span>
+    <span class="cm">// this.jobTitle is NOT accessible (private)</span>
+  }
+}
+
+<span class="kw">let</span> emp = <span class="kw">new</span> <span class="type">Employee</span>(<span class="str">"John"</span>, <span class="num">35</span>, <span class="str">"Engineering"</span>);
+console.log(emp.getDetails()); <span class="cm">// inherited method → "John is 35 years old."</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Static Members</h3>
+      <p>Static members belong to the <strong>class itself</strong>, not to any instance. You access them using the class name, never via an object instance.</p>
+      <pre><span class="kw">class</span> <span class="type">MathUtils</span> {
+  <span class="kw">static</span> PI: <span class="type">number</span> = <span class="num">3.14</span>;
+
+  <span class="kw">static</span> multiply(a: <span class="type">number</span>, b: <span class="type">number</span>): <span class="type">number</span> {
+    <span class="kw">return</span> a * b;
+  }
+}
+
+console.log(<span class="type">MathUtils</span>.PI);              <span class="cm">// 3.14 (no instance needed)</span>
+console.log(<span class="type">MathUtils</span>.multiply(<span class="num">2</span>, <span class="num">3</span>));   <span class="cm">// 6</span></pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Explain the difference between <code>interface</code> and <code>type</code> in TypeScript. Design an interface <code>Vehicle</code> with properties and a method, then create a class <code>Car</code> that implements it. What keyword is used and what obligation does it create?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>Both <code>interface</code> and <code>type</code> can describe object shapes. Key differences: interfaces support <strong>declaration merging</strong> (you can reopen and extend an interface), while type aliases cannot be reopened. Types can describe primitives, unions, and tuples directly; interfaces are specifically for object/class shapes.</p>
+          <pre><span class="kw">interface</span> <span class="type">Vehicle</span> {
+  brand: <span class="type">string</span>;
+  speed: <span class="type">number</span>;
+  describe(): <span class="type">string</span>;
+}
+
+<span class="kw">class</span> <span class="type">Car</span> <span class="kw">implements</span> <span class="type">Vehicle</span> {
+  constructor(<span class="kw">public</span> brand: <span class="type">string</span>, <span class="kw">public</span> speed: <span class="type">number</span>) {}
+
+  describe(): <span class="type">string</span> {
+    <span class="kw">return</span> <span class="str">`${<span class="kw">this</span>.brand} travels at ${<span class="kw">this</span>.speed} km/h`</span>;
+  }
+}
+
+<span class="kw">const</span> myCar = <span class="kw">new</span> <span class="type">Car</span>(<span class="str">"Toyota"</span>, <span class="num">120</span>);
+console.log(myCar.describe()); <span class="cm">// "Toyota travels at 120 km/h"</span></pre>
+          <p>The <code>implements</code> keyword creates a <strong>compile-time obligation</strong>: the class <em>must</em> provide all properties and methods declared in the interface, or TypeScript throws a compile error.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. In TypeScript class inheritance, what is the role of <code>super()</code>? What happens if you omit it in a subclass constructor? Also, explain why a subclass cannot directly access a <code>private</code> member of the parent, but can access a <code>protected</code> one.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><code>super()</code> calls the parent class's constructor. In TypeScript (and JavaScript), if a subclass defines a constructor, it <strong>must</strong> call <code>super()</code> before accessing <code>this</code>. Omitting it results in a compile error: "Constructors for derived classes must contain a 'super' call."</p>
+          <p>Access modifier differences:</p>
+          <ul style="color:#94a3b8; font-size:13.5px; padding-left:16px; list-style:disc; margin-top:8px;">
+            <li><code>private</code> members exist only within the class that defines them. Even subclasses cannot see them — they are hidden even from inheritance.</li>
+            <li><code>protected</code> members are hidden from outside code but visible within the class and all of its subclasses — they are designed for inheritance scenarios.</li>
+          </ul>
+          <pre><span class="kw">class</span> <span class="type">Animal</span> {
+  <span class="kw">private</span> dna: <span class="type">string</span> = <span class="str">"secret"</span>;
+  <span class="kw">protected</span> sound: <span class="type">string</span> = <span class="str">"..."</span>;
+}
+
+<span class="kw">class</span> <span class="type">Dog</span> <span class="kw">extends</span> <span class="type">Animal</span> {
+  bark() {
+    console.log(<span class="kw">this</span>.sound); <span class="cm">// ✅ protected: accessible</span>
+    console.log(<span class="kw">this</span>.dna);   <span class="cm">// ❌ private: compile ERROR</span>
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 5 ===================== -->
+  <section class="topic-section" id="ts-generics">
+    <div class="topic-header">
+      <div class="topic-num">5</div>
+      <h2>Generics & TypeScript in Angular (Decorators)</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Generics</h3>
+      <p>Generics allow you to write reusable code that works with <strong>any type</strong>, while still preserving type safety. The type parameter (commonly <code>T</code>) acts as a placeholder that gets filled in at the call site.</p>
+      <pre><span class="cm">// Without generics: loses type info</span>
+<span class="kw">function</span> <span class="fn">identity</span>(arg: <span class="type">any</span>): <span class="type">any</span> { <span class="kw">return</span> arg; }
+
+<span class="cm">// With generics: type is preserved</span>
+<span class="kw">function</span> <span class="fn">identity</span>&lt;T&gt;(arg: T): T { <span class="kw">return</span> arg; }
+
+identity&lt;<span class="type">string</span>&gt;(<span class="str">"Hello"</span>); <span class="cm">// return type is string</span>
+identity&lt;<span class="type">number</span>&gt;(<span class="num">42</span>);     <span class="cm">// return type is number</span>
+
+<span class="cm">// Generic with arrays</span>
+<span class="kw">function</span> <span class="fn">getFirst</span>&lt;T&gt;(arr: T[]): T {
+  <span class="kw">return</span> arr[<span class="num">0</span>];
+}
+getFirst([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]);         <span class="cm">// returns number</span>
+getFirst([<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>]);   <span class="cm">// returns string</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Angular Decorators (TypeScript Metadata)</h3>
+      <p>Decorators are a TypeScript feature used heavily in Angular. They attach <strong>metadata</strong> to classes, making Angular aware of what a class is and how it should behave.</p>
+      <table>
+        <tr><th>Decorator</th><th>Purpose</th></tr>
+        <tr><td><code>@Component</code></td><td>Marks a class as a UI component; provides selector, template, styles</td></tr>
+        <tr><td><code>@Injectable</code></td><td>Marks a class as a service that can be injected</td></tr>
+        <tr><td><code>@NgModule</code></td><td>Marks a class as an Angular module</td></tr>
+        <tr><td><code>@Input</code></td><td>Marks a property to receive data from a parent component</td></tr>
+        <tr><td><code>@Output</code></td><td>Marks an EventEmitter to send data to the parent component</td></tr>
+      </table>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Write a generic TypeScript function <code>wrapInArray</code> that takes any single value and returns it wrapped in an array. Demonstrate calling it with a <code>string</code>, a <code>number</code>, and a custom object type. Explain why using a generic is better than using <code>any[]</code> as the return type.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">function</span> <span class="fn">wrapInArray</span>&lt;T&gt;(value: T): T[] {
+  <span class="kw">return</span> [value];
+}
+
+<span class="kw">const</span> strArr = <span class="fn">wrapInArray</span>&lt;<span class="type">string</span>&gt;(<span class="str">"hello"</span>);  <span class="cm">// string[]</span>
+<span class="kw">const</span> numArr = <span class="fn">wrapInArray</span>&lt;<span class="type">number</span>&gt;(<span class="num">42</span>);      <span class="cm">// number[]</span>
+
+<span class="kw">type</span> <span class="type">Point</span> = { x: <span class="type">number</span>; y: <span class="type">number</span> };
+<span class="kw">const</span> ptArr = <span class="fn">wrapInArray</span>&lt;<span class="type">Point</span>&gt;({ x: <span class="num">1</span>, y: <span class="num">2</span> }); <span class="cm">// Point[]</span>
+
+<span class="cm">// strArr[0].toUpperCase() — TypeScript KNOWS it's a string ✅
+// numArr[0].toUpperCase() — TypeScript gives an ERROR ✅</span></pre>
+          <p>Using <code>any[]</code> would return an array where TypeScript forgets the element type. You lose autocomplete, type checking, and the ability to call type-specific methods. Generics preserve type information throughout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 6 ===================== -->
+  <section class="topic-section" id="ng-intro">
+    <div class="topic-header">
+      <div class="topic-num">6</div>
+      <h2>Angular Introduction</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What is Angular?</h3>
+      <ul>
+        <li>A <strong>TypeScript-based, open-source</strong> web application framework</li>
+        <li>Backed and maintained by <strong>Google</strong></li>
+        <li>Primarily used for building <strong>Single Page Applications (SPAs)</strong></li>
+        <li>Follows <strong>MVC/MVVM</strong> architectural patterns</li>
+        <li>Provides built-in tools: routing, forms, HTTP client, animations, testing</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Project Setup Commands</h3>
+      <pre><span class="cm">// Install Angular CLI globally</span>
+npm install -g @angular/cli
+
+<span class="cm">// Create a new project</span>
+ng new helloworld-app
+
+<span class="cm">// Serve (run) the app in development mode</span>
+ng serve</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Key Project Files & Their Roles</h3>
+      <table>
+        <tr><th>File</th><th>Purpose</th></tr>
+        <tr><td><code>package.json</code></td><td>Lists npm dependencies and scripts</td></tr>
+        <tr><td><code>angular.json</code></td><td>CLI configuration (build options, assets, budgets)</td></tr>
+        <tr><td><code>main.ts</code></td><td>Entry point — bootstraps the root module/component</td></tr>
+        <tr><td><code>index.html</code></td><td>Shell HTML page where Angular mounts the root component</td></tr>
+        <tr><td><code>styles.css</code></td><td>Global stylesheets</td></tr>
+        <tr><td><code>app.routes.ts</code></td><td>Defines navigation routes</td></tr>
+        <tr><td><code>app.config.ts</code></td><td>Application-level DI configuration</td></tr>
+        <tr><td><code>app.component.spec.ts</code></td><td>Unit test file for AppComponent</td></tr>
+      </table>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. What distinguishes a Single Page Application (SPA) from a traditional multi-page web application? How does Angular's architecture enable the SPA model?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>In a traditional multi-page app, every navigation action sends a request to the server, which responds with a complete new HTML page. The entire page reloads, causing a visible flash and round-trip latency.</p>
+          <p>In a SPA, the browser loads a <strong>single HTML document once</strong>. Subsequent navigation is handled entirely on the client side — Angular's router intercepts navigation events and <em>dynamically swaps components</em> into the <code>&lt;router-outlet&gt;</code> without a full page reload. Data is fetched asynchronously via HTTP in the background.</p>
+          <p>Angular enables this via: the Router module (intercepts URL changes), component-based architecture (each "page" is a component), HttpClient (async API calls), and the Change Detection mechanism (updates the DOM only where needed).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 7 ===================== -->
+  <section class="topic-section" id="ng-architecture">
+    <div class="topic-header">
+      <div class="topic-num">7</div>
+      <h2>Angular Architecture — MVC & MVVM</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>MVC Pattern in Angular</h3>
+      <ul>
+        <li><strong>Model</strong> — the data and business logic (TypeScript classes, services, interfaces)</li>
+        <li><strong>View</strong> — the HTML template (what the user sees)</li>
+        <li><strong>Controller</strong> — the component class (mediates between Model and View)</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>MVVM Extension</h3>
+      <p>Angular more precisely follows MVVM (Model-View-ViewModel). The <strong>ViewModel</strong> is the component class, which exposes data bindings. Angular's two-way data binding (<code>ngModel</code>) is a hallmark of MVVM — the ViewModel and View stay synchronized automatically without the controller needing to manually push updates.</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Map Angular's building blocks to the MVC pattern. For a "product list" feature, identify what constitutes the Model, View, and Controller/ViewModel in Angular terms.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Model:</strong> A <code>Product</code> interface/class defining the shape of data (<code>{ id, name, price }</code>), and a <code>ProductService</code> that fetches product data from an API.</p>
+          <p><strong>View:</strong> <code>product-list.component.html</code> — the template with <code>*ngFor</code> to iterate products, binding expressions like <code>{{ product.name }}</code>, and event bindings like <code>(click)="onSelect(product)"</code>.</p>
+          <p><strong>Controller/ViewModel:</strong> <code>ProductListComponent</code> class — holds the <code>products</code> array, injects <code>ProductService</code>, calls the service in <code>ngOnInit()</code>, and exposes methods like <code>onSelect()</code> that the template calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 8 ===================== -->
+  <section class="topic-section" id="ng-components">
+    <div class="topic-header">
+      <div class="topic-num">8</div>
+      <h2>Angular Components & Lifecycle Hooks</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Component Structure</h3>
+      <p>A component is the <strong>fundamental UI building block</strong> in Angular. Every component has three parts:</p>
+      <ul>
+        <li><strong>Template</strong> (HTML) — defines what the user sees</li>
+        <li><strong>Styles</strong> (CSS/SCSS) — visual appearance, scoped to this component</li>
+        <li><strong>Class</strong> (TypeScript) — data properties, logic, lifecycle hooks</li>
+      </ul>
+      <pre><span class="kw">import</span> { Component } <span class="kw">from</span> <span class="str">'@angular/core'</span>;
+
+<span class="dec">@Component</span>({
+  selector: <span class="str">'app-example'</span>,        <span class="cm">// HTML tag: &lt;app-example&gt;&lt;/app-example&gt;</span>
+  templateUrl: <span class="str">'./example.component.html'</span>,
+  styleUrls: [<span class="str">'./example.component.css'</span>]
+})
+<span class="kw">export class</span> <span class="type">ExampleComponent</span> {
+  title = <span class="str">'Welcome!'</span>;
+}</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Lifecycle Hooks</h3>
+      <p>Angular calls these methods at specific points during a component's life. The three most important:</p>
+      <table>
+        <tr><th>Hook</th><th>When it runs</th><th>Common use</th></tr>
+        <tr><td><code>ngOnChanges</code></td><td>Before ngOnInit, and every time an @Input property changes</td><td>React to parent data changes</td></tr>
+        <tr><td><code>ngOnInit</code></td><td>Once, after the first ngOnChanges (inputs are set)</td><td>Fetch initial data, init logic</td></tr>
+        <tr><td><code>ngOnDestroy</code></td><td>Just before Angular destroys the component</td><td>Unsubscribe observables, cleanup timers</td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>Component Communication</h3>
+      <ul>
+        <li><strong>Parent → Child:</strong> <code>@Input()</code> decorator — parent passes data as an HTML attribute</li>
+        <li><strong>Child → Parent:</strong> <code>@Output()</code> + <code>EventEmitter</code> — child emits an event, parent listens</li>
+        <li><strong>Sibling → Sibling:</strong> via shared parent (passing data up then down) OR via a shared service</li>
+        <li><strong>Unrelated components:</strong> via a shared service with a Subject/BehaviorSubject</li>
+      </ul>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Describe the complete lifecycle of an Angular component from creation to destruction. For each of the three main lifecycle hooks, write a realistic use case with code showing how you would implement it.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">import</span> { Component, OnInit, OnChanges, OnDestroy, Input } <span class="kw">from</span> <span class="str">'@angular/core'</span>;
+<span class="kw">import</span> { Subscription } <span class="kw">from</span> <span class="str">'rxjs'</span>;
+
+<span class="dec">@Component</span>({ selector: <span class="str">'app-user'</span>, template: <span class="str">'...'</span> })
+<span class="kw">export class</span> <span class="type">UserComponent</span> <span class="kw">implements</span> <span class="type">OnInit</span>, <span class="type">OnChanges</span>, <span class="type">OnDestroy</span> {
+
+  <span class="dec">@Input</span>() userId: <span class="type">number</span>;
+  <span class="kw">private</span> sub: <span class="type">Subscription</span>;
+
+  <span class="cm">// Runs every time @Input 'userId' changes from parent</span>
+  ngOnChanges() {
+    console.log(<span class="str">'Input changed, reloading user...'</span>);
+    <span class="kw">this</span>.loadUser(); <span class="cm">// react to parent pushing new userId</span>
+  }
+
+  <span class="cm">// Runs once after component is initialized</span>
+  ngOnInit() {
+    <span class="cm">// Best place for API calls, subscriptions</span>
+    <span class="kw">this</span>.sub = <span class="kw">this</span>.someService.getData().subscribe(...);
+  }
+
+  <span class="cm">// Runs just before component is removed from DOM</span>
+  ngOnDestroy() {
+    <span class="kw">this</span>.sub.unsubscribe(); <span class="cm">// prevent memory leaks!</span>
+  }
+}</pre>
+          <p>Failing to unsubscribe in <code>ngOnDestroy</code> is a common source of memory leaks in Angular apps — a frequent exam topic.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Show, with complete code on both sides, how a child component can send data back to its parent using <code>@Output</code> and <code>EventEmitter</code>. What imports are needed?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// --- child.component.ts ---</span>
+<span class="kw">import</span> { Component, Output, EventEmitter } <span class="kw">from</span> <span class="str">'@angular/core'</span>;
+
+<span class="dec">@Component</span>({
+  selector: <span class="str">'app-child'</span>,
+  template: <span class="str">`&lt;button (click)="sendMessage()"&gt;Send to Parent&lt;/button&gt;`</span>
+})
+<span class="kw">export class</span> <span class="type">ChildComponent</span> {
+  <span class="dec">@Output</span>() messageSent = <span class="kw">new</span> EventEmitter&lt;<span class="type">string</span>&gt;();
+
+  sendMessage() {
+    <span class="kw">this</span>.messageSent.emit(<span class="str">'Hello from child!'</span>);
+  }
+}
+
+<span class="cm">// --- parent.component.ts ---</span>
+<span class="dec">@Component</span>({
+  selector: <span class="str">'app-parent'</span>,
+  template: <span class="str">`
+    &lt;app-child (messageSent)="onMessageReceived($event)"&gt;&lt;/app-child&gt;
+    &lt;p&gt;{{ receivedMessage }}&lt;/p&gt;
+  `</span>
+})
+<span class="kw">export class</span> <span class="type">ParentComponent</span> {
+  receivedMessage: <span class="type">string</span>;
+
+  onMessageReceived(msg: <span class="type">string</span>) {
+    <span class="kw">this</span>.receivedMessage = msg;
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 9 ===================== -->
+  <section class="topic-section" id="ng-modules">
+    <div class="topic-header">
+      <div class="topic-num">9</div>
+      <h2>Angular Modules</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What is a Module?</h3>
+      <p>A module is a container for a <strong>cohesive block of functionality</strong>. The root module (<code>AppModule</code>) is the entry point. Every Angular app has at least one module.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>@NgModule Decorator Properties</h3>
+      <pre><span class="dec">@NgModule</span>({
+  declarations: [
+    AppComponent,
+    ExampleComponent  <span class="cm">// All components, directives, pipes DEFINED in this module</span>
+  ],
+  imports: [
+    BrowserModule,    <span class="cm">// Other modules whose exports this module needs</span>
+    FormsModule
+  ],
+  providers: [
+    UserService       <span class="cm">// Services available for injection throughout this module</span>
+  ],
+  bootstrap: [AppComponent]  <span class="cm">// Root component to instantiate first (only in AppModule)</span>
+})
+<span class="kw">export class</span> <span class="type">AppModule</span> {}</pre>
+      <ul>
+        <li><strong>declarations</strong> — register components/directives/pipes that belong here</li>
+        <li><strong>imports</strong> — bring in other modules to use their exported features</li>
+        <li><strong>providers</strong> — register services for dependency injection</li>
+        <li><strong>bootstrap</strong> — specifies the root component Angular bootstraps first</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Lazy Loading</h3>
+      <p>Lazy loading defers loading a feature module until the user actually navigates to that route. This improves initial load time significantly for large apps.</p>
+      <pre><span class="kw">const</span> routes: <span class="type">Routes</span> = [
+  { path: <span class="str">''</span>, component: <span class="type">HomeComponent</span> },
+  {
+    path: <span class="str">'admin'</span>,
+    <span class="cm">// AdminModule is NOT loaded at startup — only when user goes to /admin</span>
+    loadChildren: () => <span class="kw">import</span>(<span class="str">'./admin/admin.module'</span>)
+                          .then(m => m.<span class="type">AdminModule</span>)
+  }
+];</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Explain the purpose of each property in the <code>@NgModule</code> decorator. If you created a <code>ProductModule</code> with a <code>ProductListComponent</code> and a <code>ProductService</code>, show the complete NgModule definition and explain what would happen if you forgot to declare <code>ProductListComponent</code>.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="dec">@NgModule</span>({
+  declarations: [ProductListComponent],  <span class="cm">// Must be here to use in templates</span>
+  imports: [CommonModule, HttpClientModule],
+  providers: [ProductService],           <span class="cm">// DI scope within this module</span>
+  exports: [ProductListComponent]        <span class="cm">// Make available to importing modules</span>
+})
+<span class="kw">export class</span> <span class="type">ProductModule</span> {}</pre>
+          <p>If you forget to declare <code>ProductListComponent</code>, Angular will throw a compile error: <em>"Component is not a known element"</em> whenever you try to use <code>&lt;app-product-list&gt;</code> in a template. Angular requires every component to be declared in exactly one module before it can be used.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 10 ===================== -->
+  <section class="topic-section" id="ng-directives">
+    <div class="topic-header">
+      <div class="topic-num">10</div>
+      <h2>Structural Directives & Interpolation</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Interpolation</h3>
+      <p>The <code>{{ }}</code> double-curly-brace syntax embeds TypeScript expressions into HTML. Angular evaluates the expression and replaces it with the result as a string.</p>
+      <pre><span class="tag">&lt;h1&gt;</span>{{ greeting }}<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;p&gt;</span>{{ 2 + 2 }}<span class="tag">&lt;/p&gt;</span>          <span class="cm">&lt;!-- Output: 4 --&gt;</span>
+<span class="tag">&lt;p&gt;</span>{{ getDynamicValue() }}<span class="tag">&lt;/p&gt;</span>  <span class="cm">&lt;!-- Can call methods --&gt;</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>*ngIf — Conditional Rendering</h3>
+      <pre><span class="tag">&lt;div</span> <span class="attr">*ngIf</span>=<span class="str">"isLoggedIn; else loginBlock"</span><span class="tag">&gt;</span>
+  Welcome back!
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;ng-template</span> <span class="attr">#loginBlock</span><span class="tag">&gt;</span>
+  Please log in.
+<span class="tag">&lt;/ng-template&gt;</span></pre>
+      <p><code>*ngIf</code> adds or <strong>removes</strong> the DOM element entirely (unlike hiding it with CSS). When the condition is false, the element is not in the DOM at all.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>*ngFor — Iteration</h3>
+      <pre><span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">*ngFor</span>=<span class="str">"let item of items; let i = index"</span><span class="tag">&gt;</span>
+    {{ i + 1 }}. {{ item.name }}
+  <span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>ngSwitch — Multi-case Branching</h3>
+      <pre><span class="tag">&lt;div</span> <span class="attr">[ngSwitch]</span>=<span class="str">"selectedOption"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attr">*ngSwitchCase</span>=<span class="str">"'option1'"</span><span class="tag">&gt;</span>Option 1 selected<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attr">*ngSwitchCase</span>=<span class="str">"'option2'"</span><span class="tag">&gt;</span>Option 2 selected<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attr">*ngSwitchDefault</span><span class="tag">&gt;</span>No option selected<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Explain the difference between using <code>*ngIf</code> to hide an element versus using CSS <code>display: none</code>. What are the performance and DOM implications of each approach?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>*ngIf:</strong> When the condition is false, Angular <em>removes the element from the DOM entirely</em>. The component is destroyed (<code>ngOnDestroy</code> fires), its change detection is stopped, and it consumes zero memory. When the condition becomes true again, Angular re-creates the element and runs <code>ngOnInit</code> again. This is best for elements that are rarely shown or that are expensive to render.</p>
+          <p><strong>CSS display:none:</strong> The element remains in the DOM, hidden visually. The component is still alive, still receiving change detection cycles, and still consuming memory. Use this when you want to quickly toggle visibility without destroying component state, or when re-initialization cost would be too high.</p>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-text">Q2. Write a template that uses <code>*ngFor</code> to render a table of student objects <code>{ name: string, grade: number }</code>. Use <code>*ngIf</code> inside the loop to apply a "Pass" or "Fail" class based on whether the grade is ≥ 50. Include the index in a separate column.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">&lt;!-- Component TS: students = [{name:'Alice', grade:72}, ...] --&gt;</span>
+<span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;tr&gt;&lt;th&gt;</span>#<span class="tag">&lt;/th&gt;&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;&lt;th&gt;</span>Grade<span class="tag">&lt;/th&gt;&lt;th&gt;</span>Result<span class="tag">&lt;/th&gt;&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr</span> <span class="attr">*ngFor</span>=<span class="str">"let s of students; let i = index"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;td&gt;</span>{{ i + 1 }}<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>{{ s.name }}<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>{{ s.grade }}<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">*ngIf</span>=<span class="str">"s.grade >= 50"</span> <span class="attr">class</span>=<span class="str">"pass"</span><span class="tag">&gt;</span>Pass<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">*ngIf</span>=<span class="str">"s.grade < 50"</span> <span class="attr">class</span>=<span class="str">"fail"</span><span class="tag">&gt;</span>Fail<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 11 ===================== -->
+  <section class="topic-section" id="ng-databinding">
+    <div class="topic-header">
+      <div class="topic-num">11</div>
+      <h2>Data Binding</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Four Types of Data Binding</h3>
+      <table>
+        <tr><th>Type</th><th>Syntax</th><th>Direction</th><th>Example</th></tr>
+        <tr><td>Interpolation</td><td><code>{{ value }}</code></td><td>Component → View</td><td><code>&lt;h1&gt;{{ title }}&lt;/h1&gt;</code></td></tr>
+        <tr><td>Property Binding</td><td><code>[property]="expr"</code></td><td>Component → View</td><td><code>[disabled]="!isLoggedIn"</code></td></tr>
+        <tr><td>Event Binding</td><td><code>(event)="handler()"</code></td><td>View → Component</td><td><code>(click)="onSave()"</code></td></tr>
+        <tr><td>Two-Way Binding</td><td><code>[(ngModel)]="prop"</code></td><td>Both directions</td><td><code>[(ngModel)]="username"</code></td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>Two-Way Binding in Detail</h3>
+      <p><code>[(ngModel)]</code> is called "banana-in-a-box" syntax. It is syntactic sugar for simultaneously doing property binding <code>[ngModel]="prop"</code> (component → input) and event binding <code>(ngModelChange)="prop=$event"</code> (input → component). Requires <code>FormsModule</code> to be imported.</p>
+      <pre><span class="cm">&lt;!-- HTML template --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">[(ngModel)]</span>=<span class="str">"username"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;p&gt;</span>You typed: {{ username }}<span class="tag">&lt;/p&gt;</span>
+
+<span class="cm">// TypeScript class</span>
+<span class="kw">export class</span> <span class="type">AppComponent</span> {
+  username = <span class="str">"medium"</span>;
+  <span class="cm">// When user types in the input, 'username' updates instantly</span>
+  <span class="cm">// When 'username' changes in code, the input field updates instantly</span>
+}</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. <code>[(ngModel)]</code> is described as "syntactic sugar." Expand it into its two constituent bindings, explain what each one does, and demonstrate both forms side-by-side producing identical behaviour.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">&lt;!-- Shorthand (syntactic sugar) --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">[(ngModel)]</span>=<span class="str">"name"</span><span class="tag">&gt;</span>
+
+<span class="cm">&lt;!-- Equivalent explicit form --&gt;</span>
+<span class="tag">&lt;input</span>
+  <span class="attr">[ngModel]</span>=<span class="str">"name"</span>
+  <span class="attr">(ngModelChange)</span>=<span class="str">"name = $event"</span>
+<span class="tag">&gt;</span></pre>
+          <p><code>[ngModel]="name"</code> is <strong>property binding</strong>: it pushes the current value of <code>name</code> from the component into the input field whenever <code>name</code> changes in code.</p>
+          <p><code>(ngModelChange)="name = $event"</code> is <strong>event binding</strong>: whenever the user types, the input fires the <code>ngModelChange</code> event, and <code>$event</code> contains the new value, which gets written back into <code>name</code>. Together they create bidirectional synchronization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 12 ===================== -->
+  <section class="topic-section" id="ng-rxjs">
+    <div class="topic-header">
+      <div class="topic-num">12</div>
+      <h2>RxJS & Observables</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What is RxJS?</h3>
+      <p>RxJS (Reactive Extensions for JavaScript) is a library for <strong>reactive programming using Observables</strong>. It allows you to treat asynchronous data sources (HTTP responses, user events, timers) as streams that you can observe, transform, filter, and combine.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Observable Pattern</h3>
+      <p>An Observable is a <strong>lazy data stream</strong> — it only starts producing values when someone subscribes to it. An Observer receives three types of notifications:</p>
+      <ul>
+        <li><code>next(value)</code> — a new value has been emitted</li>
+        <li><code>error(err)</code> — an error occurred; stream terminates</li>
+        <li><code>complete()</code> — stream has finished; no more values</li>
+      </ul>
+      <pre><span class="kw">import</span> { Observable } <span class="kw">from</span> <span class="str">'rxjs'</span>;
+
+<span class="kw">const</span> myObservable = <span class="kw">new</span> Observable(observer => {
+  observer.next(<span class="str">'Hello'</span>);  <span class="cm">// emit first value</span>
+  observer.next(<span class="str">'World'</span>);  <span class="cm">// emit second value</span>
+  observer.complete();    <span class="cm">// signal completion</span>
+});
+
+<span class="cm">// Nothing happens until we subscribe</span>
+myObservable.subscribe(value => console.log(value));
+<span class="cm">// Output: Hello, World</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>The pipe() Method & Operators</h3>
+      <p><code>pipe()</code> chains RxJS operators to transform the stream declaratively.</p>
+      <pre><span class="kw">import</span> { of } <span class="kw">from</span> <span class="str">'rxjs'</span>;
+<span class="kw">import</span> { map, filter } <span class="kw">from</span> <span class="str">'rxjs/operators'</span>;
+
+<span class="kw">const</span> numbers$ = of(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>);
+
+numbers$.pipe(
+  filter(n => n % <span class="num">2</span> === <span class="num">0</span>),  <span class="cm">// keep only: 2, 4</span>
+  map(n => n * <span class="num">10</span>)           <span class="cm">// transform: 20, 40</span>
+).subscribe(console.log);  <span class="cm">// Output: 20, 40</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Observables with HttpClient & Error Handling</h3>
+      <pre><span class="kw">import</span> { catchError } <span class="kw">from</span> <span class="str">'rxjs/operators'</span>;
+<span class="kw">import</span> { throwError } <span class="kw">from</span> <span class="str">'rxjs'</span>;
+
+getData(): <span class="type">Observable</span>&lt;<span class="type">any</span>&gt; {
+  <span class="kw">return</span> <span class="kw">this</span>.http.get(<span class="str">'https://api.example.com/data'</span>).pipe(
+    catchError(error => {
+      console.error(error);
+      <span class="kw">return</span> throwError(() => <span class="kw">new</span> Error(<span class="str">'Something went wrong!'</span>));
+    })
+  );
+}</pre>
+    </div>
+
+    <div class="callout">
+      <strong>Important:</strong> The <code>$</code> suffix (e.g., <code>numbers$</code>) is a naming convention, not a requirement. It visually signals that a variable holds an Observable.
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Contrast Promises and Observables in JavaScript/TypeScript. Give at least four differences and explain why Angular's HttpClient returns Observables instead of Promises.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <table>
+            <tr><th>Feature</th><th>Promise</th><th>Observable</th></tr>
+            <tr><td>Values emitted</td><td>Exactly one</td><td>Zero, one, or many</td></tr>
+            <tr><td>Lazy/Eager</td><td>Eager — executes immediately on creation</td><td>Lazy — only executes when subscribed</td></tr>
+            <tr><td>Cancellable</td><td>No</td><td>Yes — unsubscribe()</td></tr>
+            <tr><td>Operators</td><td>Only .then()/.catch()</td><td>Rich library: map, filter, debounce, etc.</td></tr>
+            <tr><td>Retry</td><td>No built-in retry</td><td>retry() operator built-in</td></tr>
+          </table>
+          <p>Angular's HttpClient returns Observables because: (1) you can cancel an in-flight HTTP request by unsubscribing, (2) you can use operators like <code>retry(3)</code> to auto-retry failed requests, (3) you can use <code>debounceTime</code> when chaining search input events to HTTP calls, and (4) the response is composable with other data streams.</p>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-text">Q2. Write an Observable stream that takes a list of numbers, filters out those less than 10, squares the remaining ones, and logs the results. Use <code>of()</code>, <code>filter()</code>, and <code>map()</code>.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">import</span> { of } <span class="kw">from</span> <span class="str">'rxjs'</span>;
+<span class="kw">import</span> { filter, map } <span class="kw">from</span> <span class="str">'rxjs/operators'</span>;
+
+of(<span class="num">3</span>, <span class="num">8</span>, <span class="num">12</span>, <span class="num">5</span>, <span class="num">20</span>, <span class="num">15</span>)
+  .pipe(
+    filter(n => n >= <span class="num">10</span>),   <span class="cm">// keeps: 12, 20, 15</span>
+    map(n => n * n)          <span class="cm">// squares: 144, 400, 225</span>
+  )
+  .subscribe(result => console.log(result));
+<span class="cm">// Output: 144, 400, 225</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 13 ===================== -->
+  <section class="topic-section" id="ng-router">
+    <div class="topic-header">
+      <div class="topic-num">13</div>
+      <h2>Angular Router</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Route Configuration</h3>
+      <pre><span class="kw">const</span> routes: <span class="type">Routes</span> = [
+  { path: <span class="str">''</span>, component: <span class="type">HomeComponent</span> },         <span class="cm">// default route</span>
+  { path: <span class="str">'products'</span>, component: <span class="type">ProductsComponent</span> },
+  { path: <span class="str">'about'</span>, component: <span class="type">AboutComponent</span> },
+  { path: <span class="str">'products/:id'</span>, component: <span class="type">ProductDetailComponent</span> }, <span class="cm">// param</span>
+  { path: <span class="str">'**'</span>, component: <span class="type">NotFoundComponent</span> }    <span class="cm">// wildcard 404</span>
+];
+
+<span class="dec">@NgModule</span>({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+<span class="kw">export class</span> <span class="type">AppRoutingModule</span> {}</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Router Directives & Programmatic Navigation</h3>
+      <pre><span class="cm">&lt;!-- Template navigation --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">routerLink</span>=<span class="str">"/products"</span><span class="tag">&gt;</span>Products<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Router outlet: where matched component renders --&gt;</span>
+<span class="tag">&lt;router-outlet&gt;&lt;/router-outlet&gt;</span>
+
+<span class="cm">// Programmatic navigation (in component class)</span>
+<span class="kw">import</span> { Router } <span class="kw">from</span> <span class="str">'@angular/router'</span>;
+
+constructor(<span class="kw">private</span> router: <span class="type">Router</span>) {}
+
+navigateToProducts() {
+  <span class="kw">this</span>.router.navigate([<span class="str">'/products'</span>]);
+}</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Route Parameters & Child Routes</h3>
+      <pre><span class="cm">// Accessing a route parameter (:id)</span>
+<span class="kw">import</span> { ActivatedRoute } <span class="kw">from</span> <span class="str">'@angular/router'</span>;
+
+constructor(<span class="kw">private</span> route: <span class="type">ActivatedRoute</span>) {
+  <span class="kw">this</span>.route.params.subscribe(params => {
+    <span class="kw">this</span>.productId = params[<span class="str">'id'</span>];
+  });
+}
+
+<span class="cm">// Child routes (nested routing)</span>
+<span class="kw">const</span> routes: <span class="type">Routes</span> = [{
+  path: <span class="str">'products'</span>,
+  component: <span class="type">ProductsComponent</span>,
+  children: [
+    { path: <span class="str">'list'</span>, component: <span class="type">ProductListComponent</span> },
+    { path: <span class="str">'detail/:id'</span>, component: <span class="type">ProductDetailComponent</span> }
+  ]
+}];</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. You have routes <code>/users</code> and <code>/users/:id</code>. Write the full route configuration, show how to navigate programmatically to a specific user's detail page (e.g., user with id=5), and show how to read the <code>id</code> parameter inside <code>UserDetailComponent</code>.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// Route configuration</span>
+<span class="kw">const</span> routes: <span class="type">Routes</span> = [
+  { path: <span class="str">'users'</span>, component: <span class="type">UserListComponent</span> },
+  { path: <span class="str">'users/:id'</span>, component: <span class="type">UserDetailComponent</span> },
+  { path: <span class="str">'**'</span>, redirectTo: <span class="str">'/users'</span> }
+];
+
+<span class="cm">// In UserListComponent: navigate to user 5</span>
+<span class="kw">import</span> { Router } <span class="kw">from</span> <span class="str">'@angular/router'</span>;
+constructor(<span class="kw">private</span> router: <span class="type">Router</span>) {}
+
+viewUser(id: <span class="type">number</span>) {
+  <span class="kw">this</span>.router.navigate([<span class="str">'/users'</span>, id]);  <span class="cm">// navigates to /users/5</span>
+}
+
+<span class="cm">// In UserDetailComponent: read the :id parameter</span>
+<span class="kw">import</span> { ActivatedRoute } <span class="kw">from</span> <span class="str">'@angular/router'</span>;
+
+<span class="kw">export class</span> <span class="type">UserDetailComponent</span> <span class="kw">implements</span> <span class="type">OnInit</span> {
+  userId: <span class="type">string</span>;
+
+  constructor(<span class="kw">private</span> route: <span class="type">ActivatedRoute</span>) {}
+
+  ngOnInit() {
+    <span class="kw">this</span>.route.params.subscribe(params => {
+      <span class="kw">this</span>.userId = params[<span class="str">'id'</span>];
+    });
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 14 ===================== -->
+  <section class="topic-section" id="ng-http">
+    <div class="topic-header">
+      <div class="topic-num">14</div>
+      <h2>HttpClient — Client-Server Communication</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Setup & All HTTP Methods</h3>
+      <pre><span class="cm">// app.module.ts: import HttpClientModule</span>
+<span class="kw">import</span> { HttpClientModule } <span class="kw">from</span> <span class="str">'@angular/common/http'</span>;
+
+<span class="kw">export class</span> <span class="type">DataService</span> {
+  <span class="kw">private</span> apiUrl = <span class="str">'https://jsonplaceholder.typicode.com/posts'</span>;
+
+  constructor(<span class="kw">private</span> http: <span class="type">HttpClient</span>) {}
+
+  <span class="cm">// GET: fetch all posts</span>
+  getPosts(): <span class="type">Observable</span>&lt;<span class="type">Post[]</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.get&lt;<span class="type">Post[]</span>&gt;(<span class="kw">this</span>.apiUrl);
+  }
+
+  <span class="cm">// POST: create new post</span>
+  addPost(data: <span class="type">Post</span>): <span class="type">Observable</span>&lt;<span class="type">Post</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.post&lt;<span class="type">Post</span>&gt;(<span class="kw">this</span>.apiUrl, data);
+  }
+
+  <span class="cm">// PUT: replace a post by ID</span>
+  updatePost(id: <span class="type">number</span>, data: <span class="type">Post</span>): <span class="type">Observable</span>&lt;<span class="type">Post</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.put&lt;<span class="type">Post</span>&gt;(<span class="str">`${<span class="kw">this</span>.apiUrl}/${id}`</span>, data);
+  }
+
+  <span class="cm">// DELETE: remove post by ID</span>
+  deletePost(id: <span class="type">number</span>): <span class="type">Observable</span>&lt;<span class="type">any</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.delete(<span class="str">`${<span class="kw">this</span>.apiUrl}/${id}`</span>);
+  }
+}</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Design a complete Angular service called <code>TodoService</code> that communicates with a REST API at <code>/api/todos</code>. Implement GET (all todos), POST (create), PUT (update by id), and DELETE (delete by id). Show how a component would call the GET method and display results in a template using async error handling.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// todo.service.ts</span>
+<span class="kw">import</span> { Injectable } <span class="kw">from</span> <span class="str">'@angular/core'</span>;
+<span class="kw">import</span> { HttpClient } <span class="kw">from</span> <span class="str">'@angular/common/http'</span>;
+<span class="kw">import</span> { Observable, throwError } <span class="kw">from</span> <span class="str">'rxjs'</span>;
+<span class="kw">import</span> { catchError } <span class="kw">from</span> <span class="str">'rxjs/operators'</span>;
+
+<span class="kw">interface</span> <span class="type">Todo</span> { id: <span class="type">number</span>; title: <span class="type">string</span>; done: <span class="type">boolean</span>; }
+
+<span class="dec">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">export class</span> <span class="type">TodoService</span> {
+  <span class="kw">private</span> url = <span class="str">'/api/todos'</span>;
+  constructor(<span class="kw">private</span> http: <span class="type">HttpClient</span>) {}
+
+  getAll(): <span class="type">Observable</span>&lt;<span class="type">Todo[]</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.get&lt;<span class="type">Todo[]</span>&gt;(<span class="kw">this</span>.url).pipe(
+      catchError(err => throwError(() => err))
+    );
+  }
+
+  create(todo: <span class="type">Partial</span>&lt;<span class="type">Todo</span>&gt;): <span class="type">Observable</span>&lt;<span class="type">Todo</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.post&lt;<span class="type">Todo</span>&gt;(<span class="kw">this</span>.url, todo);
+  }
+
+  update(id: <span class="type">number</span>, data: <span class="type">Partial</span>&lt;<span class="type">Todo</span>&gt;): <span class="type">Observable</span>&lt;<span class="type">Todo</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.put&lt;<span class="type">Todo</span>&gt;(<span class="str">`${<span class="kw">this</span>.url}/${id}`</span>, data);
+  }
+
+  delete(id: <span class="type">number</span>): <span class="type">Observable</span>&lt;<span class="type">void</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.delete&lt;<span class="type">void</span>&gt;(<span class="str">`${<span class="kw">this</span>.url}/${id}`</span>);
+  }
+}
+
+<span class="cm">// todo-list.component.ts</span>
+<span class="kw">export class</span> <span class="type">TodoListComponent</span> <span class="kw">implements</span> <span class="type">OnInit</span> {
+  todos: <span class="type">Todo[]</span> = [];
+  error: <span class="type">string</span>;
+
+  constructor(<span class="kw">private</span> todoSvc: <span class="type">TodoService</span>) {}
+
+  ngOnInit() {
+    <span class="kw">this</span>.todoSvc.getAll().subscribe({
+      next: (data) => <span class="kw">this</span>.todos = data,
+      error: (err) => <span class="kw">this</span>.error = <span class="str">'Failed to load todos'</span>
+    });
+  }
+}</pre>
+          <pre><span class="cm">&lt;!-- template --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">*ngIf</span>=<span class="str">"error"</span> <span class="attr">class</span>=<span class="str">"error"</span><span class="tag">&gt;</span>{{ error }}<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">*ngFor</span>=<span class="str">"let t of todos"</span><span class="tag">&gt;</span>{{ t.title }}<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 15 ===================== -->
+  <section class="topic-section" id="ng-forms">
+    <div class="topic-header">
+      <div class="topic-num">15</div>
+      <h2>Angular Forms — Template-Driven vs Reactive</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Comparison Table</h3>
+      <table>
+        <tr><th>Feature</th><th>Template-Driven Forms</th><th>Reactive Forms</th></tr>
+        <tr><td>Form defined in</td><td>HTML template (ngModel)</td><td>TypeScript class (FormGroup)</td></tr>
+        <tr><td>Data binding</td><td>Two-way (ngModel)</td><td>Explicit, reactive streams</td></tr>
+        <tr><td>Validation</td><td>Template directives (required, email)</td><td>Validators in code (Validators.required)</td></tr>
+        <tr><td>Complexity</td><td>Simple forms, less code</td><td>Complex/dynamic forms</td></tr>
+        <tr><td>Testability</td><td>Harder to test (needs DOM)</td><td>Easier to unit test</td></tr>
+        <tr><td>Required module</td><td>FormsModule</td><td>ReactiveFormsModule</td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>Template-Driven Form Example</h3>
+      <pre><span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;form</span> <span class="attr">#form</span>=<span class="str">"ngForm"</span> <span class="attr">(ngSubmit)</span>=<span class="str">"onSubmit(form)"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">name</span>=<span class="str">"username"</span> <span class="attr">[(ngModel)]</span>=<span class="str">"model.username"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">name</span>=<span class="str">"email"</span> <span class="attr">[(ngModel)]</span>=<span class="str">"model.email"</span> <span class="attr">required</span> <span class="attr">email</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="str">"submit"</span><span class="tag">&gt;</span>Submit<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Reactive Form Example</h3>
+      <pre><span class="kw">import</span> { FormGroup, FormControl, Validators } <span class="kw">from</span> <span class="str">'@angular/forms'</span>;
+
+<span class="kw">const</span> form = <span class="kw">new</span> FormGroup({
+  username: <span class="kw">new</span> FormControl(<span class="str">''</span>, Validators.required),
+  email: <span class="kw">new</span> FormControl(<span class="str">''</span>, [Validators.required, Validators.email]),
+  password: <span class="kw">new</span> FormControl(<span class="str">''</span>, [Validators.required, Validators.minLength(<span class="num">6</span>)])
+});
+
+<span class="cm">// Check validity</span>
+<span class="kw">if</span> (form.valid) { <span class="cm">/* submit */</span> }
+
+<span class="cm">// Access a control's value</span>
+console.log(form.get(<span class="str">'email'</span>).value);</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>ngModel Binding Modes</h3>
+      <ul>
+        <li><code>[(ngModel)]</code> — two-way binding (read and write)</li>
+        <li><code>[ngModel]</code> — one-way: component → template (read only)</li>
+        <li><code>ngModel</code> (no brackets) — standalone directive providing form tracking services</li>
+      </ul>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Build a Reactive Form for a user registration page with fields: <code>fullName</code> (required, min 3 chars), <code>email</code> (required, valid email format), <code>password</code> (required, min 8 chars), and <code>confirmPassword</code>. Show a cross-field validator that checks if password and confirmPassword match. Show template-side error display for one field.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// registration.component.ts</span>
+<span class="kw">import</span> { FormBuilder, Validators, AbstractControl } <span class="kw">from</span> <span class="str">'@angular/forms'</span>;
+
+<span class="kw">function</span> <span class="fn">passwordMatchValidator</span>(group: <span class="type">AbstractControl</span>) {
+  <span class="kw">const</span> pw = group.get(<span class="str">'password'</span>)?.value;
+  <span class="kw">const</span> cpw = group.get(<span class="str">'confirmPassword'</span>)?.value;
+  <span class="kw">return</span> pw === cpw ? <span class="kw">null</span> : { passwordMismatch: <span class="kw">true</span> };
+}
+
+form = <span class="kw">this</span>.fb.group({
+  fullName: [<span class="str">''</span>, [Validators.required, Validators.minLength(<span class="num">3</span>)]],
+  email: [<span class="str">''</span>, [Validators.required, Validators.email]],
+  password: [<span class="str">''</span>, [Validators.required, Validators.minLength(<span class="num">8</span>)]],
+  confirmPassword: [<span class="str">''</span>, Validators.required]
+}, { validators: passwordMatchValidator });
+
+constructor(<span class="kw">private</span> fb: <span class="type">FormBuilder</span>) {}
+onSubmit() {
+  <span class="kw">if</span> (<span class="kw">this</span>.form.valid) { <span class="cm">/* send to API */</span> }
+}</pre>
+          <pre><span class="cm">&lt;!-- Template error display for email --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">formControlName</span>=<span class="str">"email"</span> <span class="attr">type</span>=<span class="str">"email"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">*ngIf</span>=<span class="str">"form.get('email').invalid && form.get('email').touched"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">*ngIf</span>=<span class="str">"form.get('email').errors?.required"</span><span class="tag">&gt;</span>Email is required<span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">*ngIf</span>=<span class="str">"form.get('email').errors?.email"</span><span class="tag">&gt;</span>Invalid email format<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">*ngIf</span>=<span class="str">"form.errors?.passwordMismatch"</span><span class="tag">&gt;</span>Passwords do not match<span class="tag">&lt;/div&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 16 ===================== -->
+  <section class="topic-section" id="ng-material">
+    <div class="topic-header">
+      <div class="topic-num">16</div>
+      <h2>Angular Material & Flex-Layout</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Angular Material</h3>
+      <p>Angular Material is Google's official component library for Angular. It provides pre-built, styled, accessible UI components that follow Material Design guidelines. Install and import individual modules per component needed.</p>
+      <pre><span class="cm">// Import specific material modules</span>
+<span class="kw">import</span> {
+  MatCardModule, MatToolbarModule,
+  MatButtonModule, MatInputModule, MatIconModule
+} <span class="kw">from</span> <span class="str">'@angular/material'</span>;
+
+<span class="cm">&lt;!-- Use in template --&gt;</span>
+<span class="tag">&lt;mat-toolbar</span> <span class="attr">color</span>=<span class="str">"primary"</span><span class="tag">&gt;</span>My App<span class="tag">&lt;/mat-toolbar&gt;</span>
+<span class="tag">&lt;mat-card&gt;&lt;mat-card-title&gt;</span>Card Title<span class="tag">&lt;/mat-card-title&gt;&lt;/mat-card&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">mat-raised-button</span> <span class="attr">color</span>=<span class="str">"primary"</span><span class="tag">&gt;</span>Submit<span class="tag">&lt;/button&gt;</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Angular Flex-Layout</h3>
+      <p>Flex-Layout brings CSS Flexbox controls to Angular via HTML directives, with built-in responsive breakpoints.</p>
+      <pre><span class="cm">&lt;!-- fxLayout: sets flex-direction, fxLayout.xs overrides on mobile --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">fxLayout</span>=<span class="str">"row"</span> <span class="attr">fxLayout.xs</span>=<span class="str">"column"</span> <span class="attr">fxLayoutGap</span>=<span class="str">"16px"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">fxFlex</span>=<span class="str">"33%"</span><span class="tag">&gt;</span>Column 1<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">fxFlex</span>=<span class="str">"33%"</span><span class="tag">&gt;</span>Column 2<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">fxFlex</span>=<span class="str">"33%"</span><span class="tag">&gt;</span>Column 3<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="cm">&lt;!-- On desktop: 3 columns. On xs screens: stacks vertically --&gt;</span></pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Explain what <code>fxLayout</code>, <code>fxFlex</code>, and <code>fxLayoutGap</code> do. Write a flex-layout template that shows three product cards in a row on desktop but stacks them vertically on mobile (xs breakpoint).</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>fxLayout</strong> maps to CSS <code>flex-direction</code>. <code>fxLayout="row"</code> places children side by side. The responsive suffix <code>.xs</code> overrides only on extra-small screens.</p>
+          <p><strong>fxFlex</strong> maps to CSS <code>flex</code> — controls how much space a child takes. <code>fxFlex="30%"</code> means take 30% of the container width.</p>
+          <p><strong>fxLayoutGap</strong> adds spacing between flex children.</p>
+          <pre><span class="tag">&lt;div</span>
+  <span class="attr">fxLayout</span>=<span class="str">"row wrap"</span>
+  <span class="attr">fxLayout.xs</span>=<span class="str">"column"</span>
+  <span class="attr">fxLayoutGap</span>=<span class="str">"16px"</span>
+  <span class="attr">fxLayoutAlign</span>=<span class="str">"space-around"</span>
+<span class="tag">&gt;</span>
+  <span class="tag">&lt;mat-card</span> <span class="attr">*ngFor</span>=<span class="str">"let p of products"</span> <span class="attr">fxFlex</span>=<span class="str">"30%"</span> <span class="attr">fxFlex.xs</span>=<span class="str">"100%"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;mat-card-title&gt;</span>{{ p.name }}<span class="tag">&lt;/mat-card-title&gt;</span>
+    <span class="tag">&lt;mat-card-content&gt;</span>₹{{ p.price }}<span class="tag">&lt;/mat-card-content&gt;</span>
+  <span class="tag">&lt;/mat-card&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 17 ===================== -->
+  <section class="topic-section" id="ng-animations">
+    <div class="topic-header">
+      <div class="topic-num">17</div>
+      <h2>Angular Animations</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Core Animation Building Blocks</h3>
+      <ul>
+        <li><strong>trigger()</strong> — names the animation and groups states and transitions</li>
+        <li><strong>state()</strong> — defines the styles for a named animation state</li>
+        <li><strong>transition()</strong> — specifies when and how to animate between two states</li>
+        <li><strong>animate()</strong> — defines duration, delay, and easing</li>
+        <li><strong>style()</strong> — defines CSS styles for a moment in time</li>
+        <li><strong>keyframes()</strong> — defines intermediate styling steps within a transition</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Full Animation Setup</h3>
+      <pre><span class="cm">// 1. Enable in AppModule</span>
+<span class="kw">import</span> { BrowserAnimationsModule } <span class="kw">from</span> <span class="str">'@angular/platform-browser/animations'</span>;
+
+<span class="cm">// 2. Import animation functions</span>
+<span class="kw">import</span> { trigger, state, style, animate, transition } <span class="kw">from</span> <span class="str">'@angular/animations'</span>;
+
+<span class="dec">@Component</span>({
+  animations: [
+    trigger(<span class="str">'openClose'</span>, [
+      state(<span class="str">'open'</span>, style({ height: <span class="str">'200px'</span>, opacity: <span class="num">1</span>, backgroundColor: <span class="str">'yellow'</span> })),
+      state(<span class="str">'closed'</span>, style({ height: <span class="str">'100px'</span>, opacity: <span class="num">0.8</span>, backgroundColor: <span class="str">'blue'</span> })),
+      transition(<span class="str">'open => closed'</span>, [animate(<span class="str">'1s'</span>)]),
+      transition(<span class="str">'closed => open'</span>, [animate(<span class="str">'0.5s'</span>)])
+    ])
+  ]
+})
+<span class="kw">export class</span> <span class="type">OpenCloseComponent</span> {
+  isOpen = <span class="kw">true</span>;
+  toggle() { <span class="kw">this</span>.isOpen = !<span class="kw">this</span>.isOpen; }
+}</pre>
+      <pre><span class="cm">&lt;!-- Template: bind trigger to state --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">[@openClose]</span>=<span class="str">"isOpen ? 'open' : 'closed'"</span><span class="tag">&gt;</span>
+  Box is {{ isOpen ? 'Open' : 'Closed' }}
+<span class="tag">&lt;/div&gt;</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>void State & :enter / :leave Aliases</h3>
+      <p>The <code>void</code> state represents an element that is <strong>not in the DOM</strong>. Transitions involving <code>void</code> animate elements entering and leaving the page.</p>
+      <pre><span class="kw">transition</span>(<span class="str">'void => *'</span>, [...])  <span class="cm">// element enters DOM (alias: ':enter')</span>
+<span class="kw">transition</span>(<span class="str">'* => void'</span>, [...])  <span class="cm">// element leaves DOM (alias: ':leave')</span>
+
+<span class="cm">// Shorthand aliases:</span>
+<span class="kw">transition</span>(<span class="str">':enter'</span>, [
+  style({ opacity: <span class="num">0</span> }),
+  animate(<span class="str">'300ms ease-in'</span>, style({ opacity: <span class="num">1</span> }))
+])</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Animation Callbacks & Keyframes</h3>
+      <pre><span class="cm">&lt;!-- Listen for animation start/done events --&gt;</span>
+<span class="tag">&lt;div</span>
+  <span class="attr">[@openClose]</span>=<span class="str">"isOpen ? 'open' : 'closed'"</span>
+  <span class="attr">(@openClose.start)</span>=<span class="str">"onAnimStart($event)"</span>
+  <span class="attr">(@openClose.done)</span>=<span class="str">"onAnimDone($event)"</span>
+<span class="tag">&gt;&lt;/div&gt;</span>
+
+<span class="cm">// Keyframes: multiple style steps within one animate()</span>
+transition(<span class="str">'* => active'</span>, [
+  animate(<span class="str">'2s'</span>, keyframes([
+    style({ backgroundColor: <span class="str">'blue'</span> }),
+    style({ backgroundColor: <span class="str">'red'</span> }),
+    style({ backgroundColor: <span class="str">'orange'</span> })
+  ]))
+])</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Write a complete Angular animation that makes a notification card <strong>slide in from the left</strong> when it enters the DOM and <strong>fade out</strong> when it leaves. Use the <code>:enter</code> and <code>:leave</code> aliases. Show how to trigger it with <code>*ngIf</code> in the template.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">import</span> { trigger, style, animate, transition } <span class="kw">from</span> <span class="str">'@angular/animations'</span>;
+
+<span class="kw">export const</span> notificationAnim = trigger(<span class="str">'notification'</span>, [
+  transition(<span class="str">':enter'</span>, [              <span class="cm">// void => *</span>
+    style({ transform: <span class="str">'translateX(-100%)'</span>, opacity: <span class="num">0</span> }),
+    animate(<span class="str">'400ms ease-out'</span>, style({ transform: <span class="str">'translateX(0)'</span>, opacity: <span class="num">1</span> }))
+  ]),
+  transition(<span class="str">':leave'</span>, [              <span class="cm">// * => void</span>
+    animate(<span class="str">'300ms ease-in'</span>, style({ opacity: <span class="num">0</span> }))
+  ])
+]);</pre>
+          <pre><span class="cm">&lt;!-- Component with animation applied --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">*ngIf</span>=<span class="str">"showNotif"</span> <span class="attr">@notification</span> <span class="attr">class</span>=<span class="str">"notification-card"</span><span class="tag">&gt;</span>
+  Action completed successfully!
+<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">(click)</span>=<span class="str">"showNotif = !showNotif"</span><span class="tag">&gt;</span>Toggle<span class="tag">&lt;/button&gt;</span></pre>
+          <p>When <code>showNotif</code> becomes true, <code>*ngIf</code> inserts the div, triggering <code>:enter</code>. When it becomes false, the div is removed, triggering <code>:leave</code>.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Explain the difference between a <code>transition()</code> expression <code>'open => closed'</code>, <code>'* => closed'</code>, and <code>'closed &lt;=&gt; open'</code>. When would you use each?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong><code>'open =&gt; closed'</code></strong> — fires only when going specifically from the <em>open</em> state to the <em>closed</em> state. Unidirectional and specific.</p>
+          <p><strong><code>'* =&gt; closed'</code></strong> — fires when transitioning <em>to</em> the closed state from <strong>any</strong> state (including <code>void</code>). Useful when you want the same animation regardless of where you came from.</p>
+          <p><strong><code>'closed &lt;=&gt; open'</code></strong> — fires in <em>both</em> directions: <code>open → closed</code> and <code>closed → open</code>. Shorthand for two identical one-way transitions. Use when both directions should animate identically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 18 ===================== -->
+  <section class="topic-section" id="ng-testing">
+    <div class="topic-header">
+      <div class="topic-num">18</div>
+      <h2>Angular Testing (Karma + Jasmine)</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Testing Frameworks</h3>
+      <ul>
+        <li><strong>Jasmine</strong> — the testing framework. Provides <code>describe()</code>, <code>it()</code>, <code>expect()</code>, <code>beforeEach()</code> etc. for writing test specifications.</li>
+        <li><strong>Karma</strong> — the test runner. Launches a real browser, loads the app and test files, runs the Jasmine tests, and reports results. Run with <code>ng test</code>.</li>
+        <li><strong>TestBed</strong> — Angular's testing utility for creating and configuring an Angular testing module, simulating the real Angular environment.</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Test Structure: describe → beforeEach → it</h3>
+      <pre><span class="kw">import</span> { TestBed, ComponentFixture } <span class="kw">from</span> <span class="str">'@angular/core/testing'</span>;
+<span class="kw">import</span> { MyComponent } <span class="kw">from</span> <span class="str">'./my.component'</span>;
+
+describe(<span class="str">'MyComponent'</span>, () => {
+  <span class="kw">let</span> fixture: ComponentFixture&lt;MyComponent&gt;;
+  <span class="kw">let</span> component: MyComponent;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      declarations: [MyComponent]
+    });
+    fixture = TestBed.createComponent(MyComponent);
+    component = fixture.componentInstance;
+  });
+
+  it(<span class="str">'should create the component'</span>, () => {
+    expect(component).toBeTruthy();
+  });
+
+  it(<span class="str">'should have a title property'</span>, () => {
+    component.title = <span class="str">'Test Title'</span>;
+    expect(component.title).toBe(<span class="str">'Test Title'</span>);
+  });
+});
+
+<span class="cm">// Run tests:</span>
+<span class="kw">ng</span> test
+<span class="kw">ng</span> test --code-coverage</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Testing Best Practices</h3>
+      <ul>
+        <li>Use <strong>descriptive test names</strong>: <code>'should display the correct title in the header'</code></li>
+        <li>Keep each test <strong>focused on a single behavior</strong></li>
+        <li>Use <code>beforeEach</code> to share setup across tests, avoiding repetition</li>
+        <li>Avoid testing implementation details — test <strong>observable behavior</strong></li>
+        <li>Use <code>async()</code> and <code>fakeAsync()</code> for asynchronous tests</li>
+        <li>Follow the structure: <strong>describe → beforeEach → it</strong></li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Async Testing</h3>
+      <pre>it(<span class="str">'should update view after async op'</span>, async(() => {
+  component.loadData();
+  fixture.detectChanges();
+  fixture.whenStable().then(() => {
+    expect(component.data).toEqual(expectedData);
+  });
+}));</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Explain the role of <code>TestBed.configureTestingModule()</code>, <code>TestBed.createComponent()</code>, and <code>fixture.detectChanges()</code>. Why is <code>detectChanges()</code> often necessary before asserting DOM state?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>configureTestingModule()</strong> creates a temporary Angular module just for this test. It declares the component under test and imports any modules it depends on — this mimics the real AppModule setup.</p>
+          <p><strong>createComponent()</strong> instantiates the component within the test environment and returns a <code>ComponentFixture</code> — a wrapper that gives you access to both the component instance (TypeScript class) and the rendered DOM element.</p>
+          <p><strong>fixture.detectChanges()</strong> manually triggers Angular's change detection cycle. Angular does not automatically run change detection during tests. Without calling it, data bindings in the template won't be evaluated, and the DOM won't reflect the component's current state. It's required before any assertion that checks the template's rendered output.</p>
+          <pre>it(<span class="str">'should display the title'</span>, () => {
+  component.title = <span class="str">'Hello Test'</span>;
+  fixture.detectChanges(); <span class="cm">// NOW the template updates</span>
+  <span class="kw">const</span> h1 = fixture.nativeElement.querySelector(<span class="str">'h1'</span>);
+  expect(h1.textContent).toContain(<span class="str">'Hello Test'</span>);
+});</pre>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Write a complete spec file that tests a <code>CounterComponent</code> which has: a <code>count</code> property (starts at 0), an <code>increment()</code> method, and a <code>reset()</code> method. Write three meaningful tests covering creation, increment behavior, and reset behavior.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">import</span> { TestBed, ComponentFixture } <span class="kw">from</span> <span class="str">'@angular/core/testing'</span>;
+<span class="kw">import</span> { CounterComponent } <span class="kw">from</span> <span class="str">'./counter.component'</span>;
+
+describe(<span class="str">'CounterComponent'</span>, () => {
+  <span class="kw">let</span> fixture: ComponentFixture&lt;CounterComponent&gt;;
+  <span class="kw">let</span> component: CounterComponent;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      declarations: [CounterComponent]
+    });
+    fixture = TestBed.createComponent(CounterComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges(); <span class="cm">// initial change detection</span>
+  });
+
+  it(<span class="str">'should create the component successfully'</span>, () => {
+    expect(component).toBeTruthy();
+  });
+
+  it(<span class="str">'should start with count equal to 0'</span>, () => {
+    expect(component.count).toBe(<span class="num">0</span>);
+  });
+
+  it(<span class="str">'should increment count by 1 when increment() is called'</span>, () => {
+    component.increment();
+    component.increment();
+    expect(component.count).toBe(<span class="num">2</span>);
+  });
+
+  it(<span class="str">'should reset count to 0 after calling reset()'</span>, () => {
+    component.increment();
+    component.increment();
+    component.reset();
+    expect(component.count).toBe(<span class="num">0</span>);
+  });
+});</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+function toggleAnswer(btn) {
+  const answer = btn.nextElementSibling;
+  const isVisible = answer.classList.contains('visible');
+  answer.classList.toggle('visible', !isVisible);
+  btn.textContent = isVisible ? 'Show Answer' : 'Hide Answer';
+}
+
+// Sidebar active state
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('.topic-section');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(n => n.classList.remove('active'));
+      const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

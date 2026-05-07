@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Node.js, Express & MongoDB — Complete Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f0d;
+    --surface: #111712;
+    --surface2: #181f1a;
+    --border: #222d25;
+    --accent: #4ade80;
+    --accent2: #f59e0b;
+    --accent3: #60a5fa;
+    --accent4: #f87171;
+    --text: #e2e8f0;
+    --muted: #5a7060;
+    --code-bg: #080c09;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 0;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 20px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .nav-item {
+    display: block;
+    padding: 8px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(74,222,128,0.06);
+  }
+
+  .nav-section {
+    padding: 14px 20px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2d4030;
+    font-weight: 700;
+  }
+
+  .main {
+    flex: 1;
+    max-width: 900px;
+    padding: 48px 52px;
+    overflow-x: hidden;
+  }
+
+  .page-header { margin-bottom: 56px; }
+
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-header p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .topic-section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topic-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    flex-shrink: 0;
+  }
+
+  .topic-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .concept-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .concept-card p {
+    color: #94a3b8;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .concept-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .concept-card ul li {
+    color: #94a3b8;
+    font-size: 14px;
+    padding: 4px 0 4px 16px;
+    position: relative;
+  }
+
+  .concept-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .kw { color: #a78bfa; }
+  .str { color: #4ade80; }
+  .type { color: #60a5fa; }
+  .fn { color: #f9a825; }
+  .cm { color: #374a3a; font-style: italic; }
+  .num { color: #f87171; }
+  .dec { color: #fb7185; }
+  .tag { color: #38bdf8; }
+  .attr { color: #a78bfa; }
+  .key { color: #f59e0b; }
+
+  .exam-block {
+    margin-top: 28px;
+    border-left: 3px solid var(--accent2);
+    padding-left: 20px;
+  }
+
+  .exam-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .question {
+    background: rgba(245,158,11,0.05);
+    border: 1px solid rgba(245,158,11,0.18);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .answer-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: all 0.15s;
+    margin-bottom: 12px;
+  }
+
+  .answer-toggle:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  .answer {
+    display: none;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 12px;
+  }
+
+  .answer.visible { display: block; }
+  .answer p { color: #94a3b8; font-size: 13.5px; margin-bottom: 8px; }
+  .answer strong { color: var(--accent); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: #94a3b8;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .callout {
+    background: rgba(74,222,128,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+
+  .callout strong { color: var(--accent); }
+
+  .warn {
+    background: rgba(248,113,113,0.06);
+    border-left: 3px solid var(--accent4);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+
+  .warn strong { color: var(--accent4); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">Node/Express/MongoDB</div>
+
+  <div class="nav-section">Databases</div>
+  <a class="nav-item" href="#nosql">1. NoSQL & MongoDB</a>
+  <a class="nav-item" href="#mql">2. MQL & CRUD</a>
+  <a class="nav-item" href="#aggregation">3. Aggregation</a>
+  <a class="nav-item" href="#indexing">4. Indexing</a>
+  <a class="nav-item" href="#replication">5. Replication & Sharding</a>
+
+  <div class="nav-section">Web Protocols</div>
+  <a class="nav-item" href="#http">6. HTTP & HTTPS</a>
+  <a class="nav-item" href="#rest">7. REST & RESTful APIs</a>
+  <a class="nav-item" href="#auth-api">8. API Authentication</a>
+
+  <div class="nav-section">Node.js</div>
+  <a class="nav-item" href="#nodejs">9. Node.js Core</a>
+  <a class="nav-item" href="#event-loop">10. Event Loop & Non-Blocking</a>
+  <a class="nav-item" href="#modules">11. Modules & NPM</a>
+
+  <div class="nav-section">Express.js</div>
+  <a class="nav-item" href="#express">12. Express Basics</a>
+  <a class="nav-item" href="#routing">13. Routing & Route Params</a>
+  <a class="nav-item" href="#middleware">14. Middleware (All Types)</a>
+  <a class="nav-item" href="#static">15. Static Files</a>
+
+  <div class="nav-section">Mongoose</div>
+  <a class="nav-item" href="#mongoose">16. Mongoose & ODM</a>
+  <a class="nav-item" href="#mongoose-crud">17. Mongoose CRUD</a>
+  <a class="nav-item" href="#queries">18. Query Chaining</a>
+
+  <div class="nav-section">Security</div>
+  <a class="nav-item" href="#jwt">19. JWT & Authentication</a>
+  <a class="nav-item" href="#authz">20. Authorization & RBAC</a>
+
+  <div class="nav-section">Extra Topics</div>
+  <a class="nav-item" href="#http-module">21. Node.js HTTP Module</a>
+  <a class="nav-item" href="#postman">22. Postman & API Testing</a>
+  <a class="nav-item" href="#lookup">23. $lookup — Collection Joins</a>
+  <a class="nav-item" href="#async-patterns">24. Async Patterns Deep Dive</a>
+  <a class="nav-item" href="#fullstack-flow">25. Full-Stack Request Flow</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="page-header">
+    <h1>Server-Side Development<br>Node.js, Express & MongoDB</h1>
+    <p>Concept-by-concept exam preparation — deep explanations, not slide summaries</p>
+  </div>
+
+  <!-- ===================== TOPIC 1 ===================== -->
+  <section class="topic-section" id="nosql">
+    <div class="topic-header">
+      <div class="topic-num">1</div>
+      <h2>NoSQL Databases & MongoDB</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Why NoSQL? The Real Reason</h3>
+      <p>Relational databases (SQL) store data in rigid tables with predefined columns. Every row must conform to the same schema. This works perfectly for structured, predictable data like bank transactions — but becomes painful when your data shape changes often, or when each record has a different set of fields.</p>
+      <p>NoSQL ("Not Only SQL") takes a different approach: it sacrifices some guarantees of relational systems (like joins and ACID transactions across tables) in exchange for <strong>schema flexibility</strong>, <strong>horizontal scalability</strong>, and <strong>high write throughput</strong>. The tradeoff is intentional, not a bug.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Four NoSQL Data Models — Know Them All</h3>
+      <table>
+        <tr><th>Type</th><th>How data is stored</th><th>Examples</th><th>Best for</th></tr>
+        <tr><td><strong>Document Store</strong></td><td>JSON/BSON documents, each self-contained</td><td>MongoDB, CouchDB</td><td>Content, catalogs, user profiles</td></tr>
+        <tr><td><strong>Key-Value Store</strong></td><td>Simple key → value pairs, like a giant hashmap</td><td>Redis, DynamoDB</td><td>Sessions, caching, leaderboards</td></tr>
+        <tr><td><strong>Column-Family Store</strong></td><td>Rows grouped into column families; sparse columns</td><td>Cassandra, HBase</td><td>Time-series, analytics, write-heavy</td></tr>
+        <tr><td><strong>Graph Database</strong></td><td>Nodes and edges representing relationships</td><td>Neo4j, ArangoDB</td><td>Social networks, recommendations</td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>MongoDB Specifically</h3>
+      <p>MongoDB is a <strong>document-oriented database</strong>. It stores data as <strong>BSON</strong> (Binary JSON) documents — which look exactly like JSON to the developer but are stored in a compact binary format that supports richer types (dates, binary data, ObjectId, etc.).</p>
+      <p>Each document lives in a <strong>collection</strong> (analogous to a table). Documents in the same collection can have completely different fields — there is no enforced schema at the database level. A document can embed arrays and nested objects directly:</p>
+      <pre>{
+  <span class="key">"name"</span>: <span class="str">"Shanmukh"</span>,
+  <span class="key">"hobbies"</span>: [<span class="str">"birding"</span>, <span class="str">"photography"</span>, <span class="str">"cycling"</span>],  <span class="cm">// array field</span>
+  <span class="key">"role"</span>: <span class="str">"Associate Professor"</span>,
+  <span class="key">"address"</span>: {                                       <span class="cm">// embedded document</span>
+    <span class="key">"city"</span>: <span class="str">"Manipal"</span>,
+    <span class="key">"state"</span>: <span class="str">"Karnataka"</span>
+  }
+}</pre>
+      <p>Every document gets a unique <code>_id</code> field automatically (an ObjectId) unless you provide one.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>When to Use NoSQL vs SQL</h3>
+      <p>Use NoSQL when: data shape is unpredictable or changes often; you need horizontal scaling across many servers; you're building cloud-native distributed systems; or you're handling big data with high write rates.</p>
+      <p>Stick with SQL when: data has rigid, well-defined relationships; you need strict ACID guarantees; or you need complex multi-table joins.</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. A startup is building a product catalog where each product category has wildly different attributes — phones have battery specs, shoes have sizes, furniture has dimensions. Justify why MongoDB is more appropriate than a relational database, and explain at least three MongoDB features that make it suitable.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Schema flexibility:</strong> In a relational DB you'd need either dozens of nullable columns (wasteful) or a complex EAV (Entity-Attribute-Value) pattern. MongoDB lets each product document carry only its relevant fields — a phone document has <code>battery_mah</code>, a shoe document has <code>sizes: [6,7,8,9]</code>, with no wasted storage.</p>
+          <p><strong>Embedded documents:</strong> Related data (variants, reviews, specs) can live inside the product document itself. No joins needed — one read retrieves everything the product page needs.</p>
+          <p><strong>Horizontal scalability (sharding):</strong> As the catalog grows to millions of products, MongoDB can distribute data across multiple servers. A relational DB scales vertically (bigger server), which has a ceiling.</p>
+          <p><strong>High write throughput:</strong> Bulk product imports, inventory updates, and price changes are write-heavy. MongoDB's document model handles these without the overhead of maintaining referential integrity across tables.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Explain the difference between BSON and JSON. Why does MongoDB use BSON internally instead of storing plain JSON text?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>JSON</strong> (JavaScript Object Notation) is a text-based data format. It is human-readable but has limited native types: strings, numbers, booleans, arrays, objects, and null.</p>
+          <p><strong>BSON</strong> (Binary JSON) is the binary-encoded serialization of JSON-like documents. MongoDB uses BSON for three reasons:</p>
+          <p><strong>1. Richer types:</strong> BSON adds types that JSON lacks — <code>Date</code>, <code>Binary</code>, <code>ObjectId</code>, <code>Decimal128</code>, <code>Int32</code>, <code>Int64</code>. In JSON, all numbers are IEEE 754 doubles, which can lose precision for large integers.</p>
+          <p><strong>2. Speed:</strong> BSON is designed to be traversed quickly. It stores the length of each element, so the parser can skip fields it doesn't need without reading the full document.</p>
+          <p><strong>3. Space efficiency for binary data:</strong> Storing raw binary (images, files) in JSON requires Base64 encoding, inflating size by ~33%. BSON stores it natively.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 2 ===================== -->
+  <section class="topic-section" id="mql">
+    <div class="topic-header">
+      <div class="topic-num">2</div>
+      <h2>MQL & CRUD Operations</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>MongoDB Query Language (MQL) — The Mental Model</h3>
+      <p>MQL is designed to query a <strong>single collection</strong> at a time (unlike SQL which can JOIN multiple tables). Every query is a JSON-like document itself — this is intentional and elegant: you query data using the same format in which it's stored.</p>
+      <p>The basic pattern is: <code>db.collection.method(filter, options)</code>. The filter is a document that specifies matching criteria.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>CREATE — insertOne & insertMany</h3>
+      <pre><span class="cm">// Insert a single document</span>
+db.cows.insertOne({ <span class="key">name</span>: <span class="str">"buttercup"</span>, <span class="key">milk</span>: <span class="num">9</span> })
+
+<span class="cm">// Insert multiple documents at once</span>
+db.cows.insertMany([
+  { <span class="key">name</span>: <span class="str">"buttercup"</span>, <span class="key">milk</span>: <span class="num">9</span> },
+  { <span class="key">name</span>: <span class="str">"rose"</span>, <span class="key">milk</span>: <span class="num">7</span> }
+], {
+  <span class="key">writeConcern</span>: { <span class="key">w</span>: <span class="str">"majority"</span> },  <span class="cm">// wait for majority of replicas to confirm</span>
+  <span class="key">ordered</span>: <span class="kw">false</span>                      <span class="cm">// continue inserting even if one fails</span>
+})
+<span class="cm">// Returns: { acknowledged: true, insertedIds: [ObjectId(...), ...] }</span></pre>
+      <p><code>ordered: false</code> is important — with <code>true</code> (default), a failure stops all subsequent inserts. With <code>false</code>, MongoDB attempts all inserts and reports which failed.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>READ — find() and its variants</h3>
+      <pre><span class="cm">// find() returns a CURSOR (lazy iterator), not all docs at once</span>
+db.cows.find()                          <span class="cm">// all documents</span>
+db.cows.find({ <span class="key">milk</span>: <span class="num">9</span> })              <span class="cm">// exact match filter</span>
+db.cows.find({ <span class="key">age</span>: { <span class="str">$lt</span>: <span class="num">30</span> } })    <span class="cm">// comparison operator</span>
+db.cows.findOne({ <span class="key">name</span>: <span class="str">"rose"</span> })     <span class="cm">// returns first match (not a cursor)</span>
+
+<span class="cm">// Projection: include/exclude fields (1=include, 0=exclude)</span>
+db.cows.find({}, { <span class="key">name</span>: <span class="num">1</span>, <span class="key">_id</span>: <span class="num">0</span> })  <span class="cm">// only names, no _id</span>
+
+<span class="cm">// Compound condition with $and</span>
+db.cows.find({ <span class="str">$and</span>: [{ <span class="key">milk</span>: { <span class="str">$gt</span>: <span class="num">6</span> } }, { <span class="key">milk</span>: { <span class="str">$lt</span>: <span class="num">9</span> } }] })</pre>
+
+      <table>
+        <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><code>$eq</code></td><td>Equal</td><td><code>{ milk: { $eq: 9 } }</code></td></tr>
+        <tr><td><code>$gt</code></td><td>Greater than</td><td><code>{ milk: { $gt: 5 } }</code></td></tr>
+        <tr><td><code>$lt</code></td><td>Less than</td><td><code>{ milk: { $lt: 10 } }</code></td></tr>
+        <tr><td><code>$gte</code></td><td>Greater than or equal</td><td><code>{ milk: { $gte: 8 } }</code></td></tr>
+        <tr><td><code>$in</code></td><td>Matches any value in array</td><td><code>{ name: { $in: ["rose","daisy"] } }</code></td></tr>
+        <tr><td><code>$and</code></td><td>All conditions must match</td><td><code>{ $and: [{...},{...}] }</code></td></tr>
+        <tr><td><code>$or</code></td><td>Any condition must match</td><td><code>{ $or: [{...},{...}] }</code></td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>UPDATE — Update Operators</h3>
+      <pre><span class="cm">// updateOne: update the first matching document</span>
+db.cows.updateOne(
+  { <span class="key">name</span>: <span class="str">"daisy"</span> },              <span class="cm">// filter: which document(s) to update</span>
+  {
+    <span class="str">$set</span>: { <span class="key">milk</span>: <span class="num">8</span> },             <span class="cm">// $set: add/modify a field</span>
+    <span class="str">$unset</span>: { <span class="key">grass</span>: <span class="str">""</span> },         <span class="cm">// $unset: remove a field entirely</span>
+    <span class="str">$inc</span>: { <span class="key">profit</span>: <span class="num">50</span> }           <span class="cm">// $inc: increment a numeric field</span>
+  }
+)
+
+<span class="cm">// updateMany: update ALL matching documents</span>
+db.cows.updateMany({ <span class="key">milk</span>: { <span class="str">$lt</span>: <span class="num">5</span> } }, { <span class="str">$set</span>: { <span class="key">status</span>: <span class="str">"low"</span> } })</pre>
+      <div class="warn"><strong>Critical:</strong> Never update without an operator like <code>$set</code>. If you do <code>updateOne({...}, { milk: 8 })</code> without <code>$set</code>, MongoDB <em>replaces the entire document</em> with <code>{ milk: 8 }</code> — losing all other fields.</div>
+    </div>
+
+    <div class="concept-card">
+      <h3>DELETE</h3>
+      <pre><span class="cm">// deleteOne: removes first matching document</span>
+db.cows.deleteOne({ <span class="key">milk</span>: <span class="num">9</span> })
+<span class="cm">// Returns: { acknowledged: true, deletedCount: 1 }</span>
+
+<span class="cm">// deleteMany: removes all matching documents</span>
+db.cows.deleteMany({ <span class="key">status</span>: <span class="str">"inactive"</span> })
+
+<span class="cm">// Drop entire collection (use with extreme caution)</span>
+db.cows.drop()</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. You have a <code>students</code> collection with fields <code>name</code>, <code>marks</code>, and <code>grade</code>. Write MQL queries for: (a) find all students with marks between 70 and 90 (inclusive), (b) find students in grade "A" or "B", (c) update all students with marks &lt; 40 to set their <code>status</code> to "fail", (d) delete all students who are in grade "F".</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// (a) marks between 70 and 90 inclusive</span>
+db.students.find({
+  <span class="str">$and</span>: [{ <span class="key">marks</span>: { <span class="str">$gte</span>: <span class="num">70</span> } }, { <span class="key">marks</span>: { <span class="str">$lte</span>: <span class="num">90</span> } }]
+})
+<span class="cm">// Shorthand using range on same field:</span>
+db.students.find({ <span class="key">marks</span>: { <span class="str">$gte</span>: <span class="num">70</span>, <span class="str">$lte</span>: <span class="num">90</span> } })
+
+<span class="cm">// (b) grade A or B</span>
+db.students.find({ <span class="key">grade</span>: { <span class="str">$in</span>: [<span class="str">"A"</span>, <span class="str">"B"</span>] } })
+<span class="cm">// Equivalent using $or:</span>
+db.students.find({ <span class="str">$or</span>: [{ <span class="key">grade</span>: <span class="str">"A"</span> }, { <span class="key">grade</span>: <span class="str">"B"</span> }] })
+
+<span class="cm">// (c) update all with marks < 40 to set status = "fail"</span>
+db.students.updateMany(
+  { <span class="key">marks</span>: { <span class="str">$lt</span>: <span class="num">40</span> } },
+  { <span class="str">$set</span>: { <span class="key">status</span>: <span class="str">"fail"</span> } }
+)
+
+<span class="cm">// (d) delete all grade F students</span>
+db.students.deleteMany({ <span class="key">grade</span>: <span class="str">"F"</span> })</pre>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Explain the difference between <code>find()</code> and <code>findOne()</code> in terms of what they return and how they behave. Why does <code>find()</code> returning a cursor matter for performance?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><code>find()</code> returns a <strong>cursor</strong> — a pointer to the result set in the database, not the documents themselves. The documents are fetched in batches as you iterate the cursor. This is critical for performance: if your query matches 10 million documents, MongoDB does <em>not</em> load all of them into memory at once. The cursor fetches them lazily in batches (default 101 documents per batch), so your server doesn't run out of memory.</p>
+          <p><code>findOne()</code> returns <strong>a single document object</strong> (or <code>null</code>) immediately — no cursor. Under the hood, it adds a <code>limit(1)</code> to the query and returns the first match. Use it when you know you only need one result (e.g., finding a user by email).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 3 ===================== -->
+  <section class="topic-section" id="aggregation">
+    <div class="topic-header">
+      <div class="topic-num">3</div>
+      <h2>Aggregation Framework</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Why Aggregation Exists</h3>
+      <p>MQL's <code>find()</code> is great for selecting and filtering documents, but it can't <em>compute</em> things. You can't answer "what is the average milk production per cow grouped by breed?" with a plain <code>find()</code>. The <strong>Aggregation Pipeline</strong> fills this gap.</p>
+      <p>Think of the pipeline as an assembly line: documents flow through a series of stages. Each stage transforms the data and passes it to the next. Stages are executed in order, and you can have as many as you need.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Common Stages & Their MQL Equivalents</h3>
+      <table>
+        <tr><th>Stage</th><th>What it does</th><th>MQL equivalent</th></tr>
+        <tr><td><code>$match</code></td><td>Filter documents (like a WHERE clause)</td><td><code>find(query)</code></td></tr>
+        <tr><td><code>$project</code></td><td>Include/exclude/reshape fields</td><td><code>find(q, projection)</code></td></tr>
+        <tr><td><code>$sort</code></td><td>Sort documents</td><td><code>.sort(order)</code></td></tr>
+        <tr><td><code>$limit</code></td><td>Keep only N documents</td><td><code>.limit(n)</code></td></tr>
+        <tr><td><code>$skip</code></td><td>Skip N documents (for pagination)</td><td><code>.skip(n)</code></td></tr>
+        <tr><td><code>$group</code></td><td>Group documents by key, compute aggregates</td><td>No equivalent in MQL</td></tr>
+        <tr><td><code>$lookup</code></td><td>Join data from another collection</td><td>No equivalent in MQL</td></tr>
+        <tr><td><code>$count</code></td><td>Count documents</td><td><code>.count()</code></td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>A Full Pipeline Example — Step by Step</h3>
+      <pre>db.cows.aggregate([
+  <span class="cm">// Stage 1: Filter — keep only cows with milk < 9</span>
+  { <span class="str">$match</span>: { <span class="key">milk</span>: { <span class="str">$lt</span>: <span class="num">9</span> } } },
+
+  <span class="cm">// Stage 2: Group — group by milk value, count each group, avg price</span>
+  { <span class="str">$group</span>: {
+    <span class="key">_id</span>: <span class="str">'$milk'</span>,              <span class="cm">// group by the 'milk' field value</span>
+    <span class="key">total</span>: { <span class="str">$sum</span>: <span class="num">1</span> },        <span class="cm">// count documents in this group</span>
+    <span class="key">avgPrice</span>: { <span class="str">$avg</span>: <span class="str">'$price'</span> } <span class="cm">// average of 'price' field</span>
+  }},
+
+  <span class="cm">// Stage 3: Sort by avgPrice descending (-1)</span>
+  { <span class="str">$sort</span>: { <span class="key">avgPrice</span>: <span class="num">-1</span> } }
+])</pre>
+      <p>Data flows: all cow documents → filtered to those with milk &lt; 9 → grouped and counted → sorted by average price. Each stage only sees the output of the previous stage.</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Write an aggregation pipeline on an <code>orders</code> collection (fields: <code>customerId</code>, <code>amount</code>, <code>status</code>) that: (a) filters only completed orders, (b) groups by <code>customerId</code> to find the total order value and count per customer, (c) sorts by total value descending, (d) returns only the top 5 customers.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre>db.orders.aggregate([
+  <span class="cm">// (a) filter: only completed orders</span>
+  { <span class="str">$match</span>: { <span class="key">status</span>: <span class="str">"completed"</span> } },
+
+  <span class="cm">// (b) group by customer, sum amount, count orders</span>
+  { <span class="str">$group</span>: {
+    <span class="key">_id</span>: <span class="str">"$customerId"</span>,
+    <span class="key">totalValue</span>: { <span class="str">$sum</span>: <span class="str">"$amount"</span> },
+    <span class="key">orderCount</span>: { <span class="str">$sum</span>: <span class="num">1</span> }
+  }},
+
+  <span class="cm">// (c) sort by totalValue descending</span>
+  { <span class="str">$sort</span>: { <span class="key">totalValue</span>: <span class="num">-1</span> } },
+
+  <span class="cm">// (d) top 5 only</span>
+  { <span class="str">$limit</span>: <span class="num">5</span> }
+])</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 4 ===================== -->
+  <section class="topic-section" id="indexing">
+    <div class="topic-header">
+      <div class="topic-num">4</div>
+      <h2>Indexing in MongoDB</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What an Index Actually Does</h3>
+      <p>Without an index, MongoDB performs a <strong>collection scan</strong> — it reads every document to find matches. For a collection of 10 million documents, that's 10 million reads per query. This is called a <strong>COLLSCAN</strong> and is catastrophically slow at scale.</p>
+      <p>An index is a separate data structure (a B-Tree) that holds a subset of fields in sorted order, along with pointers back to the full document. When a query uses an indexed field, MongoDB walks the B-Tree in O(log n) time instead of scanning all documents — an <strong>IXSCAN</strong>.</p>
+      <pre><span class="cm">// Create index on 'milk' ascending, 'price' descending</span>
+db.cows.createIndex({ <span class="key">milk</span>: <span class="num">1</span>, <span class="key">price</span>: <span class="num">-1</span> })
+<span class="cm">// 1 = ascending, -1 = descending</span>
+
+<span class="cm">// View all indexes on a collection</span>
+db.cows.getIndexes()
+
+<span class="cm">// Check if a query uses an index (look for "IXSCAN" vs "COLLSCAN")</span>
+db.cows.find({ milk: { <span class="str">$gt</span>: <span class="num">5</span> } }).explain(<span class="str">"executionStats"</span>)</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Index Types — When to Use Each</h3>
+      <table>
+        <tr><th>Index Type</th><th>What it indexes</th><th>Use case</th></tr>
+        <tr><td><strong>Single Field</strong></td><td>One field</td><td>Queries filtering on one field</td></tr>
+        <tr><td><strong>Compound Index</strong></td><td>Multiple fields together</td><td>Queries with multiple filter/sort fields; follows ESR rule</td></tr>
+        <tr><td><strong>Text Index</strong></td><td>String content for text search</td><td>Full-text search (<code>$text</code> queries)</td></tr>
+        <tr><td><strong>TTL (Time-To-Live)</strong></td><td>A Date field</td><td>Auto-delete documents after N seconds (sessions, logs, OTP)</td></tr>
+        <tr><td><strong>Partial Index</strong></td><td>Only documents matching a filter</td><td>Index only active users, reduces index size</td></tr>
+        <tr><td><strong>Geospatial</strong></td><td>2D/spherical coordinates</td><td>Location-based queries (nearby restaurants, etc.)</td></tr>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>The tradeoff:</strong> Indexes speed up reads but slow down writes — every insert/update/delete must also update all relevant indexes. Never create indexes blindly; only index fields you actually query on.
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Explain the difference between a Single Field index and a Compound index. Given a query that filters by <code>status</code> and sorts by <code>createdAt</code>, would a single-field index on <code>status</code> alone be sufficient? Design the optimal index and justify it.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>A <strong>Single Field index</strong> covers one field only. A <strong>Compound index</strong> covers multiple fields in a specific order — the order matters because it determines which prefixes of the index can be used.</p>
+          <p>For the query <code>db.orders.find({ status: "active" }).sort({ createdAt: -1 })</code>:</p>
+          <p>A single index on <code>status</code> helps MongoDB find matching documents quickly, but then MongoDB must sort them in memory (an in-memory sort has a 100MB limit). For large result sets this becomes a bottleneck.</p>
+          <p>The optimal index is a <strong>compound index</strong> following the <strong>ESR rule</strong> (Equality, Sort, Range):</p>
+          <pre>db.orders.createIndex({ <span class="key">status</span>: <span class="num">1</span>, <span class="key">createdAt</span>: <span class="num">-1</span> })</pre>
+          <p>This lets MongoDB use the index for both filtering AND sorting — no in-memory sort required. The query executor can walk the index in the desired order directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 5 ===================== -->
+  <section class="topic-section" id="replication">
+    <div class="topic-header">
+      <div class="topic-num">5</div>
+      <h2>Replication & Sharding</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Replication — High Availability</h3>
+      <p>A <strong>Replica Set</strong> is a group of MongoDB servers that all hold the same data. It consists of:</p>
+      <ul>
+        <li><strong>Primary</strong> — the only node that accepts write operations. Replicates writes to secondaries via an operations log (oplog).</li>
+        <li><strong>Secondary</strong> — continuously replicates from the primary. Can serve read operations. If the primary fails, secondaries elect a new primary automatically.</li>
+        <li><strong>Arbiter</strong> — does not hold data; exists only to vote in elections when you need an odd number of voting members to avoid ties.</li>
+      </ul>
+      <p>Replication provides: <strong>fault tolerance</strong> (survive a server failure), <strong>automatic failover</strong> (no manual intervention), and <strong>read scaling</strong> (reads can be distributed to secondaries).</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Sharding — Horizontal Scaling</h3>
+      <p>Even a replica set stores the complete dataset on each node. When a dataset grows beyond what one server can hold, you <strong>shard</strong> — distribute data across multiple servers (shards), each responsible for a subset of the data.</p>
+      <p>A shard key is chosen (e.g., <code>userId</code>), and MongoDB divides documents across shards based on that key. The <strong>mongos</strong> router receives queries and directs them to the correct shard(s).</p>
+      <p>Sharding improves: write throughput (parallel writes to different shards), storage capacity (data distributed), and read performance (targeted queries go to one shard).</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. A production MongoDB setup has 3 nodes: one primary and two secondaries. The primary server crashes. Describe exactly what happens in the next 10 seconds. What role does the Arbiter play differently here?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>When the primary becomes unreachable, the secondaries detect this via heartbeat timeouts (default 10 seconds). The two remaining secondaries hold an <strong>election</strong>. Each secondary votes for itself or another node based on factors like replication lag and priority settings. The secondary with the most up-to-date oplog and highest votes becomes the new primary. The entire election process typically completes in under 12 seconds.</p>
+          <p>During the election window, writes are rejected (no primary available). Reads from secondaries may continue if the read preference allows it.</p>
+          <p><strong>Arbiter's role difference:</strong> An Arbiter holds no data at all. In a 2-node replica set (1 primary + 1 secondary), if the primary fails, the secondary cannot elect itself (it needs a majority: 2 out of 2 votes but only has 1). Adding an Arbiter gives 3 voters total — the secondary gets 2 votes (its own + arbiter's) and can elect itself. The arbiter provides a vote without requiring another full data-bearing server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 6 ===================== -->
+  <section class="topic-section" id="http">
+    <div class="topic-header">
+      <div class="topic-num">6</div>
+      <h2>HTTP & HTTPS</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>HTTP — The Protocol Underlying the Web</h3>
+      <p>HTTP (HyperText Transfer Protocol) is the application-layer protocol used to transfer data between a client (browser) and a server. Key properties:</p>
+      <ul>
+        <li><strong>Stateless</strong> — each request is completely independent. The server has no memory of previous requests from the same client. (Cookies/sessions are mechanisms added on top to work around this.)</li>
+        <li><strong>Request-Response model</strong> — client always initiates; server always responds.</li>
+        <li><strong>Port 80</strong> by default.</li>
+        <li><strong>Plain text</strong> — data transmitted without encryption; anyone intercepting traffic can read it.</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>HTTP Request Structure</h3>
+      <p>An HTTP request has three parts:</p>
+      <ul>
+        <li><strong>Request Line</strong> — <code>METHOD URL HTTP/version</code>, e.g., <code>GET /api/users HTTP/1.1</code></li>
+        <li><strong>Headers</strong> — key-value metadata (e.g., <code>Content-Type: application/json</code>, <code>Authorization: Bearer token</code>)</li>
+        <li><strong>Body</strong> — only for POST/PUT/PATCH; contains the data being sent</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>HTTP Response & Status Codes</h3>
+      <p>Response structure: <strong>Status Line</strong> + <strong>Headers</strong> + <strong>Body</strong></p>
+      <table>
+        <tr><th>Range</th><th>Meaning</th><th>Key examples</th></tr>
+        <tr><td>1xx</td><td>Informational</td><td>100 Continue</td></tr>
+        <tr><td>2xx</td><td>Success</td><td>200 OK, 201 Created, 204 No Content</td></tr>
+        <tr><td>3xx</td><td>Redirection</td><td>301 Moved Permanently, 302 Found</td></tr>
+        <tr><td>4xx</td><td>Client Error</td><td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found</td></tr>
+        <tr><td>5xx</td><td>Server Error</td><td>500 Internal Server Error, 503 Service Unavailable</td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>HTTPS — HTTP + TLS Encryption</h3>
+      <p>HTTPS adds a <strong>TLS (Transport Layer Security)</strong> layer beneath HTTP. Before any HTTP data is exchanged, client and server perform a <strong>TLS handshake</strong>: they negotiate an encryption algorithm and exchange keys. All subsequent traffic is encrypted.</p>
+      <p>HTTPS provides three guarantees:</p>
+      <ul>
+        <li><strong>Confidentiality</strong> — data is encrypted in transit; no eavesdropping</li>
+        <li><strong>Authentication</strong> — the server proves its identity via a digital certificate signed by a trusted Certificate Authority (CA)</li>
+        <li><strong>Integrity</strong> — data cannot be tampered with during transit (any modification is detected)</li>
+      </ul>
+      <p>HTTPS uses <strong>port 443</strong>. Without HTTPS, any network between client and server (ISPs, routers, WiFi hotspots) can read or modify the data — this is a Man-in-the-Middle (MITM) attack.</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. HTTP is described as "stateless." Explain precisely what this means and what problem it creates for web applications. How do web developers solve this problem?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>Stateless means the server treats every incoming HTTP request as a completely fresh interaction. It has zero memory of any previous request, even from the same client. Request #5 from a user is indistinguishable to the server from Request #1 — unless the request carries identifying information itself.</p>
+          <p><strong>The problem:</strong> Web applications need state. A shopping cart requires the server to know what items you added in your previous 10 requests. An authenticated user needs to stay "logged in" across many requests. Statelessness makes all of this impossible natively.</p>
+          <p><strong>Solutions developers use:</strong></p>
+          <p><strong>Cookies:</strong> The server sends a <code>Set-Cookie</code> header in a response. The browser stores it and automatically sends it back in every subsequent request. The cookie typically contains a session ID.</p>
+          <p><strong>Server-side sessions:</strong> The server stores session data in memory or a database (Redis), keyed by session ID. The cookie contains only the ID; the actual data lives server-side.</p>
+          <p><strong>JWT (JSON Web Tokens):</strong> The server issues a signed token containing the user's state (user ID, roles). The client stores it and sends it in every request's <code>Authorization</code> header. The server validates the signature and reads the state — no server-side storage needed.</p>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-text">Q2. Differentiate between 401 and 403 HTTP status codes. Give a real-world scenario where each would be returned, and explain why using the wrong one would be misleading.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>401 Unauthorized</strong> means: "You have not identified yourself. Please authenticate first." The name is misleading — it really means "unauthenticated." The server doesn't know who you are yet. Example: making a request to <code>/api/profile</code> without including an <code>Authorization</code> header or with an expired JWT.</p>
+          <p><strong>403 Forbidden</strong> means: "I know who you are, but you don't have permission to do this." Authentication succeeded; authorization failed. Example: a regular user trying to access <code>/api/admin/users</code> — the server verifies the JWT, identifies the user as "role: user," and refuses access.</p>
+          <p><strong>Why the wrong code matters:</strong> If you return 403 for an unauthenticated request, the client may think it's permanently banned and won't even try to log in. If you return 401 for a role-permission failure, the client may prompt the user to re-authenticate, which won't help since they're already logged in — they just don't have the right role.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 7 ===================== -->
+  <section class="topic-section" id="rest">
+    <div class="topic-header">
+      <div class="topic-num">7</div>
+      <h2>REST & RESTful APIs</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>REST — What It Actually Is</h3>
+      <p>REST (Representational State Transfer) is an <strong>architectural style</strong>, not a protocol or standard. It defines a set of constraints for designing networked systems. An API that follows these constraints is called "RESTful."</p>
+      <p>The core constraints:</p>
+      <ul>
+        <li><strong>Stateless</strong> — each request contains all information needed to process it. No client state stored on the server.</li>
+        <li><strong>Client-Server</strong> — clear separation; client handles UI, server handles data.</li>
+        <li><strong>Resource-Based</strong> — everything is a "resource" (user, product, order) identified by a URI. Resources are nouns, not verbs.</li>
+        <li><strong>Uniform Interface</strong> — standard HTTP methods map to CRUD operations.</li>
+        <li><strong>Cacheable</strong> — responses should indicate whether they can be cached, reducing server load.</li>
+        <li><strong>Layered System</strong> — client doesn't know if it's talking to the actual server or a proxy/load balancer.</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>HTTP Methods → CRUD Mapping</h3>
+      <table>
+        <tr><th>HTTP Method</th><th>CRUD Operation</th><th>Typical URI</th><th>Idempotent?</th></tr>
+        <tr><td><strong>GET</strong></td><td>Read</td><td><code>GET /api/books</code> or <code>/api/books/1</code></td><td>Yes</td></tr>
+        <tr><td><strong>POST</strong></td><td>Create</td><td><code>POST /api/books</code></td><td>No</td></tr>
+        <tr><td><strong>PUT</strong></td><td>Update (replace)</td><td><code>PUT /api/books/1</code></td><td>Yes</td></tr>
+        <tr><td><strong>PATCH</strong></td><td>Update (partial)</td><td><code>PATCH /api/books/1</code></td><td>Yes</td></tr>
+        <tr><td><strong>DELETE</strong></td><td>Delete</td><td><code>DELETE /api/books/1</code></td><td>Yes</td></tr>
+      </table>
+      <p><strong>Idempotent</strong> means calling the same operation multiple times produces the same result. GET /books/1 always returns the same book. DELETE /books/1 twice — second call still results in "book doesn't exist." POST is NOT idempotent — calling it twice creates two books.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>RESTful URI Design — Good vs Bad</h3>
+      <table>
+        <tr><th>Bad (uses verbs)</th><th>Good (uses nouns + HTTP method)</th></tr>
+        <tr><td><code>GET /getUser/1</code></td><td><code>GET /users/1</code></td></tr>
+        <tr><td><code>POST /createUser</code></td><td><code>POST /users</code></td></tr>
+        <tr><td><code>GET /deleteUser/1</code></td><td><code>DELETE /users/1</code></td></tr>
+        <tr><td><code>POST /updateUser/1</code></td><td><code>PUT /users/1</code></td></tr>
+      </table>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Design a RESTful API for a library system. Show the complete URI structure with HTTP methods for: listing all books, getting a specific book, adding a new book, updating a book's availability, deleting a book, and listing all books by a specific author. Justify your URI design choices.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// List all books</span>
+<span class="str">GET</span>    /api/v1/books
+
+<span class="cm">// Get a specific book by ID</span>
+<span class="str">GET</span>    /api/v1/books/:id
+
+<span class="cm">// Add a new book (body contains book data)</span>
+<span class="str">POST</span>   /api/v1/books
+
+<span class="cm">// Update a book's availability (PATCH = partial update)</span>
+<span class="str">PATCH</span>  /api/v1/books/:id
+
+<span class="cm">// Replace entire book record (PUT = full replacement)</span>
+<span class="str">PUT</span>    /api/v1/books/:id
+
+<span class="cm">// Delete a book</span>
+<span class="str">DELETE</span> /api/v1/books/:id
+
+<span class="cm">// List all books by a specific author (query param for filtering)</span>
+<span class="str">GET</span>    /api/v1/books?author=John+Doe
+<span class="cm">// OR as a nested resource:</span>
+<span class="str">GET</span>    /api/v1/authors/:authorId/books</pre>
+          <p>Justification: URIs use nouns (books, authors), not verbs. The HTTP method communicates the action. <code>/api/v1/</code> prefix versions the API — future changes can use <code>/api/v2/</code> without breaking existing clients. Query parameters handle filtering, not separate endpoints.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 8 ===================== -->
+  <section class="topic-section" id="auth-api">
+    <div class="topic-header">
+      <div class="topic-num">8</div>
+      <h2>API Authentication Methods</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Three Main Approaches</h3>
+      <table>
+        <tr><th>Method</th><th>How it works</th><th>Security level</th><th>Key weakness</th></tr>
+        <tr><td><strong>API Keys</strong></td><td>Client sends key in query param or header</td><td>Low-Medium</td><td>Key exposed in URLs, no expiry by default</td></tr>
+        <tr><td><strong>Basic Auth</strong></td><td>username:password Base64-encoded in header</td><td>Low (without HTTPS)</td><td>Credentials sent every request; Base64 is not encryption</td></tr>
+        <tr><td><strong>JWT</strong></td><td>Signed token in Authorization header</td><td>High</td><td>Token can't be revoked before expiry without a denylist</td></tr>
+        <tr><td><strong>OAuth 2.0</strong></td><td>Third-party grants access tokens</td><td>Very High</td><td>Complex to implement correctly</td></tr>
+      </table>
+    </div>
+
+    <div class="concept-card">
+      <h3>API Security Best Practices</h3>
+      <ul>
+        <li><strong>Always use HTTPS</strong> — without it, all of the above are compromised regardless</li>
+        <li><strong>Validate all input</strong> — prevent injection attacks; never trust client data</li>
+        <li><strong>Rate limiting</strong> — limit requests per IP/user per time window to prevent brute-force and DDoS</li>
+        <li><strong>Secure sensitive data</strong> — never log passwords or tokens; hash passwords with bcrypt</li>
+        <li><strong>Least privilege</strong> — tokens/keys should only have the permissions they need</li>
+      </ul>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Basic Auth sends credentials as <code>base64(username:password)</code>. A student says "Base64 is a form of encryption so Basic Auth is secure." Explain precisely why this is wrong, and explain what must be in place for Basic Auth to be acceptable.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>The student is fundamentally wrong: <strong>Base64 is an encoding, not encryption</strong>. The distinction is critical. Encoding transforms data to a different representation for the purpose of safe transmission — it uses no key and is trivially reversible. Anyone who intercepts the header <code>Authorization: Basic dXNlcjpwYXNz</code> can decode it immediately using any Base64 decoder (<code>dXNlcjpwYXNz</code> → <code>user:pass</code>).</p>
+          <p>Encryption, by contrast, requires a key to decode. Without the key, the data is unreadable.</p>
+          <p>Basic Auth is only acceptable when: (1) the entire connection is secured with <strong>HTTPS/TLS</strong>, which encrypts the entire HTTP request including headers — so even though the Authorization header is Base64, the TLS layer wraps everything in real encryption; and (2) ideally over a trusted network only (internal APIs, not public internet).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 9 ===================== -->
+  <section class="topic-section" id="nodejs">
+    <div class="topic-header">
+      <div class="topic-num">9</div>
+      <h2>Node.js — Core Concepts</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What Node.js Is and Isn't</h3>
+      <p>Node.js is <strong>not a programming language</strong> and not a framework. It is a <strong>JavaScript runtime environment</strong> — it allows JavaScript (which was designed for browsers) to run outside the browser, on a server or any machine.</p>
+      <p>It is built on <strong>Google's V8 engine</strong> (the same engine that runs JavaScript in Chrome). V8 compiles JavaScript directly to native machine code — this is why Node.js execution is fast.</p>
+      <p>The key innovation: Node.js adds APIs for file system access, networking, operating system interactions, and more — things browsers restrict for security reasons. Suddenly, one language (JavaScript) can run everywhere.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Node.js Feature Set</h3>
+      <ul>
+        <li><strong>Asynchronous & Event-Driven</strong> — all I/O operations are non-blocking; results are handled via callbacks/promises when ready</li>
+        <li><strong>Single-Threaded</strong> — one thread handles all requests via the event loop (no thread-per-request model)</li>
+        <li><strong>Fast execution</strong> — V8 JIT compilation; no startup overhead</li>
+        <li><strong>NPM ecosystem</strong> — over 2 million packages; the largest package registry in the world</li>
+        <li><strong>Cross-platform</strong> — runs identically on Windows, macOS, Linux</li>
+        <li><strong>Shared language</strong> — same JavaScript on client and server; full-stack JS teams</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>What Node.js is Best For</h3>
+      <p>Node.js excels at <strong>I/O-intensive, real-time, concurrent applications</strong>: APIs, chat applications, streaming services, collaborative tools, and anything involving many simultaneous connections doing mostly waiting (waiting for DB, waiting for file, waiting for network).</p>
+      <p>It is <strong>not ideal for CPU-intensive tasks</strong> (video encoding, heavy computation) because its single-threaded event loop will be blocked while the CPU-heavy task runs, freezing all other requests.</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Node.js uses a "single-threaded event loop" model. A traditional Java web server uses one thread per request. Compare these two architectures: under what conditions does Node's model win? When does Java's model win? What happens to a Node.js server if a single request runs a CPU-heavy computation for 5 seconds?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Traditional thread-per-request (Java/Apache):</strong> Each incoming request gets its own OS thread. Threads are heavy (1-2MB of memory each, context-switching overhead). With 10,000 simultaneous connections, you need 10,000 threads — this exhausts memory and CPU time is lost to context switching. This is the "C10K problem."</p>
+          <p><strong>Node.js single-threaded event loop:</strong> All requests share one thread. When a request needs to wait (for a DB query, file read, API call), Node yields the thread to handle other requests. The original request resumes when its data is ready. With 10,000 simultaneous connections mostly waiting for I/O, Node handles them all on one thread with minimal overhead.</p>
+          <p><strong>Node wins</strong> when: connections are high-concurrency and mostly I/O-bound (APIs, real-time apps, streaming).</p>
+          <p><strong>Java wins</strong> when: requests are CPU-intensive (computation, data processing) — multi-threading can run them truly in parallel across CPU cores.</p>
+          <p><strong>5-second CPU task scenario:</strong> If any handler runs synchronous CPU computation for 5 seconds, the event loop is <em>blocked</em> — no other requests can be processed during those 5 seconds. All incoming requests queue up. The server appears frozen. This is the single biggest risk in Node.js: never block the event loop with heavy synchronous computation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 10 ===================== -->
+  <section class="topic-section" id="event-loop">
+    <div class="topic-header">
+      <div class="topic-num">10</div>
+      <h2>Event Loop, Blocking vs Non-Blocking I/O</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Blocking vs Non-Blocking — The Key Difference</h3>
+      <p><strong>Blocking (synchronous):</strong> The program stops and waits for the operation to complete before moving to the next line. Nothing else can happen during the wait.</p>
+      <p><strong>Non-blocking (asynchronous):</strong> The operation is <em>initiated</em>, and the program moves on immediately. A callback/promise runs when the operation eventually completes — meanwhile the event loop handles other tasks.</p>
+      <pre><span class="cm">// BLOCKING: execution stops here until file is fully read</span>
+<span class="kw">const</span> fs = require(<span class="str">'fs'</span>);
+<span class="kw">const</span> data = fs.readFileSync(<span class="str">'./test.txt'</span>);
+console.log(data.toString());
+console.log(<span class="str">'This runs AFTER the file is read'</span>);
+<span class="cm">// Output: file contents, then "This runs AFTER..."</span>
+
+<span class="cm">// NON-BLOCKING: execution continues immediately</span>
+fs.readFile(<span class="str">'./test.txt'</span>, (err, data) => {
+  <span class="kw">if</span> (err) console.log(err);
+  console.log(data.toString()); <span class="cm">// runs LATER, when file ready</span>
+});
+console.log(<span class="str">'This runs BEFORE the file content is logged!'</span>);
+<span class="cm">// Output: "This runs BEFORE...", then file contents</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Callbacks — The Mechanism</h3>
+      <p>A callback is a function passed as an argument to another function, to be called when an async operation completes. Node.js uses the <strong>error-first callback convention</strong>: the first argument to the callback is always an error object (or null if no error).</p>
+      <pre><span class="kw">const</span> fs = require(<span class="str">'fs'</span>);
+
+<span class="cm">// Pattern: API_function(data, callback(err, result) => { ... })</span>
+fs.readFile(<span class="str">'./config.json'</span>, (err, data) => {
+  <span class="kw">if</span> (err) {
+    console.error(<span class="str">'Read failed:'</span>, err.message);
+    <span class="kw">return</span>; <span class="cm">// always return early on error</span>
+  }
+  console.log(<span class="str">'File content:'</span>, data.toString());
+});
+
+<span class="cm">// Sync write (blocks)</span>
+fs.writeFileSync(<span class="str">'./output.txt'</span>, <span class="str">'Hello'</span>);
+
+<span class="cm">// Async write (non-blocking)</span>
+fs.writeFile(<span class="str">'./output.txt'</span>, <span class="str">'Hello'</span>, (err) => {
+  <span class="kw">if</span> (err) console.error(err);
+  console.log(<span class="str">'Write complete'</span>);
+});</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Predict the exact output of the following code and explain why:</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">const</span> fs = require(<span class="str">'fs'</span>);
+console.log(<span class="str">'A'</span>);
+fs.readFile(<span class="str">'./data.txt'</span>, (err, data) => {
+  console.log(<span class="str">'B'</span>);
+});
+console.log(<span class="str">'C'</span>);</pre>
+          <p><strong>Output: A, C, B</strong></p>
+          <p><strong>Explanation:</strong> JavaScript executes synchronously line by line. <code>console.log('A')</code> runs first. <code>fs.readFile()</code> is called — this initiates the file read operation and registers the callback, then <em>immediately returns</em> without waiting. Execution continues to <code>console.log('C')</code>, which prints C. When the file read eventually completes (some milliseconds later), the event loop picks up the callback and runs it, printing B. This is the core of asynchronous Node.js behavior.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 11 ===================== -->
+  <section class="topic-section" id="modules">
+    <div class="topic-header">
+      <div class="topic-num">11</div>
+      <h2>Node.js Modules & NPM</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Module System</h3>
+      <p>Node.js uses the <strong>CommonJS module system</strong>. Each file is treated as a module with its own scope — variables defined in one file are not accessible in another unless explicitly exported. This prevents naming conflicts and promotes encapsulation.</p>
+      <p>Three types of modules:</p>
+      <ul>
+        <li><strong>Core modules</strong> — built into Node.js, no installation needed (<code>fs</code>, <code>http</code>, <code>path</code>, <code>os</code>, <code>url</code>, <code>querystring</code>, etc.)</li>
+        <li><strong>Local modules</strong> — your own files; import with relative path (<code>./myModule</code>)</li>
+        <li><strong>Third-party modules</strong> — installed via NPM; imported by name (<code>express</code>, <code>mongoose</code>)</li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Exporting & Importing — Two Patterns</h3>
+      <pre><span class="cm">// --- Default Export (module.exports) ---</span>
+<span class="cm">// logger.js</span>
+module.exports = <span class="kw">function</span> <span class="fn">log</span>(message) {
+  console.log(<span class="str">`[LOG]: ${message}`</span>);
+};
+
+<span class="cm">// app.js: import the default export under any name</span>
+<span class="kw">const</span> logger = require(<span class="str">'./logger'</span>);
+<span class="fn">logger</span>(<span class="str">'Server started'</span>);
+
+<span class="cm">// --- Named Exports (exports.name) ---</span>
+<span class="cm">// math.js</span>
+exports.add = (a, b) => a + b;
+exports.multiply = (a, b) => a * b;
+
+<span class="cm">// app.js: destructure what you need</span>
+<span class="kw">const</span> { add, multiply } = require(<span class="str">'./math'</span>);
+console.log(<span class="fn">add</span>(<span class="num">2</span>, <span class="num">3</span>));  <span class="cm">// 5</span></pre>
+      <div class="warn"><strong>Don't mix both patterns in one file:</strong> <code>module.exports</code> overrides <code>exports</code> entirely. If you assign <code>module.exports = {...}</code>, any previous <code>exports.something</code> assignments are ignored.</div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Important Core Modules</h3>
+      <table>
+        <tr><th>Module</th><th>Purpose</th><th>Key methods</th></tr>
+        <tr><td><code>fs</code></td><td>File system I/O</td><td><code>readFile</code>, <code>writeFile</code>, <code>readFileSync</code></td></tr>
+        <tr><td><code>http</code></td><td>Create HTTP servers</td><td><code>createServer</code>, <code>request</code></td></tr>
+        <tr><td><code>path</code></td><td>File path utilities</td><td><code>join</code>, <code>resolve</code>, <code>dirname</code>, <code>__dirname</code></td></tr>
+        <tr><td><code>os</code></td><td>Operating system info</td><td><code>platform</code>, <code>cpus</code>, <code>freemem</code></td></tr>
+        <tr><td><code>url</code></td><td>Parse/format URLs</td><td><code>parse</code>, <code>URL</code> class</td></tr>
+        <tr><td><code>querystring</code></td><td>Handle URL query strings</td><td><code>parse</code>, <code>stringify</code></td></tr>
+      </table>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Create a local module <code>validator.js</code> that exports two named functions: <code>isEmail(str)</code> (returns true if str contains @) and <code>isPhoneNumber(str)</code> (returns true if str is 10 digits). Show how to import and use them in <code>app.js</code>.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// --- validator.js ---</span>
+exports.isEmail = <span class="kw">function</span>(str) {
+  <span class="kw">return</span> str.includes(<span class="str">'@'</span>) && str.includes(<span class="str">'.'</span>);
+};
+
+exports.isPhoneNumber = <span class="kw">function</span>(str) {
+  <span class="kw">return</span> /^\d{10}$/.test(str); <span class="cm">// exactly 10 digits</span>
+};
+
+<span class="cm">// --- app.js ---</span>
+<span class="kw">const</span> { isEmail, isPhoneNumber } = require(<span class="str">'./validator'</span>);
+
+console.log(<span class="fn">isEmail</span>(<span class="str">'user@example.com'</span>)); <span class="cm">// true</span>
+console.log(<span class="fn">isEmail</span>(<span class="str">'notanemail'</span>));        <span class="cm">// false</span>
+console.log(<span class="fn">isPhoneNumber</span>(<span class="str">'9876543210'</span>));  <span class="cm">// true</span>
+console.log(<span class="fn">isPhoneNumber</span>(<span class="str">'12345'</span>));       <span class="cm">// false</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 12 ===================== -->
+  <section class="topic-section" id="express">
+    <div class="topic-header">
+      <div class="topic-num">12</div>
+      <h2>Express.js — Basics</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Why Express Over Raw Node.js http Module?</h3>
+      <p>Node.js's built-in <code>http</code> module can create a web server, but it requires you to manually parse URLs, handle routing with if-else chains, parse request bodies, and manage everything yourself. This gets unwieldy fast.</p>
+      <p>Express is a minimal framework that wraps Node's http module and provides: clean routing, middleware pipeline, body parsing, response helpers, static file serving — all in a composable, readable API.</p>
+      <pre><span class="cm">// Raw Node.js http — ugly manual routing</span>
+<span class="kw">const</span> http = require(<span class="str">'http'</span>);
+http.createServer((req, res) => {
+  <span class="kw">if</span> (req.method === <span class="str">'GET'</span> && req.url === <span class="str">'/'</span>) {
+    res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/plain'</span> });
+    res.write(<span class="str">'Home page'</span>);
+    res.end();
+  } <span class="cm">// ...more if-else for every route</span>
+}).listen(<span class="num">3000</span>);
+
+<span class="cm">// Express — clean and readable</span>
+<span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+
+app.get(<span class="str">'/'</span>, (req, res) => res.send(<span class="str">'Home page'</span>));
+app.post(<span class="str">'/users'</span>, (req, res) => res.status(<span class="num">201</span>).json(req.body));
+
+app.listen(<span class="num">3000</span>);</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Key HTTP Methods in Express</h3>
+      <pre><span class="kw">const</span> app = express();
+app.use(express.json()); <span class="cm">// parse JSON request bodies</span>
+
+app.get(<span class="str">'/users'</span>, (req, res) => {
+  res.json([{ id: <span class="num">1</span>, name: <span class="str">'Alice'</span> }]);
+});
+
+app.post(<span class="str">'/users'</span>, (req, res) => {
+  <span class="kw">const</span> newUser = req.body; <span class="cm">// parsed from JSON body</span>
+  res.status(<span class="num">201</span>).json(newUser);
+});
+
+app.put(<span class="str">'/users/:id'</span>, (req, res) => {
+  res.json({ message: <span class="str">`User ${req.params.id} updated`</span> });
+});
+
+app.delete(<span class="str">'/users/:id'</span>, (req, res) => {
+  res.json({ message: <span class="str">`User ${req.params.id} deleted`</span> });
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Response Methods</h3>
+      <table>
+        <tr><th>Method</th><th>Use case</th></tr>
+        <tr><td><code>res.send()</code></td><td>Send any response (string, buffer, object)</td></tr>
+        <tr><td><code>res.json()</code></td><td>Send JSON response (sets Content-Type automatically)</td></tr>
+        <tr><td><code>res.status(code).json()</code></td><td>Set status code AND send JSON</td></tr>
+        <tr><td><code>res.redirect(url)</code></td><td>Redirect client to another URL (302 by default)</td></tr>
+        <tr><td><code>res.sendFile(path)</code></td><td>Send a file as a download</td></tr>
+        <tr><td><code>res.render(view, data)</code></td><td>Render a template (Handlebars, EJS, etc.)</td></tr>
+        <tr><td><code>res.end()</code></td><td>End response with no body</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 13 ===================== -->
+  <section class="topic-section" id="routing">
+    <div class="topic-header">
+      <div class="topic-num">13</div>
+      <h2>Routing & Route Parameters</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Route Parameters</h3>
+      <p>Route parameters are named URL segments that capture values from the URL. They're defined with a colon prefix and accessed via <code>req.params</code>.</p>
+      <pre><span class="cm">// :userId and :bookId are route parameters</span>
+app.get(<span class="str">'/users/:userId/books/:bookId'</span>, (req, res) => {
+  console.log(req.params);
+  <span class="cm">// For URL: /users/34/books/8989</span>
+  <span class="cm">// req.params = { userId: '34', bookId: '8989' }</span>
+  res.json(req.params);
+});
+
+<span class="cm">// Hyphens and dots are literal separators in route params</span>
+app.get(<span class="str">'/flights/:from-:to'</span>, (req, res) => {
+  <span class="cm">// URL: /flights/LAX-SFO → req.params = { from: 'LAX', to: 'SFO' }</span>
+  res.json(req.params);
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Query Parameters vs Route Parameters</h3>
+      <p>These serve different purposes and are accessed differently:</p>
+      <pre><span class="cm">// Route param: identifies a specific resource</span>
+<span class="cm">// GET /products/42 → req.params.id = "42"</span>
+app.get(<span class="str">'/products/:id'</span>, (req, res) => {
+  res.send(<span class="str">`Product ID: ${req.params.id}`</span>);
+});
+
+<span class="cm">// Query param: filters/modifies the request</span>
+<span class="cm">// GET /products?category=electronics&sort=price</span>
+app.get(<span class="str">'/products'</span>, (req, res) => {
+  <span class="cm">// req.query = { category: 'electronics', sort: 'price' }</span>
+  console.log(req.query.category); <span class="cm">// 'electronics'</span>
+  res.send(<span class="str">`Category: ${req.query.category}`</span>);
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Multiple Handlers & next()</h3>
+      <p>Routes can have multiple callback functions (a chain). Each must call <code>next()</code> to pass control to the next handler — otherwise the request hangs.</p>
+      <pre><span class="kw">function</span> <span class="fn">authenticate</span>(req, res, next) {
+  <span class="kw">if</span> (!req.headers.authorization) {
+    <span class="kw">return</span> res.status(<span class="num">401</span>).json({ error: <span class="str">'Unauthorized'</span> });
+  }
+  <span class="fn">next</span>(); <span class="cm">// pass to next handler</span>
+}
+
+<span class="kw">function</span> <span class="fn">getUser</span>(req, res) {
+  res.json({ id: req.params.id, name: <span class="str">'Alice'</span> });
+}
+
+app.get(<span class="str">'/users/:id'</span>, authenticate, getUser);
+<span class="cm">// authenticate runs first; if auth fails, getUser never runs</span></pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Explain the difference between <code>req.params</code>, <code>req.query</code>, and <code>req.body</code> in Express. For each, write the exact Express route and a sample request URL/payload that populates it.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// req.params — values from URL route segments</span>
+app.get(<span class="str">'/users/:id'</span>, (req, res) => {
+  console.log(req.params.id); <span class="cm">// "42"</span>
+});
+<span class="cm">// Request: GET /users/42</span>
+
+<span class="cm">// req.query — values from URL query string after '?'</span>
+app.get(<span class="str">'/search'</span>, (req, res) => {
+  console.log(req.query.keyword); <span class="cm">// "nodejs"</span>
+  console.log(req.query.page);    <span class="cm">// "2"</span>
+});
+<span class="cm">// Request: GET /search?keyword=nodejs&page=2</span>
+
+<span class="cm">// req.body — parsed JSON/form data from request body</span>
+<span class="cm">// REQUIRES: app.use(express.json()) middleware</span>
+app.post(<span class="str">'/users'</span>, (req, res) => {
+  console.log(req.body.name);  <span class="cm">// "Alice"</span>
+  console.log(req.body.email); <span class="cm">// "alice@example.com"</span>
+});
+<span class="cm">// Request: POST /users</span>
+<span class="cm">// Body: { "name": "Alice", "email": "alice@example.com" }</span></pre>
+          <p>Key point: <code>req.body</code> is <code>undefined</code> unless you've added <code>app.use(express.json())</code> (or <code>express.urlencoded()</code> for form data) as middleware first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 14 ===================== -->
+  <section class="topic-section" id="middleware">
+    <div class="topic-header">
+      <div class="topic-num">14</div>
+      <h2>Middleware — All Types</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Middleware Concept</h3>
+      <p>Middleware is the backbone of Express. Every handler in Express is middleware. A middleware function receives <code>(req, res, next)</code> and can: read/modify the request or response, end the cycle by sending a response, or call <code>next()</code> to pass to the next middleware.</p>
+      <p>Think of it as a pipeline: the request enters the top, flows through each middleware in order, and eventually hits the route handler that sends the response. If any middleware doesn't call <code>next()</code> and doesn't respond, the request hangs forever.</p>
+      <pre><span class="cm">// Middleware anatomy</span>
+<span class="kw">function</span> <span class="fn">myMiddleware</span>(req, res, next) {
+  <span class="cm">// 1. Do something (log, check auth, parse data)</span>
+  console.log(<span class="str">`${req.method} ${req.url}`</span>);
+
+  <span class="cm">// 2a. End the cycle (send response)</span>
+  <span class="cm">// res.status(403).json({ error: 'Forbidden' });</span>
+
+  <span class="cm">// 2b. OR pass to next middleware</span>
+  <span class="fn">next</span>();
+}</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Types of Middleware</h3>
+      <p><strong>1. Application-level middleware</strong> — registered on the <code>app</code> object via <code>app.use()</code> or <code>app.METHOD()</code>. Runs for all requests (or those matching a path prefix).</p>
+      <pre>app.use((req, res, next) => {   <span class="cm">// runs for ALL requests</span>
+  console.log(<span class="str">'Time:'</span>, new Date());
+  next();
+});
+
+app.use(<span class="str">'/api'</span>, (req, res, next) => { <span class="cm">// runs for /api and /api/*</span>
+  console.log(<span class="str">'API request'</span>);
+  next();
+});</pre>
+
+      <p><strong>2. Router-level middleware</strong> — same as app-level but bound to a <code>express.Router()</code> instance. Used to group related routes and their middleware into "mini-apps."</p>
+      <pre><span class="kw">const</span> router = express.Router();
+
+router.use((req, res, next) => {
+  console.log(<span class="str">'Router middleware — runs for all routes in this router'</span>);
+  next();
+});
+
+router.get(<span class="str">'/'</span>, (req, res) => res.send(<span class="str">'Router home'</span>));
+
+app.use(<span class="str">'/calendar'</span>, router); <span class="cm">// mount router at /calendar</span></pre>
+
+      <p><strong>3. Error-handling middleware</strong> — has <strong>exactly 4 parameters</strong> <code>(err, req, res, next)</code>. Must be defined LAST, after all other routes. Express identifies it as error-handling by the 4-argument signature.</p>
+      <pre>app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(<span class="num">500</span>).json({ error: <span class="str">'Something broke!'</span> });
+});
+<span class="cm">// Triggered when any previous handler calls next(err)</span></pre>
+
+      <p><strong>4. Built-in middleware</strong> — provided by Express itself:</p>
+      <pre>app.use(express.json());            <span class="cm">// parse JSON bodies</span>
+app.use(express.urlencoded({ extended: true })); <span class="cm">// parse form data</span>
+app.use(express.static(<span class="str">'public'</span>));  <span class="cm">// serve static files</span></pre>
+
+      <p><strong>5. Third-party middleware</strong> — installed via npm:</p>
+      <pre>npm install cookie-parser cors morgan
+
+app.use(require(<span class="str">'cookie-parser'</span>)()); <span class="cm">// parse cookies</span>
+app.use(require(<span class="str">'cors'</span>)());          <span class="cm">// enable Cross-Origin requests</span>
+app.use(require(<span class="str">'morgan'</span>)(<span class="str">'dev'</span>));  <span class="cm">// HTTP request logger</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>next('route') — Skipping to the Next Route</h3>
+      <p><code>next()</code> passes to the next middleware in the current route's handler chain. <code>next('route')</code> skips the remaining handlers in the current route and jumps to the next matching route definition entirely.</p>
+      <pre>app.get(<span class="str">'/user/:id'</span>, (req, res, next) => {
+  <span class="kw">if</span> (req.params.id === <span class="str">'0'</span>) next(<span class="str">'route'</span>); <span class="cm">// skip to next route</span>
+  <span class="kw">else</span> next(); <span class="cm">// go to second handler below</span>
+}, (req, res) => {
+  res.send(<span class="str">'Regular user'</span>);
+});
+
+app.get(<span class="str">'/user/:id'</span>, (req, res) => {
+  res.send(<span class="str">'Special user (id=0)'</span>); <span class="cm">// only reached via next('route')</span>
+});</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Build a logging middleware function that records the HTTP method, URL, and timestamp of every incoming request, then passes control on. Then build an authentication middleware that checks for a header <code>x-api-key: secret123</code> and rejects requests missing it. Apply them to an Express app with two routes, one public and one protected.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+
+<span class="cm">// Logging middleware — applied globally</span>
+<span class="kw">function</span> <span class="fn">logger</span>(req, res, next) {
+  console.log(<span class="str">`[${new Date().toISOString()}] ${req.method} ${req.url}`</span>);
+  next(); <span class="cm">// MUST call next or request hangs</span>
+}
+
+<span class="cm">// Auth middleware — applied only to protected routes</span>
+<span class="kw">function</span> <span class="fn">requireApiKey</span>(req, res, next) {
+  <span class="kw">const</span> key = req.headers[<span class="str">'x-api-key'</span>];
+  <span class="kw">if</span> (key === <span class="str">'secret123'</span>) {
+    next(); <span class="cm">// authorized, continue</span>
+  } <span class="kw">else</span> {
+    res.status(<span class="num">401</span>).json({ error: <span class="str">'Invalid or missing API key'</span> });
+  }
+}
+
+app.use(logger); <span class="cm">// global: runs for EVERY request first</span>
+
+app.get(<span class="str">'/public'</span>, (req, res) => {
+  res.json({ message: <span class="str">'Anyone can see this'</span> });
+});
+
+app.get(<span class="str">'/protected'</span>, requireApiKey, (req, res) => {
+  res.json({ message: <span class="str">'Authorized content'</span> });
+});
+
+app.listen(<span class="num">3000</span>);</pre>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Why must error-handling middleware in Express have exactly 4 parameters? What happens if you accidentally write it with 3 parameters? Show an example of triggering the error handler using next(err).</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p>Express identifies error-handling middleware by counting the function's declared parameters. If it sees 4 arguments <code>(err, req, res, next)</code>, it registers it as error-handling and only invokes it when <code>next(err)</code> is called with an error object.</p>
+          <p>If you accidentally write only 3 parameters <code>(req, res, next)</code>, Express treats it as a <em>regular middleware</em>. It will never receive errors — errors will pass through it silently and may go unhandled, causing the server to potentially hang or crash.</p>
+          <pre><span class="cm">// Route that can fail</span>
+app.get(<span class="str">'/data'</span>, <span class="kw">async</span> (req, res, next) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> data = <span class="kw">await</span> fetchFromDB();
+    res.json(data);
+  } <span class="kw">catch</span> (err) {
+    next(err); <span class="cm">// pass error to error-handler below</span>
+  }
+});
+
+<span class="cm">// Error-handling middleware — MUST have 4 params, MUST be last</span>
+app.use((err, req, res, next) => {
+  console.error(<span class="str">'Error:'</span>, err.message);
+  res.status(<span class="num">500</span>).json({ error: err.message });
+});</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 15 ===================== -->
+  <section class="topic-section" id="static">
+    <div class="topic-header">
+      <div class="topic-num">15</div>
+      <h2>Serving Static Files</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>express.static() Middleware</h3>
+      <p><code>express.static()</code> is a built-in middleware that serves files from a directory directly — no route handlers needed. Request the file by name, and Express finds and sends it.</p>
+      <pre><span class="cm">// Serve files from 'public' folder</span>
+app.use(express.static(<span class="str">'public'</span>));
+<span class="cm">// Access: http://localhost:3000/images/logo.png</span>
+<span class="cm">//         http://localhost:3000/css/style.css</span>
+<span class="cm">//         http://localhost:3000/index.html</span>
+
+<span class="cm">// Virtual path prefix: files served at /static/... but stored in /public</span>
+app.use(<span class="str">'/static'</span>, express.static(<span class="str">'public'</span>));
+<span class="cm">// Access: http://localhost:3000/static/css/style.css</span>
+
+<span class="cm">// Use absolute path (safer — works regardless of working directory)</span>
+app.use(<span class="str">'/static'</span>, express.static(__dirname + <span class="str">'/public'</span>));
+
+<span class="cm">// Multiple static directories (Express checks them in order)</span>
+app.use(express.static(<span class="str">'public'</span>));
+app.use(express.static(<span class="str">'files'</span>));</pre>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 16 ===================== -->
+  <section class="topic-section" id="mongoose">
+    <div class="topic-header">
+      <div class="topic-num">16</div>
+      <h2>Mongoose — ODM for MongoDB</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What Mongoose Is and Why It Exists</h3>
+      <p>MongoDB is schema-free at the database level. You can insert any document shape into a collection with no validation. This is flexible but dangerous in an application — a typo in field names, missing required fields, or wrong data types all silently succeed.</p>
+      <p>Mongoose is an <strong>ODM (Object Document Mapper)</strong> — it sits between your Node.js application and MongoDB and enforces structure. It lets you define <strong>Schemas</strong> (the shape and validation rules for documents) and <strong>Models</strong> (JavaScript classes that interact with a MongoDB collection using that schema).</p>
+      <p>Important nuance: <strong>Mongoose enforces schemas in your application code, not in MongoDB itself.</strong> If someone writes directly to MongoDB without going through Mongoose, invalid documents can still be inserted.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Setup: Connect, Define Schema, Create Model</h3>
+      <pre><span class="kw">const</span> mongoose = require(<span class="str">'mongoose'</span>);
+
+<span class="cm">// 1. Connect to MongoDB</span>
+mongoose.connect(<span class="str">'mongodb://127.0.0.1:27017/mydb'</span>)
+  .then(() => console.log(<span class="str">'Connected to MongoDB'</span>))
+  .catch(err => console.error(<span class="str">'Connection error:'</span>, err));
+
+<span class="cm">// 2. Define a Schema (the contract)</span>
+<span class="kw">const</span> itemSchema = <span class="kw">new</span> mongoose.Schema({
+  name:  { type: <span class="type">String</span>,  required: <span class="kw">true</span>, trim: <span class="kw">true</span> },
+  price: { type: <span class="type">Number</span>,  required: <span class="kw">true</span>, min: <span class="num">0</span> },
+  category: { type: <span class="type">String</span>, default: <span class="str">'general'</span> },
+  inStock: { type: <span class="type">Boolean</span>, default: <span class="kw">true</span> },
+  createdAt: { type: <span class="type">Date</span>, default: <span class="type">Date</span>.now }
+});
+
+<span class="cm">// 3. Create a Model (the class for interacting with 'items' collection)</span>
+<span class="kw">const</span> Item = mongoose.model(<span class="str">'Item'</span>, itemSchema);
+<span class="cm">// Mongoose auto-pluralizes: 'Item' → 'items' collection</span></pre>
+    </div>
+
+    <div class="callout">
+      <strong>Schema validation runs on save:</strong> If a document violates schema rules (required field missing, number out of range), Mongoose throws a <code>ValidationError</code> before any database write happens.
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Design a Mongoose Schema for a Student enrollment system. A student has: <code>name</code> (required string), <code>rollNumber</code> (required, unique number), <code>email</code> (required, unique string), <code>courses</code> (array of strings), and <code>gpa</code> (number between 0 and 10, default 0). Show the complete schema and model definition.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">const</span> studentSchema = <span class="kw">new</span> mongoose.Schema({
+  name: {
+    type: <span class="type">String</span>,
+    required: [<span class="kw">true</span>, <span class="str">'Name is required'</span>], <span class="cm">// custom error message</span>
+    trim: <span class="kw">true</span>
+  },
+  rollNumber: {
+    type: <span class="type">Number</span>,
+    required: <span class="kw">true</span>,
+    unique: <span class="kw">true</span>
+  },
+  email: {
+    type: <span class="type">String</span>,
+    required: <span class="kw">true</span>,
+    unique: <span class="kw">true</span>,
+    lowercase: <span class="kw">true</span>  <span class="cm">// auto-convert to lowercase before saving</span>
+  },
+  courses: [<span class="type">String</span>],  <span class="cm">// array of strings (e.g., ['Math', 'Physics'])</span>
+  gpa: {
+    type: <span class="type">Number</span>,
+    min: <span class="num">0</span>,
+    max: <span class="num">10</span>,
+    default: <span class="num">0</span>
+  }
+}, {
+  timestamps: <span class="kw">true</span>  <span class="cm">// auto-adds createdAt and updatedAt fields</span>
+});
+
+<span class="kw">const</span> Student = mongoose.model(<span class="str">'Student'</span>, studentSchema);
+<span class="cm">// Maps to 'students' collection in MongoDB</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 17 ===================== -->
+  <section class="topic-section" id="mongoose-crud">
+    <div class="topic-header">
+      <div class="topic-num">17</div>
+      <h2>Mongoose CRUD Operations</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Complete CRUD with Express + Mongoose</h3>
+      <pre><span class="cm">// CREATE (POST) — save a new document</span>
+app.post(<span class="str">'/items'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> item = <span class="kw">new</span> Item(req.body); <span class="cm">// create Mongoose instance</span>
+    <span class="kw">await</span> item.save();               <span class="cm">// run validation + persist to DB</span>
+    res.status(<span class="num">201</span>).json(item);
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">400</span>).json({ error: err.message }); <span class="cm">// validation error</span>
+  }
+});
+
+<span class="cm">// READ ALL (GET)</span>
+app.get(<span class="str">'/items'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> items = <span class="kw">await</span> Item.find(); <span class="cm">// returns array of all items</span>
+    res.json(items);
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">500</span>).json({ error: err.message });
+  }
+});
+
+<span class="cm">// READ ONE (GET by ID)</span>
+app.get(<span class="str">'/items/:id'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> item = <span class="kw">await</span> Item.findById(req.params.id);
+    <span class="kw">if</span> (!item) <span class="kw">return</span> res.status(<span class="num">404</span>).json({ error: <span class="str">'Not found'</span> });
+    res.json(item);
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">500</span>).json({ error: err.message });
+  }
+});
+
+<span class="cm">// UPDATE (PUT) — find by ID, replace data, validate</span>
+app.put(<span class="str">'/items/:id'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> updated = <span class="kw">await</span> Item.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { <span class="key">new</span>: <span class="kw">true</span>, <span class="key">runValidators</span>: <span class="kw">true</span> }
+      <span class="cm">// new:true → return updated doc, not original</span>
+      <span class="cm">// runValidators:true → apply schema validation on update</span>
+    );
+    <span class="kw">if</span> (!updated) <span class="kw">return</span> res.status(<span class="num">404</span>).json({ error: <span class="str">'Not found'</span> });
+    res.json(updated);
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">400</span>).json({ error: err.message });
+  }
+});
+
+<span class="cm">// DELETE</span>
+app.delete(<span class="str">'/items/:id'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> deleted = <span class="kw">await</span> Item.findByIdAndDelete(req.params.id);
+    <span class="kw">if</span> (!deleted) <span class="kw">return</span> res.status(<span class="num">404</span>).json({ error: <span class="str">'Not found'</span> });
+    res.json({ message: <span class="str">'Deleted successfully'</span> });
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">500</span>).json({ error: err.message });
+  }
+});</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. In the Mongoose update route, what is the significance of <code>{ new: true, runValidators: true }</code>? What happens if you omit each of these options, and show the difference in the returned response?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong><code>new: true</code></strong> — by default, <code>findByIdAndUpdate</code> returns the <em>original document before the update</em>. With <code>new: true</code>, it returns the <em>updated document after the changes are applied</em>. In a REST API, the client expects to receive the updated state — omitting this means sending stale data back.</p>
+          <pre><span class="cm">// Without new:true: returns { name: 'OldName', price: 100 }</span>
+<span class="cm">// With new:true:    returns { name: 'NewName', price: 200 }</span></pre>
+          <p><strong><code>runValidators: true</code></strong> — Mongoose's schema validation runs automatically on <code>save()</code> but does NOT run by default on update operations like <code>findByIdAndUpdate</code>. Without this option, you could update a required field to an empty string, or a price to a negative number, and Mongoose would silently allow it. With <code>runValidators: true</code>, schema constraints are enforced during updates too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 18 ===================== -->
+  <section class="topic-section" id="queries">
+    <div class="topic-header">
+      <div class="topic-num">18</div>
+      <h2>Mongoose Query Chaining</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Chaining Query Methods</h3>
+      <p>Mongoose queries are not executed immediately — they return a Query object that you can chain modifiers onto. <code>.exec()</code> triggers actual execution and returns a Promise.</p>
+      <pre><span class="cm">// Chain: select fields, sort, skip for pagination, limit results</span>
+<span class="kw">const</span> items = <span class="kw">await</span> Item.find()
+  .select(<span class="str">'name price'</span>)   <span class="cm">// include only name and price fields</span>
+  .sort({ name: <span class="num">1</span> })      <span class="cm">// sort by name ascending</span>
+  .skip(<span class="num">10</span>)               <span class="cm">// skip first 10 (for page 2 with limit 10)</span>
+  .limit(<span class="num">10</span>)              <span class="cm">// return max 10 results</span>
+  .exec();                  <span class="cm">// execute the query</span>
+
+<span class="cm">// Chain conditions using .where()</span>
+<span class="kw">const</span> expensive = <span class="kw">await</span> Item.find()
+  .where(<span class="str">'price'</span>).gt(<span class="num">1000</span>)  <span class="cm">// price > 1000</span>
+  .where(<span class="str">'inStock'</span>).equals(<span class="kw">true</span>)
+  .exec();</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Pagination Pattern</h3>
+      <p>Pagination using <code>skip()</code> and <code>limit()</code> is a very common exam pattern:</p>
+      <pre><span class="cm">// Page N with pageSize items per page</span>
+<span class="kw">const</span> page = parseInt(req.query.page) || <span class="num">1</span>;
+<span class="kw">const</span> pageSize = <span class="num">10</span>;
+
+<span class="kw">const</span> results = <span class="kw">await</span> Item.find()
+  .skip((page - <span class="num">1</span>) * pageSize)  <span class="cm">// page 1: skip 0, page 2: skip 10</span>
+  .limit(pageSize)
+  .exec();</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Write a complete Express route <code>GET /products</code> that supports: filtering by a minimum price (query param <code>minPrice</code>), sorting by price (query param <code>sortBy</code> = "asc" or "desc"), pagination (query params <code>page</code> and <code>limit</code>), and returning only <code>name</code> and <code>price</code> fields.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre>app.get(<span class="str">'/products'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> {
+      minPrice = <span class="num">0</span>,
+      sortBy = <span class="str">'asc'</span>,
+      page = <span class="num">1</span>,
+      limit = <span class="num">10</span>
+    } = req.query;
+
+    <span class="kw">const</span> sortOrder = sortBy === <span class="str">'desc'</span> ? -<span class="num">1</span> : <span class="num">1</span>;
+    <span class="kw">const</span> skip = (parseInt(page) - <span class="num">1</span>) * parseInt(limit);
+
+    <span class="kw">const</span> products = <span class="kw">await</span> Product.find({ price: { <span class="str">$gte</span>: parseInt(minPrice) } })
+      .select(<span class="str">'name price -_id'</span>)     <span class="cm">// only name and price, exclude _id</span>
+      .sort({ price: sortOrder })
+      .skip(skip)
+      .limit(parseInt(limit))
+      .exec();
+
+    res.json({
+      page: parseInt(page),
+      limit: parseInt(limit),
+      results: products
+    });
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">500</span>).json({ error: err.message });
+  }
+});
+
+<span class="cm">// Sample request: GET /products?minPrice=500&sortBy=desc&page=2&limit=5</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 19 ===================== -->
+  <section class="topic-section" id="jwt">
+    <div class="topic-header">
+      <div class="topic-num">19</div>
+      <h2>JWT — JSON Web Tokens</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>JWT Structure — Header.Payload.Signature</h3>
+      <p>A JWT is a compact, self-contained token consisting of three Base64URL-encoded sections separated by dots:</p>
+      <ul>
+        <li><strong>Header</strong> — algorithm used (<code>{ "alg": "HS256", "typ": "JWT" }</code>)</li>
+        <li><strong>Payload</strong> — claims/data (<code>{ "userId": 1, "role": "admin", "exp": 1735000000 }</code>). This is visible to anyone — do NOT store passwords here.</li>
+        <li><strong>Signature</strong> — <code>HMAC_SHA256(base64(header) + "." + base64(payload), secret_key)</code>. Only someone with the secret key can produce or verify this.</li>
+      </ul>
+      <p>The server verifies authenticity by re-computing the signature. If the payload was tampered with, the signatures won't match → token rejected.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>JWT Authentication Flow</h3>
+      <pre><span class="kw">const</span> jwt = require(<span class="str">'jsonwebtoken'</span>);
+<span class="kw">const</span> SECRET = <span class="str">'my_very_secret_key'</span>;
+
+<span class="cm">// LOGIN ROUTE: verify credentials, issue token</span>
+app.post(<span class="str">'/login'</span>, (req, res) => {
+  <span class="kw">const</span> { username, password } = req.body;
+  <span class="cm">// ... verify username/password against DB ...</span>
+
+  <span class="cm">// Issue a token with user info (never store password in payload!)</span>
+  <span class="kw">const</span> token = jwt.sign(
+    { userId: <span class="num">1</span>, role: <span class="str">'admin'</span> },  <span class="cm">// payload</span>
+    SECRET,
+    { expiresIn: <span class="str">'1h'</span> }            <span class="cm">// token expires in 1 hour</span>
+  );
+  res.json({ token });
+});
+
+<span class="cm">// AUTH MIDDLEWARE: verify token on protected routes</span>
+<span class="kw">function</span> <span class="fn">verifyToken</span>(req, res, next) {
+  <span class="kw">const</span> authHeader = req.headers.authorization;
+  <span class="kw">if</span> (!authHeader || !authHeader.startsWith(<span class="str">'Bearer '</span>)) {
+    <span class="kw">return</span> res.status(<span class="num">401</span>).json({ error: <span class="str">'Token required'</span> });
+  }
+  <span class="kw">const</span> token = authHeader.split(<span class="str">' '</span>)[<span class="num">1</span>]; <span class="cm">// extract token after "Bearer "</span>
+
+  jwt.verify(token, SECRET, (err, decoded) => {
+    <span class="kw">if</span> (err) <span class="kw">return</span> res.status(<span class="num">401</span>).json({ error: <span class="str">'Invalid token'</span> });
+    req.user = decoded; <span class="cm">// attach decoded payload to request</span>
+    next();
+  });
+}
+
+<span class="cm">// Protected route</span>
+app.get(<span class="str">'/profile'</span>, verifyToken, (req, res) => {
+  res.json({ message: <span class="str">`Hello, user ${req.user.userId}`</span> });
+});</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. JWT is described as "stateless authentication." Explain what this means, how it differs from session-based authentication, and describe one significant weakness of JWT and how to mitigate it.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Session-based auth:</strong> After login, the server creates a session object in memory (or Redis/DB), stores the user's state there, and sends the client only a session ID (in a cookie). On each request, the server looks up the session ID to retrieve the state. The server must maintain session storage — this is stateful.</p>
+          <p><strong>JWT stateless auth:</strong> After login, the server signs a token containing the user's state (userId, role) and sends it to the client. The client stores the token (localStorage or cookie) and sends it in every request's <code>Authorization</code> header. The server <em>decodes and verifies</em> the token locally — no database lookup, no stored state anywhere. Any server in a cluster can validate the same token as long as they share the secret key.</p>
+          <p><strong>Significant weakness:</strong> A JWT cannot be revoked before its expiry. If a user's token is stolen, or you want to force-logout all users after a security breach, you can't "cancel" existing tokens — they remain valid until they expire. With sessions, you simply delete the session record.</p>
+          <p><strong>Mitigation:</strong> Keep token lifetimes short (15 minutes). Use a <strong>refresh token</strong> pattern: issue a short-lived access token + a long-lived refresh token. On revocation, add the JTI (JWT ID) to a denylist (in Redis). The auth middleware checks this denylist. This is a compromise — it adds a lookup but is far more manageable than session storage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 20 ===================== -->
+  <section class="topic-section" id="authz">
+    <div class="topic-header">
+      <div class="topic-num">20</div>
+      <h2>Authorization, RBAC & Passport.js</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Authentication vs Authorization</h3>
+      <p><strong>Authentication</strong> answers: "Who are you?" — verifying identity (login with username/password, verifying a JWT).</p>
+      <p><strong>Authorization</strong> answers: "What are you allowed to do?" — granting or denying access to resources based on the authenticated user's permissions.</p>
+      <p>They are sequential: you must authenticate first, then the system authorizes what you can do. A user can be authenticated (valid JWT) but not authorized (insufficient role).</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Role-Based Access Control (RBAC)</h3>
+      <p>RBAC assigns users to roles (Admin, User, Moderator, Guest), and each role has defined permissions. This is far easier to manage than assigning permissions to individual users.</p>
+      <pre><span class="cm">// Role enforcement middleware</span>
+<span class="kw">function</span> <span class="fn">requireRole</span>(...roles) {
+  <span class="kw">return</span> (req, res, next) => {
+    <span class="kw">if</span> (!roles.includes(req.user?.role)) {
+      <span class="kw">return</span> res.status(<span class="num">403</span>).json({ error: <span class="str">'Insufficient permissions'</span> });
+    }
+    next();
+  };
+}
+
+<span class="cm">// Usage: verifyToken runs first (authentication), then requireRole (authorization)</span>
+app.delete(<span class="str">'/users/:id'</span>, verifyToken, requireRole(<span class="str">'admin'</span>), (req, res) => {
+  res.json({ message: <span class="str">'User deleted by admin'</span> });
+});
+
+app.get(<span class="str">'/reports'</span>, verifyToken, requireRole(<span class="str">'admin'</span>, <span class="str">'moderator'</span>), (req, res) => {
+  res.json({ reports: [] }); <span class="cm">// admins AND moderators can access</span>
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Passport.js — Authentication Strategies</h3>
+      <p>Passport.js is a middleware library that provides a unified interface for many authentication methods called <strong>strategies</strong>: local (username/password), OAuth (Google, Facebook), JWT, and more. Each strategy is a plugin installed separately.</p>
+      <pre><span class="kw">const</span> passport = require(<span class="str">'passport'</span>);
+<span class="kw">const</span> LocalStrategy = require(<span class="str">'passport-local'</span>).Strategy;
+
+passport.use(<span class="kw">new</span> LocalStrategy((username, password, done) => {
+  <span class="cm">// 'done' is Passport's callback</span>
+  User.findOne({ username }).then(user => {
+    <span class="kw">if</span> (!user) <span class="kw">return</span> done(<span class="kw">null</span>, <span class="kw">false</span>, { message: <span class="str">'User not found'</span> });
+    <span class="kw">if</span> (!user.verifyPassword(password)) <span class="kw">return</span> done(<span class="kw">null</span>, <span class="kw">false</span>);
+    <span class="kw">return</span> done(<span class="kw">null</span>, user); <span class="cm">// success: pass user to next handler</span>
+  }).catch(err => done(err));
+}));
+
+<span class="cm">// Use passport.authenticate as middleware</span>
+app.post(<span class="str">'/login'</span>, passport.authenticate(<span class="str">'local'</span>, {
+  successRedirect: <span class="str">'/dashboard'</span>,
+  failureRedirect: <span class="str">'/login'</span>
+}));</pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Design a complete authentication + authorization system for an Express API with three roles: <code>admin</code>, <code>editor</code>, <code>viewer</code>. Show: (a) the login route that issues a JWT, (b) the verifyToken middleware, (c) a requireRole middleware, (d) three protected routes accessible by different roles.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> jwt = require(<span class="str">'jsonwebtoken'</span>);
+<span class="kw">const</span> app = express();
+app.use(express.json());
+
+<span class="kw">const</span> SECRET = <span class="str">'exam_secret_key'</span>;
+
+<span class="cm">// (a) Login route — issues JWT with user's role</span>
+app.post(<span class="str">'/login'</span>, (req, res) => {
+  <span class="kw">const</span> { username, password } = req.body;
+  <span class="cm">// In real app: verify against DB and hash comparison</span>
+  <span class="kw">const</span> users = {
+    alice: { password: <span class="str">'pw1'</span>, role: <span class="str">'admin'</span> },
+    bob:   { password: <span class="str">'pw2'</span>, role: <span class="str">'editor'</span> },
+    carol: { password: <span class="str">'pw3'</span>, role: <span class="str">'viewer'</span> }
+  };
+  <span class="kw">const</span> user = users[username];
+  <span class="kw">if</span> (!user || user.password !== password) {
+    <span class="kw">return</span> res.status(<span class="num">401</span>).json({ error: <span class="str">'Invalid credentials'</span> });
+  }
+  <span class="kw">const</span> token = jwt.sign({ username, role: user.role }, SECRET, { expiresIn: <span class="str">'2h'</span> });
+  res.json({ token });
+});
+
+<span class="cm">// (b) verifyToken middleware</span>
+<span class="kw">function</span> <span class="fn">verifyToken</span>(req, res, next) {
+  <span class="kw">const</span> auth = req.headers.authorization;
+  <span class="kw">if</span> (!auth?.startsWith(<span class="str">'Bearer '</span>)) <span class="kw">return</span> res.status(<span class="num">401</span>).json({ error: <span class="str">'No token'</span> });
+  <span class="kw">try</span> {
+    req.user = jwt.verify(auth.split(<span class="str">' '</span>)[<span class="num">1</span>], SECRET);
+    next();
+  } <span class="kw">catch</span> {
+    res.status(<span class="num">401</span>).json({ error: <span class="str">'Invalid token'</span> });
+  }
+}
+
+<span class="cm">// (c) requireRole middleware factory</span>
+<span class="kw">function</span> <span class="fn">requireRole</span>(...roles) {
+  <span class="kw">return</span> (req, res, next) => {
+    <span class="kw">if</span> (!roles.includes(req.user.role)) {
+      <span class="kw">return</span> res.status(<span class="num">403</span>).json({ error: <span class="str">'Access denied'</span> });
+    }
+    next();
+  };
+}
+
+<span class="cm">// (d) Protected routes for different roles</span>
+
+<span class="cm">// All authenticated users can view</span>
+app.get(<span class="str">'/articles'</span>, verifyToken, requireRole(<span class="str">'admin'</span>, <span class="str">'editor'</span>, <span class="str">'viewer'</span>), (req, res) => {
+  res.json({ data: [<span class="str">'Article 1'</span>, <span class="str">'Article 2'</span>] });
+});
+
+<span class="cm">// Only admin and editor can create</span>
+app.post(<span class="str">'/articles'</span>, verifyToken, requireRole(<span class="str">'admin'</span>, <span class="str">'editor'</span>), (req, res) => {
+  res.status(<span class="num">201</span>).json({ message: <span class="str">'Article created'</span> });
+});
+
+<span class="cm">// Only admin can delete</span>
+app.delete(<span class="str">'/articles/:id'</span>, verifyToken, requireRole(<span class="str">'admin'</span>), (req, res) => {
+  res.json({ message: <span class="str">`Article ${req.params.id} deleted`</span> });
+});
+
+app.listen(<span class="num">3000</span>);</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== TOPIC 21 ===================== -->
+  <section class="topic-section" id="http-module">
+    <div class="topic-header">
+      <div class="topic-num">21</div>
+      <h2>Node.js HTTP Module — Raw Server</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Creating a Server Without Express</h3>
+      <p>Before Express existed, developers used Node's built-in <code>http</code> module directly. Understanding this is important because Express is just a wrapper around it — knowing the raw layer helps you understand what Express is actually doing underneath.</p>
+      <p>The <code>http.createServer()</code> method takes a single callback — a <strong>request listener</strong> — that fires for every incoming HTTP request. Inside it, you have the raw <code>req</code> (IncomingMessage) and <code>res</code> (ServerResponse) objects.</p>
+      <pre><span class="kw">const</span> http = require(<span class="str">'http'</span>);
+
+<span class="kw">const</span> server = http.createServer((req, res) => {
+  <span class="cm">// req.method → 'GET', 'POST', etc.</span>
+  <span class="cm">// req.url    → '/users', '/about', etc.</span>
+
+  <span class="kw">if</span> (req.method === <span class="str">'GET'</span> && req.url === <span class="str">'/'</span>) {
+    res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/html'</span> });
+    res.write(<span class="str">'&lt;h1&gt;Welcome to the Home Page&lt;/h1&gt;'</span>);
+    res.end(); <span class="cm">// MUST call end() to finish the response</span>
+
+  } <span class="kw">else if</span> (req.method === <span class="str">'GET'</span> && req.url === <span class="str">'/api/data'</span>) {
+    res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+    res.end(JSON.stringify({ message: <span class="str">'Hello from API'</span>, status: <span class="str">'ok'</span> }));
+
+  } <span class="kw">else</span> {
+    res.writeHead(<span class="num">404</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/plain'</span> });
+    res.end(<span class="str">'404 Not Found'</span>);
+  }
+});
+
+server.listen(<span class="num">3000</span>, () => {
+  console.log(<span class="str">'Server running at http://localhost:3000'</span>);
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Key Differences: Raw http vs Express</h3>
+      <table>
+        <tr><th>Task</th><th>Raw http module</th><th>Express equivalent</th></tr>
+        <tr><td>Routing</td><td>Manual if-else on <code>req.url</code> + <code>req.method</code></td><td><code>app.get('/path', handler)</code></td></tr>
+        <tr><td>Send JSON</td><td><code>res.writeHead(200, {'Content-Type':'application/json'})</code> + <code>res.end(JSON.stringify(...))</code></td><td><code>res.json({...})</code></td></tr>
+        <tr><td>Parse body</td><td>Manual: collect <code>req.on('data')</code> chunks</td><td><code>express.json()</code> middleware</td></tr>
+        <tr><td>Route params</td><td>Manual URL parsing with regex</td><td><code>req.params.id</code> via <code>:id</code></td></tr>
+        <tr><td>Static files</td><td>Manual <code>fs.readFile</code> + MIME types</td><td><code>express.static('public')</code></td></tr>
+      </table>
+      <p>Express doesn't replace the http module — it creates an http server internally and adds its routing engine, middleware system, and helper methods on top of the raw req/res objects.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Reading a POST Body in Raw Node</h3>
+      <p>This is something Express's <code>express.json()</code> abstracts for you. Without it, you must manually collect the body data in chunks:</p>
+      <pre><span class="kw">const</span> server = http.createServer((req, res) => {
+  <span class="kw">if</span> (req.method === <span class="str">'POST'</span> && req.url === <span class="str">'/data'</span>) {
+    <span class="kw">let</span> body = <span class="str">''</span>;
+
+    <span class="cm">// Data arrives in chunks (especially for large bodies)</span>
+    req.on(<span class="str">'data'</span>, chunk => {
+      body += chunk.toString(); <span class="cm">// accumulate chunks</span>
+    });
+
+    <span class="cm">// 'end' fires when all chunks have arrived</span>
+    req.on(<span class="str">'end'</span>, () => {
+      <span class="kw">const</span> parsed = JSON.parse(body);
+      res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+      res.end(JSON.stringify({ received: parsed }));
+    });
+  }
+});</pre>
+      <p>This is tedious. <code>express.json()</code> does all of this automatically and attaches the parsed result to <code>req.body</code>.</p>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. Write a raw Node.js HTTP server (without Express) that handles three routes: <code>GET /</code> returns a plain text welcome message, <code>GET /time</code> returns the current server time as JSON, and any other route returns a 404 JSON response. Explain why this approach doesn't scale well compared to Express.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="kw">const</span> http = require(<span class="str">'http'</span>);
+
+<span class="kw">const</span> server = http.createServer((req, res) => {
+  <span class="kw">if</span> (req.method === <span class="str">'GET'</span> && req.url === <span class="str">'/'</span>) {
+    res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/plain'</span> });
+    res.end(<span class="str">'Welcome to my server!'</span>);
+
+  } <span class="kw">else if</span> (req.method === <span class="str">'GET'</span> && req.url === <span class="str">'/time'</span>) {
+    res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+    res.end(JSON.stringify({ time: <span class="kw">new</span> Date().toISOString() }));
+
+  } <span class="kw">else</span> {
+    res.writeHead(<span class="num">404</span>, { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> });
+    res.end(JSON.stringify({ error: <span class="str">'Route not found'</span> }));
+  }
+});
+
+server.listen(<span class="num">3000</span>, () => console.log(<span class="str">'Listening on port 3000'</span>));</pre>
+          <p><strong>Why this doesn't scale:</strong> With 50 routes, this single callback becomes an unmaintainable chain of if-else blocks. There's no way to group related routes, no middleware pipeline, no easy way to add authentication to specific routes, no route parameters, no body parsing, and no built-in error handling. Every feature must be manually implemented. Express solves all of this with its routing system and middleware architecture.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Explain what <code>res.end()</code> does in Node's http module and why forgetting to call it causes the browser to hang indefinitely. What is the Express equivalent?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><code>res.end()</code> signals to Node that the HTTP response is complete — it flushes the response buffer and closes the connection (or returns it to the keep-alive pool). Until <code>res.end()</code> is called, the HTTP response remains open. The browser is waiting for more data and will eventually time out.</p>
+          <p>This maps to the more general concept in Express middleware: if no middleware calls <code>res.send()</code>, <code>res.json()</code>, <code>res.end()</code>, or <code>next()</code>, the request also hangs. Express's response methods (<code>res.send()</code>, <code>res.json()</code>) internally call <code>res.end()</code> for you — another convenience Express provides over the raw module.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 22 ===================== -->
+  <section class="topic-section" id="postman">
+    <div class="topic-header">
+      <div class="topic-num">22</div>
+      <h2>Postman — API Testing & Development</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>What Postman Is and Why Developers Use It</h3>
+      <p>When you build a REST API, you need a way to test it without building a frontend first. A browser can only send <code>GET</code> requests by typing in a URL. It can't send POST, PUT, DELETE with custom JSON bodies and headers — at least not without writing code.</p>
+      <p>Postman is a desktop/web application that lets you manually construct and fire any HTTP request and inspect the response. It's essentially a GUI for HTTP — you pick the method, type the URL, add headers, add a body, and click Send.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>What Postman Can Do</h3>
+      <ul>
+        <li><strong>Send any HTTP method</strong> — GET, POST, PUT, PATCH, DELETE and more</li>
+        <li><strong>Set request headers</strong> — e.g., <code>Authorization: Bearer &lt;token&gt;</code>, <code>Content-Type: application/json</code></li>
+        <li><strong>Send request bodies</strong> — raw JSON, form data, binary files</li>
+        <li><strong>Inspect responses</strong> — see status code, headers, body (with JSON pretty-printing)</li>
+        <li><strong>Collections</strong> — organise related requests into folders (e.g., all User API requests together)</li>
+        <li><strong>Environments</strong> — switch between dev/staging/prod base URLs using variables</li>
+        <li><strong>Tests/Automation</strong> — write JavaScript assertions that run after each request (e.g., check status code is 200)</li>
+        <li><strong>Supports REST, SOAP, GraphQL</strong></li>
+      </ul>
+    </div>
+
+    <div class="concept-card">
+      <h3>Testing a JWT-Protected Route in Postman</h3>
+      <p>A common workflow: first hit the login endpoint to get a token, then use that token to access a protected route.</p>
+      <pre><span class="cm">// Step 1: POST /login</span>
+<span class="cm">// Method: POST</span>
+<span class="cm">// URL: http://localhost:3000/login</span>
+<span class="cm">// Body (raw JSON):</span>
+{
+  <span class="key">"username"</span>: <span class="str">"alice"</span>,
+  <span class="key">"password"</span>: <span class="str">"pw1"</span>
+}
+<span class="cm">// Response: { "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." }</span>
+
+<span class="cm">// Step 2: GET /profile</span>
+<span class="cm">// Method: GET</span>
+<span class="cm">// URL: http://localhost:3000/profile</span>
+<span class="cm">// Headers:</span>
+<span class="cm">//   Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</span>
+<span class="cm">// Response: { "message": "Hello, user 1" }</span></pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. A developer builds a REST API with a <code>POST /books</code> route that requires a JSON body and a <code>DELETE /books/:id</code> route. Explain step-by-step how they would test both routes using Postman. What would they look for in each response to confirm the routes are working correctly?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Testing POST /books:</strong></p>
+          <p>1. Open Postman, create a new request. Set method to POST and URL to <code>http://localhost:3000/books</code>.</p>
+          <p>2. Go to the "Body" tab → select "raw" → choose "JSON" from the dropdown. Enter the request body: <code>{ "title": "Node.js Guide", "author": "Shanmukh", "price": 499 }</code></p>
+          <p>3. Click Send. <strong>What to check:</strong> Status code should be <strong>201 Created</strong> (not 200). Response body should contain the newly created document including its MongoDB-generated <code>_id</code>. If required fields are missing, you should get 400 with a validation error message.</p>
+          <p><strong>Testing DELETE /books/:id:</strong></p>
+          <p>1. Copy the <code>_id</code> from the POST response. Set method to DELETE, URL to <code>http://localhost:3000/books/&lt;copied_id&gt;</code>.</p>
+          <p>2. No body needed. Click Send. <strong>What to check:</strong> Status code <strong>200</strong> with a success message. Then try the same DELETE again — you should get <strong>404 Not Found</strong> (the document no longer exists), confirming the delete was permanent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 23 ===================== -->
+  <section class="topic-section" id="lookup">
+    <div class="topic-header">
+      <div class="topic-num">23</div>
+      <h2>$lookup — Joining Collections in MongoDB</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>Why $lookup Exists</h3>
+      <p>MongoDB is document-oriented and generally favors embedding related data inside a document rather than referencing it across collections. But sometimes references are the right choice — for example, an <code>orders</code> collection referencing a <code>users</code> collection. When you need to combine data from two collections in a single query, <code>$lookup</code> is MongoDB's equivalent of a SQL JOIN.</p>
+      <p><code>$lookup</code> is an aggregation pipeline stage, so it can only be used inside <code>aggregate()</code>, not with plain <code>find()</code>. This is intentional — joins are expensive, and the aggregation pipeline is the appropriate place for complex multi-step data processing.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>$lookup Syntax & Example</h3>
+      <pre><span class="cm">// Setup: orders collection has a 'userId' field referencing users collection</span>
+<span class="cm">// Orders: { _id, product, amount, userId }</span>
+<span class="cm">// Users:  { _id, name, email }</span>
+
+db.orders.aggregate([
+  {
+    <span class="str">$lookup</span>: {
+      from: <span class="str">'users'</span>,          <span class="cm">// collection to join</span>
+      localField: <span class="str">'userId'</span>,   <span class="cm">// field in orders</span>
+      foreignField: <span class="str">'_id'</span>,    <span class="cm">// matching field in users</span>
+      as: <span class="str">'userDetails'</span>       <span class="cm">// name of the new array field added</span>
+    }
+  }
+])
+
+<span class="cm">// Result for each order document:</span>
+<span class="cm">// {</span>
+<span class="cm">//   _id: ..., product: 'Book', amount: 499, userId: ObjectId('...'),</span>
+<span class="cm">//   userDetails: [{ _id: ..., name: 'Alice', email: 'alice@x.com' }]</span>
+<span class="cm">// }</span>
+<span class="cm">// Note: userDetails is ALWAYS an array (even if one match)</span></pre>
+      <p>After <code>$lookup</code>, you typically add a <code>$unwind</code> stage to flatten the array into a single object (when you know there's exactly one match):</p>
+      <pre><span class="cm">// $unwind flattens the array from $lookup into a single object</span>
+db.orders.aggregate([
+  {
+    <span class="str">$lookup</span>: {
+      from: <span class="str">'users'</span>, localField: <span class="str">'userId'</span>,
+      foreignField: <span class="str">'_id'</span>, as: <span class="str">'user'</span>
+    }
+  },
+  { <span class="str">$unwind</span>: <span class="str">'$user'</span> },          <span class="cm">// { user: {...} } instead of { user: [{...}] }</span>
+  {
+    <span class="str">$project</span>: {
+      product: <span class="num">1</span>, amount: <span class="num">1</span>,
+      <span class="str">'user.name'</span>: <span class="num">1</span>, <span class="str">'user.email'</span>: <span class="num">1</span>
+    }
+  }
+])</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Embedding vs Referencing — When to Use Each</h3>
+      <table>
+        <tr><th>Strategy</th><th>Use when</th><th>Example</th></tr>
+        <tr><td><strong>Embedding</strong></td><td>Data is always accessed together; data doesn't change independently; one-to-few relationship</td><td>User + their address embedded in same document</td></tr>
+        <tr><td><strong>Referencing ($lookup)</strong></td><td>Data is accessed independently; many-to-many; one side grows unboundedly</td><td>Orders reference Users by userId</td></tr>
+      </table>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. You have a <code>students</code> collection (fields: <code>_id</code>, <code>name</code>, <code>courseId</code>) and a <code>courses</code> collection (fields: <code>_id</code>, <code>courseName</code>, <code>instructor</code>). Write an aggregation pipeline that: joins courses into each student document, flattens the result, and projects only <code>name</code>, <code>courseName</code>, and <code>instructor</code>.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre>db.students.aggregate([
+  <span class="cm">// Stage 1: Join courses collection on courseId</span>
+  {
+    <span class="str">$lookup</span>: {
+      from: <span class="str">'courses'</span>,
+      localField: <span class="str">'courseId'</span>,
+      foreignField: <span class="str">'_id'</span>,
+      as: <span class="str">'courseInfo'</span>
+    }
+  },
+
+  <span class="cm">// Stage 2: Unwind the array (assume each student has one course)</span>
+  { <span class="str">$unwind</span>: <span class="str">'$courseInfo'</span> },
+
+  <span class="cm">// Stage 3: Project only the needed fields</span>
+  {
+    <span class="str">$project</span>: {
+      <span class="key">_id</span>: <span class="num">0</span>,
+      <span class="key">name</span>: <span class="num">1</span>,
+      <span class="str">'courseInfo.courseName'</span>: <span class="num">1</span>,
+      <span class="str">'courseInfo.instructor'</span>: <span class="num">1</span>
+    }
+  }
+])
+
+<span class="cm">// Sample output:</span>
+<span class="cm">// { name: 'Ravi', courseInfo: { courseName: 'Full Stack', instructor: 'Shanmukh' } }</span></pre>
+          <p>Note: <code>$unwind</code> with no matching course would <em>remove</em> that student from the results entirely. To keep students with no matching course, use <code>{ $unwind: { path: '$courseInfo', preserveNullAndEmptyArrays: true } }</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 24 ===================== -->
+  <section class="topic-section" id="async-patterns">
+    <div class="topic-header">
+      <div class="topic-num">24</div>
+      <h2>Async Patterns — Callbacks, Promises & Async/Await</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Evolution of Async Code in Node.js</h3>
+      <p>Node.js has three generations of handling asynchronous operations. You need to understand all three because you'll encounter them in codebases, and the exam may ask you to rewrite one as another.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Generation 1 — Callbacks</h3>
+      <p>The original Node.js pattern. Pass a function to be called when the async operation completes. The problem: nesting multiple async operations creates "callback hell" — deeply indented, hard-to-read code.</p>
+      <pre><span class="cm">// Callback hell: reading a file, parsing it, then saving a result</span>
+fs.readFile(<span class="str">'./users.json'</span>, (err, data) => {
+  <span class="kw">if</span> (err) <span class="kw">return</span> console.error(err);
+  <span class="kw">const</span> users = JSON.parse(data);
+  db.save(users, (err, result) => {
+    <span class="kw">if</span> (err) <span class="kw">return</span> console.error(err);
+    sendEmail(result.id, (err) => {
+      <span class="kw">if</span> (err) <span class="kw">return</span> console.error(err);
+      console.log(<span class="str">'All done!'</span>);  <span class="cm">// buried 4 levels deep</span>
+    });
+  });
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Generation 2 — Promises</h3>
+      <p>A Promise represents a value that will be available in the future. Instead of nesting, you chain <code>.then()</code> calls. Error handling is centralised with a single <code>.catch()</code> at the end.</p>
+      <pre><span class="cm">// Promises: flat chain instead of nested callbacks</span>
+fs.promises.readFile(<span class="str">'./users.json'</span>)
+  .then(data => JSON.parse(data))
+  .then(users => db.save(users))
+  .then(result => sendEmail(result.id))
+  .then(() => console.log(<span class="str">'All done!'</span>))
+  .catch(err => console.error(<span class="str">'Error:'</span>, err)); <span class="cm">// catches ANY step's error</span></pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Generation 3 — Async/Await</h3>
+      <p>Async/await is syntactic sugar built on top of Promises. It makes async code look and behave like synchronous code — no chains, no callbacks. An <code>async</code> function always returns a Promise. <code>await</code> pauses execution of the async function until the Promise resolves, then returns its value. <strong>This is what all modern Express + Mongoose code uses.</strong></p>
+      <pre><span class="cm">// Async/Await: reads like synchronous code</span>
+<span class="kw">async function</span> <span class="fn">processUsers</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> data = <span class="kw">await</span> fs.promises.readFile(<span class="str">'./users.json'</span>); <span class="cm">// waits here</span>
+    <span class="kw">const</span> users = JSON.parse(data);
+    <span class="kw">const</span> result = <span class="kw">await</span> db.save(users);                    <span class="cm">// waits here</span>
+    <span class="kw">await</span> sendEmail(result.id);                              <span class="cm">// waits here</span>
+    console.log(<span class="str">'All done!'</span>);
+  } <span class="kw">catch</span> (err) {
+    console.error(<span class="str">'Error:'</span>, err); <span class="cm">// catches errors from any await above</span>
+  }
+}
+
+<span class="cm">// In Express routes (the pattern used with Mongoose):</span>
+app.get(<span class="str">'/users'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> users = <span class="kw">await</span> User.find();  <span class="cm">// Mongoose returns a Promise</span>
+    res.json(users);
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">500</span>).json({ error: err.message });
+  }
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Parallel vs Sequential Async Operations</h3>
+      <p>A critical distinction: by default, <code>await</code> is sequential (one after the other). If operations are independent, you can run them in <strong>parallel</strong> using <code>Promise.all()</code>:</p>
+      <pre><span class="cm">// Sequential: total time = time(A) + time(B) + time(C)</span>
+<span class="kw">const</span> users = <span class="kw">await</span> fetchUsers();
+<span class="kw">const</span> orders = <span class="kw">await</span> fetchOrders();
+<span class="kw">const</span> products = <span class="kw">await</span> fetchProducts();
+
+<span class="cm">// Parallel: total time = max(time(A), time(B), time(C))</span>
+<span class="kw">const</span> [users, orders, products] = <span class="kw">await</span> Promise.all([
+  fetchUsers(),
+  fetchOrders(),
+  fetchProducts()
+]);
+<span class="cm">// All three start simultaneously; we wait for the slowest one</span></pre>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+      <div class="question">
+        <div class="question-text">Q1. Rewrite the following callback-based function as (a) a Promise chain, and (b) an async/await function. The function reads a user's ID from a file, then fetches the user from a database, then returns their name.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// Original callback version:</span>
+<span class="kw">function</span> <span class="fn">getUserName_callback</span>(callback) {
+  fs.readFile(<span class="str">'./userId.txt'</span>, (err, data) => {
+    <span class="kw">if</span> (err) <span class="kw">return</span> callback(err);
+    db.findUser(data.toString(), (err, user) => {
+      <span class="kw">if</span> (err) <span class="kw">return</span> callback(err);
+      callback(<span class="kw">null</span>, user.name);
+    });
+  });
+}
+
+<span class="cm">// (a) Promise chain version:</span>
+<span class="kw">function</span> <span class="fn">getUserName_promise</span>() {
+  <span class="kw">return</span> fs.promises.readFile(<span class="str">'./userId.txt'</span>)
+    .then(data => db.findUser(data.toString()))
+    .then(user => user.name);
+    <span class="cm">// No catch here — caller handles it with .catch()</span>
+}
+
+<span class="cm">// (b) Async/await version:</span>
+<span class="kw">async function</span> <span class="fn">getUserName_async</span>() {
+  <span class="kw">const</span> data = <span class="kw">await</span> fs.promises.readFile(<span class="str">'./userId.txt'</span>);
+  <span class="kw">const</span> user = <span class="kw">await</span> db.findUser(data.toString());
+  <span class="kw">return</span> user.name;
+  <span class="cm">// Errors propagate as rejected Promise — caller uses try/catch</span>
+}</pre>
+          <p>All three versions do the same thing. The callback version requires error checking at every step. The Promise version chains with one <code>.catch()</code>. The async/await version reads like synchronous code and is the modern standard.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. A developer writes the following code expecting it to log the user before logging "Done". What is wrong, and how do you fix it?<br><br><code>const user = User.findById('123'); console.log(user); console.log('Done');</code></div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Problem:</strong> <code>User.findById()</code> is an asynchronous operation — it returns a <strong>Promise</strong>, not the user object. Without <code>await</code>, <code>user</code> is assigned the Promise object itself (a pending Promise), not the resolved value. <code>console.log(user)</code> will print something like <code>Promise { &lt;pending&gt; }</code>.</p>
+          <pre><span class="cm">// Wrong:</span>
+<span class="kw">const</span> user = User.findById(<span class="str">'123'</span>);  <span class="cm">// user = Promise, not a user document!</span>
+console.log(user);  <span class="cm">// Promise { &lt;pending&gt; }</span>
+
+<span class="cm">// Fixed — must be inside an async function:</span>
+<span class="kw">async function</span> <span class="fn">run</span>() {
+  <span class="kw">const</span> user = <span class="kw">await</span> User.findById(<span class="str">'123'</span>);  <span class="cm">// waits for resolution</span>
+  console.log(user);   <span class="cm">// { _id: '123', name: 'Alice', ... }</span>
+  console.log(<span class="str">'Done'</span>);
+}</pre>
+          <p>This is one of the most common bugs in Node.js development. Any time a function returns a Promise, you must either <code>await</code> it or use <code>.then()</code> — otherwise you're working with the Promise wrapper, not the actual data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPIC 25 ===================== -->
+  <section class="topic-section" id="fullstack-flow">
+    <div class="topic-header">
+      <div class="topic-num">25</div>
+      <h2>Full-Stack Request Flow — Putting It All Together</h2>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Complete Journey of a Single API Request</h3>
+      <p>Exam questions often ask you to trace or describe what happens end-to-end when a client makes a request. Here is the exact sequence for a <code>POST /api/products</code> request in a full MEAN/MERN stack application:</p>
+      <pre><span class="cm">// ============ THE FULL STACK REQUEST LIFECYCLE ============</span>
+
+<span class="cm">// 1. CLIENT (Angular/React/Postman)</span>
+<span class="cm">//    Sends HTTP POST to http://localhost:3000/api/products</span>
+<span class="cm">//    Headers: Content-Type: application/json</span>
+<span class="cm">//             Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...</span>
+<span class="cm">//    Body:    { "name": "Laptop", "price": 75000 }</span>
+
+<span class="cm">// 2. NODE.JS / EXPRESS — receives the TCP connection</span>
+
+<span class="cm">// 3. MIDDLEWARE PIPELINE runs in order:</span>
+app.use(express.json());         <span class="cm">// parses JSON body → req.body = { name, price }</span>
+app.use(morgan(<span class="str">'dev'</span>));          <span class="cm">// logs: POST /api/products 201 45ms</span>
+app.use(cors());                 <span class="cm">// adds CORS headers to response</span>
+
+<span class="cm">// 4. ROUTER matches the route</span>
+app.post(<span class="str">'/api/products'</span>,
+  verifyToken,      <span class="cm">// checks Authorization header, decodes JWT → req.user</span>
+  requireRole(<span class="str">'admin'</span>), <span class="cm">// checks req.user.role === 'admin'</span>
+  <span class="kw">async</span> (req, res) => {
+
+    <span class="cm">// 5. MONGOOSE validates and saves to MongoDB</span>
+    <span class="kw">const</span> product = <span class="kw">new</span> Product(req.body);
+    <span class="kw">await</span> product.save();         <span class="cm">// schema validation → BSON → MongoDB write</span>
+
+    <span class="cm">// 6. RESPONSE sent back to client</span>
+    res.status(<span class="num">201</span>).json(product); <span class="cm">// HTTP 201, JSON body</span>
+  }
+);
+
+<span class="cm">// 7. ERROR HANDLER catches any next(err) or thrown error</span>
+app.use((err, req, res, next) => {
+  res.status(<span class="num">500</span>).json({ error: err.message });
+});</pre>
+    </div>
+
+    <div class="concept-card">
+      <h3>Stack Architecture Diagram (Text)</h3>
+      <table>
+        <tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr>
+        <tr><td>Client</td><td>Angular / React / Postman</td><td>Makes HTTP requests, renders responses</td></tr>
+        <tr><td>Web Server / API</td><td>Node.js + Express.js</td><td>Routes requests, applies middleware, sends responses</td></tr>
+        <tr><td>ODM</td><td>Mongoose</td><td>Validates data, translates JS ↔ MongoDB BSON</td></tr>
+        <tr><td>Database</td><td>MongoDB</td><td>Stores, queries, and indexes documents</td></tr>
+        <tr><td>Auth Layer</td><td>JWT / Passport.js</td><td>Verifies identity and enforces permissions</td></tr>
+      </table>
+    </div>
+
+    <div class="exam-block">
+      <div class="exam-label">📝 Exam Questions</div>
+
+      <div class="question">
+        <div class="question-text">Q1. A user submits a login form. Trace the complete request lifecycle from the moment they click "Submit" to the moment they receive a JWT, naming every technology layer involved and what it does at each step.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <p><strong>Step 1 — Client (Angular):</strong> The Angular component collects <code>username</code> and <code>password</code> from the form. The component calls a <code>AuthService</code> which uses <code>HttpClient</code> to send <code>POST /api/login</code> with the credentials in the JSON body.</p>
+          <p><strong>Step 2 — HTTP transmission:</strong> The request travels over HTTPS (TLS encrypted). The request line is <code>POST /api/login HTTP/1.1</code>. Headers include <code>Content-Type: application/json</code>. Body contains <code>{"username":"alice","password":"pw1"}</code>.</p>
+          <p><strong>Step 3 — Express middleware:</strong> <code>express.json()</code> parses the JSON body → <code>req.body = { username, password }</code>. Logging middleware records the request.</p>
+          <p><strong>Step 4 — Route handler:</strong> <code>POST /api/login</code> handler extracts credentials from <code>req.body</code>.</p>
+          <p><strong>Step 5 — Mongoose / MongoDB:</strong> Handler calls <code>User.findOne({ username })</code>. Mongoose queries MongoDB's <code>users</code> collection. MongoDB returns the user document (or null).</p>
+          <p><strong>Step 6 — Password verification:</strong> The stored password hash is compared with the submitted password using <code>bcrypt.compare()</code>. If they don't match, respond with 401.</p>
+          <p><strong>Step 7 — JWT issuance:</strong> <code>jwt.sign({ userId, role }, SECRET, { expiresIn: '2h' })</code> creates a signed token.</p>
+          <p><strong>Step 8 — Response:</strong> Express sends <code>200 OK</code> with <code>{ "token": "eyJ..." }</code> in the JSON body.</p>
+          <p><strong>Step 9 — Client stores token:</strong> Angular receives the response, stores the token (localStorage or a service), and uses it in the <code>Authorization: Bearer</code> header for all future requests.</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Q2. Write the complete Node.js + Express + Mongoose code for a minimal product API. It must: connect to MongoDB, define a Product schema (name required, price required, category optional), and expose GET /products (all) and POST /products (create with validation). Include error handling for both routes.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer">
+          <pre><span class="cm">// server.js — Complete minimal product API</span>
+<span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> mongoose = require(<span class="str">'mongoose'</span>);
+
+<span class="kw">const</span> app = express();
+app.use(express.json()); <span class="cm">// middleware: parse JSON bodies</span>
+
+<span class="cm">// 1. Connect to MongoDB</span>
+mongoose.connect(<span class="str">'mongodb://127.0.0.1:27017/productdb'</span>)
+  .then(() => console.log(<span class="str">'MongoDB connected'</span>))
+  .catch(err => console.error(<span class="str">'DB Error:'</span>, err));
+
+<span class="cm">// 2. Define Schema</span>
+<span class="kw">const</span> productSchema = <span class="kw">new</span> mongoose.Schema({
+  name:     { type: <span class="type">String</span>, required: [<span class="kw">true</span>, <span class="str">'Name is required'</span>] },
+  price:    { type: <span class="type">Number</span>, required: [<span class="kw">true</span>, <span class="str">'Price is required'</span>], min: <span class="num">0</span> },
+  category: { type: <span class="type">String</span>, default: <span class="str">'general'</span> }
+}, { timestamps: <span class="kw">true</span> });
+
+<span class="kw">const</span> Product = mongoose.model(<span class="str">'Product'</span>, productSchema);
+
+<span class="cm">// 3. Routes</span>
+
+<span class="cm">// GET all products</span>
+app.get(<span class="str">'/products'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> products = <span class="kw">await</span> Product.find();
+    res.json(products);
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="num">500</span>).json({ error: <span class="str">'Failed to fetch products'</span> });
+  }
+});
+
+<span class="cm">// POST create new product</span>
+app.post(<span class="str">'/products'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> product = <span class="kw">new</span> Product(req.body);
+    <span class="kw">await</span> product.save();
+    res.status(<span class="num">201</span>).json(product);
+  } <span class="kw">catch</span> (err) {
+    <span class="cm">// Mongoose ValidationError has status 400 (client's fault)</span>
+    res.status(<span class="num">400</span>).json({ error: err.message });
+  }
+});
+
+<span class="cm">// 4. Global error handler (catches next(err))</span>
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(<span class="num">500</span>).json({ error: <span class="str">'Something went wrong'</span> });
+});
+
+app.listen(<span class="num">3000</span>, () => console.log(<span class="str">'Server running on port 3000'</span>));</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+function toggleAnswer(btn) {
+  const answer = btn.nextElementSibling;
+  const visible = answer.classList.contains('visible');
+  answer.classList.toggle('visible', !visible);
+  btn.textContent = visible ? 'Show Answer' : 'Hide Answer';
+}
+
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('.topic-section');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(n => n.classList.remove('active'));
+      const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

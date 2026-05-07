@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front-End Development with React – Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f3;
+    --accent: #c0392b;
+    --gold: #b5860d;
+    --muted: #6b6b78;
+    --code-bg: #1a1a2e;
+    --code-fg: #e8e8f0;
+    --highlight: #fff3cd;
+    --border: #d4c9b0;
+    --section-gap: 3.5rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    background: var(--paper);
+    color: var(--ink);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-top: 4px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 2rem 0 1.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+  header .label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    font-weight: 900;
+  }
+  header h1 span { color: var(--accent); }
+  header .sub {
+    margin-top: 0.75rem;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* ── TABLE OF CONTENTS ── */
+  .toc {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin-bottom: var(--section-gap);
+  }
+  .toc h2 {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .toc ol { padding-left: 1.5rem; }
+  .toc li { margin: 0.3rem 0; }
+  .toc a { color: var(--accent); text-decoration: none; font-size: 1rem; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: var(--section-gap);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--section-gap);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.2rem;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+    color: var(--ink);
+  }
+  h3::before { content: '▸ '; color: var(--accent); font-size: 1rem; }
+
+  p { margin-bottom: 1rem; }
+
+  ul, ol { padding-left: 1.75rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.35rem; }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    padding: 1.25rem 1.5rem;
+    border-radius: 2px;
+    overflow-x: auto;
+    margin: 1rem 0 1.25rem;
+    border-left: 3px solid var(--accent);
+  }
+  code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85em;
+    background: #eee;
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+    color: var(--accent);
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+  /* ── CALLOUTS ── */
+  .note {
+    background: #f0f7ff;
+    border-left: 4px solid #3a7bd5;
+    padding: 0.9rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  .warn {
+    background: #fff8e6;
+    border-left: 4px solid var(--gold);
+    padding: 0.9rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  .key-insight {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    padding: 0.9rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+
+  /* ── EXAM QUESTIONS ── */
+  .exam-block {
+    background: white;
+    border: 1.5px solid var(--ink);
+    margin-top: 2.5rem;
+  }
+  .exam-block .exam-header {
+    background: var(--ink);
+    color: white;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+  }
+  .exam-block .questions { padding: 1.25rem 1.5rem; }
+  .question {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .question:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .question .q {
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+  }
+  .question .q::before {
+    content: 'Q: ';
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .answer {
+    display: none;
+    background: #f9f9f9;
+    border-left: 3px solid var(--gold);
+    padding: 0.9rem 1.1rem;
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .toggle-btn {
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--muted);
+    padding: 0.2rem 0.75rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    transition: all 0.15s;
+  }
+  .toggle-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* ── COMPARISON TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.92rem;
+  }
+  th {
+    background: var(--ink);
+    color: white;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 1rem;
+    text-align: left;
+  }
+  td { padding: 0.55rem 1rem; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f5f2eb; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">MIT Manipal · SCE · L7–L16</div>
+  <h1>Front-End Development<br>with <span>React</span></h1>
+  <div class="sub">Complete Topic-by-Topic Study Guide with Exam Questions</div>
+</header>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">React.js — Introduction & Why React</a></li>
+    <li><a href="#s2">ES6 — Key Features</a></li>
+    <li><a href="#s3">Modules — Named & Default Exports</a></li>
+    <li><a href="#s4">JSX — JavaScript XML</a></li>
+    <li><a href="#s5">React Components</a></li>
+    <li><a href="#s6">Project Structure & Setup</a></li>
+    <li><a href="#s7">Props</a></li>
+    <li><a href="#s8">React Hooks — useState, useEffect, useRef</a></li>
+    <li><a href="#s9">useContext & Prop Drilling</a></li>
+    <li><a href="#s10">Key Props</a></li>
+    <li><a href="#s11">Reactstrap & Form Handling</a></li>
+    <li><a href="#s12">API Support — Fetch & Axios</a></li>
+    <li><a href="#s13">RESTful API</a></li>
+    <li><a href="#s14">React Router</a></li>
+    <li><a href="#s15">Testing with Jest</a></li>
+    <li><a href="#s16">React Animation — Framer Motion, React Spring, React Move</a></li>
+    <li><a href="#s17">Redux & Redux Toolkit</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2>React.js — Introduction & Why React</h2>
+  </div>
+
+  <p>React is an <strong>open-source JavaScript library</strong> developed and maintained by <strong>Facebook</strong>. Its primary purpose is building <strong>user interfaces</strong> — specifically dynamic, responsive single-page applications. The key idea is that you write JavaScript and HTML together in the same file using <strong>JSX</strong>.</p>
+
+  <h3>Why React?</h3>
+  <ul>
+    <li><strong>Component-based architecture</strong> — UI is broken into reusable, independent pieces called components.</li>
+    <li><strong>Virtual DOM</strong> — React keeps an in-memory virtual representation of the real DOM. When state changes, React calculates the minimal set of updates needed and applies them in a batch. This process is called <strong>Reconciliation</strong>.</li>
+    <li><strong>Declarative syntax</strong> — You describe <em>what</em> the UI should look like at any given state; React handles the <em>how</em>.</li>
+    <li><strong>Strong ecosystem</strong> — Libraries, developer tools, community support.</li>
+    <li>Easy to learn and adopt.</li>
+  </ul>
+
+  <div class="key-insight"><strong>Key Concept — Reconciliation:</strong> React keeps an in-memory virtual representation of the actual DOM and keeps it in sync with a batch update. This is called <em>Reconciliation</em>. It is what makes React fast — instead of re-painting the entire page, only changed nodes are updated.</div>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 1</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">Explain the concept of the Virtual DOM in React and describe the Reconciliation process. Why is it more efficient than direct DOM manipulation?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          The Virtual DOM is an in-memory JavaScript representation of the actual browser DOM. When a React component's state or props change, React does not immediately update the real DOM. Instead, it:<br><br>
+          1. Creates a new virtual DOM tree reflecting the updated state.<br>
+          2. Compares (diffs) the new virtual DOM against the previous virtual DOM using a diffing algorithm.<br>
+          3. Computes the minimal set of changes (patches) required.<br>
+          4. Applies those changes to the real DOM in a single batch.<br><br>
+          This process is called <strong>Reconciliation</strong>. It is efficient because DOM manipulation is expensive (it triggers layout recalculations and repaints). By batching changes and only updating what changed, React reduces the number of real DOM operations significantly compared to, say, vanilla JS that rewrites innerHTML on every change.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">What is the difference between a library and a framework, and which one is React? Justify your answer with React's characteristics.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          A <strong>framework</strong> imposes a structure and controls the application flow (e.g., Angular). A <strong>library</strong> provides specific functionality that you call on your own terms — it doesn't dictate the overall structure.<br><br>
+          React is a <strong>library</strong>. It is focused solely on the View layer (UI rendering). It does not include routing (you add React Router separately), state management at scale (you add Redux), or HTTP clients (you use Fetch/Axios). You compose the full stack yourself, which is characteristic of a library, not a framework.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2>ES6 — Key Features</h2>
+  </div>
+
+  <p>ES6 (ECMAScript 2015) is the second major revision to JavaScript. React code is almost exclusively written in ES6+ syntax. You must know all these features cold.</p>
+
+  <h3>1. Block-Scoped Variables: <code>let</code> and <code>const</code></h3>
+  <p><code>var</code> is function-scoped. <code>let</code> and <code>const</code> are <strong>block-scoped</strong> (limited to the <code>{}</code> they are declared in). <code>const</code> is immutable — you cannot reassign the variable (though you <em>can</em> mutate object properties).</p>
+  <pre><code>let x = 10;          // Can be reassigned
+const y = 20;        // Cannot be reassigned
+x = 15;              // OK
+// y = 25;           // TypeError!</code></pre>
+
+  <h3>2. Arrow Functions</h3>
+  <p>Arrow functions are nameless function expressions with a concise syntax. They are typically used as callbacks or assigned to variables. Critically, they do <strong>not</strong> bind their own <code>this</code> — they inherit <code>this</code> from the enclosing scope.</p>
+  <pre><code>const add = (a, b) => a + b;          // Implicit return
+const greet = name => `Hello ${name}`; // Single param, no parens needed
+const log = () => console.log("hi");   // No params</code></pre>
+
+  <h3>3. Classes</h3>
+  <p>ES6 introduces class syntax as syntactic sugar over JavaScript's prototype-based inheritance. Classes can have <strong>static methods</strong> (called on the class itself) and <strong>instance methods</strong> (called on an object).</p>
+  <pre><code>class Calculator {
+  static add(a, b) {       // Called as Calculator.add(...)
+    return a + b;
+  }
+  subtract(a, b) {         // Called on an instance
+    return a - b;
+  }
+}
+console.log(Calculator.add(10, 5));    // 15
+const calc = new Calculator();
+console.log(calc.subtract(10, 5));     // 5</code></pre>
+
+  <h3>4. Template Literals</h3>
+  <p>Use backticks (<code>`</code>) instead of quotes for strings. Embed expressions with <code>${expression}</code>. Supports multi-line strings natively.</p>
+  <pre><code>const name = "John";
+console.log(`Hello, ${name}!`);  // "Hello, John!"</code></pre>
+
+  <h3>5. Destructuring</h3>
+  <p>Extract values from arrays or properties from objects into individual variables cleanly.</p>
+  <pre><code>// Array destructuring
+const [a, b] = [1, 2];          // a=1, b=2
+
+// Object destructuring
+const { name, age } = { name: "John", age: 30 };
+// name="John", age=30
+
+// In function parameters (very common in React props)
+function greet({ name, age }) {
+  return `${name} is ${age}`;
+}</code></pre>
+
+  <h3>6. Default Parameters</h3>
+  <pre><code>function greet(name = "Guest") {
+  return `Hello, ${name}`;
+}
+greet();          // "Hello, Guest"
+greet("Alice");   // "Hello, Alice"</code></pre>
+
+  <h3>7. Modules (import / export)</h3>
+  <p>Covered in detail in the next topic.</p>
+
+  <h3>8. Promises</h3>
+  <p>Promises solve <strong>callback hell</strong> — deeply nested callbacks that become unmaintainable. A Promise represents a value that will be available in the future. Key methods: <code>.then()</code>, <code>.catch()</code>, <code>.resolve()</code>, <code>.reject()</code>, <code>.all()</code>.</p>
+  <pre><code>// Callback hell (BAD)
+f1(function(x) {
+  f2(x, function(y) {
+    f3(y, function(z) { ... });
+  });
+});
+
+// Promise chain (GOOD)
+PromiseA()
+  .then((a) => { console.log(a); return PromiseB(); })
+  .then((b) => { console.log(b); return PromiseC(); })
+  .then((c) => { console.log(c); })
+  .catch((err) => console.error(err));</code></pre>
+
+  <div class="note"><strong>Note:</strong> Promises make asynchronous code read linearly — top to bottom — rather than like nested parentheses. Each <code>.then()</code> receives the resolved value of the previous promise.</div>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 2</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">What is the difference between <code>let</code>, <code>const</code>, and <code>var</code> in terms of scope and mutability? Give an example where using <code>var</code> leads to a bug that <code>let</code> would prevent.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>var</strong>: function-scoped, can be re-declared, hoisted to the top of the function.<br>
+          <strong>let</strong>: block-scoped, cannot be re-declared in the same block, not hoisted in the same way.<br>
+          <strong>const</strong>: block-scoped, cannot be reassigned (but object/array contents can be mutated).<br><br>
+          Bug with <code>var</code>:
+          <pre>for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100);
+}
+// Outputs: 3, 3, 3  (not 0, 1, 2!)
+// Because var is function-scoped; all callbacks share the SAME i</pre>
+          With <code>let</code>:
+          <pre>for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100);
+}
+// Outputs: 0, 1, 2  (each iteration has its own block-scoped i)</pre>
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Rewrite the following using an arrow function. What is the key behavioral difference between a regular function and an arrow function regarding <code>this</code>?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          Regular function:
+          <pre>function multiply(a, b) { return a * b; }</pre>
+          Arrow function:
+          <pre>const multiply = (a, b) => a * b;</pre>
+          <strong>Difference regarding <code>this</code>:</strong><br>
+          Regular functions define their own <code>this</code> based on how they are called (the calling context). Arrow functions do <strong>not</strong> have their own <code>this</code> — they inherit it lexically from the enclosing scope. This is why in React class components, event handlers often need to be bound: <code>this.handleClick = this.handleClick.bind(this)</code> — or written as arrow functions to avoid the issue entirely.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Explain how Promises solve callback hell. Write a promise chain for three sequential async operations: fetchUser → fetchOrders(userId) → processOrders(orders).</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          Promises represent a future value. Instead of passing callbacks inside callbacks (creating a deep nesting structure), you chain <code>.then()</code> calls linearly. Each <code>.then()</code> receives the resolved value of the previous operation and can return a new promise.
+          <pre>fetchUser()
+  .then((user) => {
+    console.log("Got user:", user.id);
+    return fetchOrders(user.id);   // returns a new Promise
+  })
+  .then((orders) => {
+    console.log("Got orders:", orders.length);
+    return processOrders(orders);
+  })
+  .then((result) => {
+    console.log("Processing done:", result);
+  })
+  .catch((error) => {
+    console.error("Something failed:", error);
+  });</pre>
+          The <code>.catch()</code> at the end catches any error from any step in the chain.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2>Modules — Named & Default Exports</h2>
+  </div>
+
+  <p>JavaScript modules are individual files containing code (functions, objects, values, classes, or React components). The <code>export</code> keyword makes them accessible to other files. There are two types:</p>
+
+  <h3>Default Export</h3>
+  <ul>
+    <li>A file can have <strong>at most one</strong> default export.</li>
+    <li>Used when a file exports a single primary thing (e.g., a React component).</li>
+    <li>When importing, you can use <strong>any name</strong> — it's arbitrary.</li>
+  </ul>
+  <pre><code>// Message.js
+const Message = () => { return &lt;div&gt;Hello React!&lt;/div&gt;; }
+export default Message;
+
+// App.js — the import name is arbitrary
+import Message from "./Message";
+import HelloMessage from "./Message";   // Also valid!</code></pre>
+
+  <h3>Named Export</h3>
+  <ul>
+    <li>A file can have <strong>multiple</strong> named exports.</li>
+    <li>The import <strong>must use the exact same name</strong>, wrapped in curly braces.</li>
+    <li>You can use <code>* as alias</code> to import all named exports as an object.</li>
+  </ul>
+  <pre><code>// utils.js
+export function add(a, b) { return a + b; }
+export function subtract(a, b) { return a - b; }
+
+// App.js — explicit named imports
+import { add, subtract } from './utils';
+
+// OR import everything as an object
+import * as utils from './utils';
+utils.add(2, 3);       // 5
+utils.subtract(5, 2);  // 3</code></pre>
+
+  <table>
+    <tr><th>Feature</th><th>Default Export</th><th>Named Export</th></tr>
+    <tr><td>Per-file limit</td><td>One only</td><td>Unlimited</td></tr>
+    <tr><td>Import syntax</td><td><code>import Anything from './file'</code></td><td><code>import { exact } from './file'</code></td></tr>
+    <tr><td>Name flexibility</td><td>Any name at import</td><td>Must match export name</td></tr>
+    <tr><td>Best use</td><td>Single main export (component)</td><td>Multiple utilities/values</td></tr>
+  </table>
+
+  <div class="warn"><strong>You can mix both</strong> in the same file — e.g., one default export (the main component) and several named exports (helper functions).</div>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 3</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">A file <code>mathUtils.js</code> exports three functions: <code>add</code>, <code>multiply</code>, and a default export <code>Calculator</code>. Write the export statements and show three different valid ways to import these in another file.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <pre>// mathUtils.js
+export function add(a, b) { return a + b; }
+export function multiply(a, b) { return a * b; }
+
+class Calculator { /* ... */ }
+export default Calculator;</pre>
+          Import options:
+          <pre>// Way 1 — explicit named + default
+import Calculator, { add, multiply } from './mathUtils';
+
+// Way 2 — wildcard for named, plus default
+import Calculator, * as utils from './mathUtils';
+utils.add(1, 2);
+
+// Way 3 — rename at import (named exports can be aliased)
+import Calculator, { add as sum, multiply as product } from './mathUtils';</pre>
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Why can you rename a default export on import but <em>not</em> a named export (without using the <code>as</code> keyword)? Explain the mechanism behind both.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>Default export:</strong> The exporting module does not expose a binding name — it just marks <em>something</em> as the default. The importing module therefore has freedom to choose any name for that value.<br><br>
+          <strong>Named export:</strong> The exporting module explicitly binds the value to an identifier (e.g., <code>add</code>). The importing module must reference that specific binding name so JavaScript's module system can resolve it. If you need a different name, you use the <code>as</code> keyword: <code>import { add as sum } from './utils'</code>. Without <code>as</code>, using a different name would result in a ReferenceError because no binding called that name exists in the exporting module.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2>JSX — JavaScript XML</h2>
+  </div>
+
+  <p>JSX is a <strong>syntax extension for JavaScript</strong> that allows you to write HTML-like code directly inside JavaScript files. It is the primary way components are written in React.</p>
+
+  <h3>Key Features</h3>
+  <ul>
+    <li><strong>HTML-like syntax</strong> embedded in JavaScript: <code>const btn = &lt;LogoutButton onClick={handleClick}/&gt;;</code></li>
+    <li><strong>Not valid JavaScript by itself</strong> — it must be <strong>transpiled</strong> by a tool like <strong>Babel</strong> into <code>React.createElement()</code> calls.</li>
+    <li><strong>Expressions</strong> using <code>{}</code>: <code>&lt;h1&gt;Hello, {name}!&lt;/h1&gt;</code></li>
+    <li><strong>Attributes</strong> use camelCase: <code>className</code> instead of <code>class</code>, <code>onClick</code> instead of <code>onclick</code>.</li>
+    <li>Makes component creation clean and readable.</li>
+  </ul>
+
+  <pre><code>// JSX
+&lt;h1&gt;Hello, World!&lt;/h1&gt;
+
+// Compiles to plain JavaScript (Babel output):
+const element = React.createElement('h1', null, 'Hello, World!');</code></pre>
+
+  <h3>Dynamic Values in JSX</h3>
+  <pre><code>const planet = 'Mars';
+const image = '/react.svg';
+const bgColor = 'red';
+
+&lt;h1&gt;Hello, {planet}&lt;/h1&gt;           // Variables
+&lt;img src={image} /&gt;                  // Attributes
+&lt;div style={{ background: bgColor }}&gt;  // Styles (double braces: outer for JSX, inner for object)
+  Content
+&lt;/div&gt;</code></pre>
+
+  <h3>Conditional Rendering in JSX</h3>
+  <pre><code>// Ternary operator
+&lt;div&gt;{useSpanish ? &lt;b&gt;Hola&lt;/b&gt; : "Hello"}&lt;/div&gt;
+
+// Using a variable
+let greeting;
+if (useSpanish) { greeting = &lt;b&gt;Hola&lt;/b&gt;; } else { greeting = "Hello"; }
+&lt;div&gt;{greeting}&lt;/div&gt;</code></pre>
+
+  <h3>Iteration in JSX</h3>
+  <pre><code>// Using .map() — the idiomatic React way
+&lt;ul&gt;
+  {data.map((d) =&gt; &lt;li key={d}&gt;Data Value {d}&lt;/li&gt;)}
+&lt;/ul&gt;
+
+// The key= attribute is critical — it helps React efficiently
+// identify which items have changed during re-renders</code></pre>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 4</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">JSX is "syntactic sugar." What does this mean? Show the JSX code and its equivalent plain JavaScript for rendering a button with a click handler and a label.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          "Syntactic sugar" means JSX is a nicer-looking syntax that compiles to something else — it is not a new language feature, just a more readable way to write the same code.
+          <pre>// JSX
+&lt;button onClick={handleClick} className="btn"&gt;
+  Submit
+&lt;/button&gt;
+
+// Compiled JavaScript (what Babel produces)
+React.createElement(
+  'button',
+  { onClick: handleClick, className: 'btn' },
+  'Submit'
+);</pre>
+          JSX is processed by Babel during the build step and turned into these <code>React.createElement()</code> calls. The browser never sees JSX — it only sees the compiled JavaScript.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Write a JSX expression that renders a list of student names from an array <code>['Alice', 'Bob', 'Charlie']</code>. Explain why the <code>key</code> prop is necessary and what happens if you omit it.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <pre>const students = ['Alice', 'Bob', 'Charlie'];
+
+return (
+  &lt;ul&gt;
+    {students.map((name) =&gt; (
+      &lt;li key={name}&gt;{name}&lt;/li&gt;
+    ))}
+  &lt;/ul&gt;
+);</pre>
+          The <code>key</code> prop is necessary because React uses it to identify which items in a list have changed, been added, or removed during reconciliation. Without unique keys, React cannot determine which component state corresponds to which list item. This leads to:<br>
+          1. Incorrect re-renders (wrong items updated).<br>
+          2. Potential loss of component state.<br>
+          3. React will show a console warning: "Each child in a list should have a unique key prop."<br>
+          Keys must be unique among siblings and stable — ideally a unique ID from your data, not an array index (unless the list never changes order).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2>React Components</h2>
+  </div>
+
+  <p>In React, <strong>everything is a component</strong>. Components are the building blocks of your UI — they are JavaScript functions that return JSX.</p>
+
+  <h3>Functional Components</h3>
+  <p>The modern, preferred way to write components. Just a JavaScript function that returns JSX.</p>
+  <pre><code>function Hello() {
+  return &lt;h1&gt;Hello, World!&lt;/h1&gt;;
+}
+
+// Arrow function syntax (equally valid)
+const Hello = () =&gt; &lt;h1&gt;Hello, World!&lt;/h1&gt;;</code></pre>
+
+  <h3>Component Rules</h3>
+  <ul>
+    <li>Component names <strong>must start with a capital letter</strong> — lowercase is treated as an HTML element.</li>
+    <li>Must return <strong>a single root element</strong> (or wrap in a Fragment <code>&lt;&gt;...&lt;/&gt;</code>).</li>
+    <li>Components are <strong>reusable</strong> — use them like HTML tags: <code>&lt;Hello /&gt;</code>.</li>
+  </ul>
+
+  <h3>Component Hierarchy</h3>
+  <p>A React app is a tree of components. A parent renders children, which can render their own children. For example, a Todo App might look like: <code>App → TodoList → TodoItem</code>.</p>
+
+  <h3>Purity</h3>
+  <p>React encourages <strong>pure components</strong>. A pure function always returns the same output for the same inputs and has no side effects. A pure component renders the same output for the same props and state. Side effects (like fetching data, subscribing to events) should be handled in <code>useEffect</code>, not during rendering.</p>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 5</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">What is the significance of capitalizing React component names? What does React do differently when it encounters a lowercase tag vs. an uppercase tag in JSX?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          When JSX is compiled, React uses the tag name's capitalization to determine what to render:<br><br>
+          <strong>Lowercase</strong> (<code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>): Treated as a standard HTML DOM element. <code>React.createElement('div', ...)</code> is called with a string.<br><br>
+          <strong>Uppercase</strong> (<code>&lt;MyComponent&gt;</code>): Treated as a user-defined React component. <code>React.createElement(MyComponent, ...)</code> is called with the actual function/class reference.<br><br>
+          If you name a component <code>hello</code> (lowercase), React will attempt to render it as an unknown HTML element and throw a warning/error, not call your function.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">What is a "pure component" in React? Why does React encourage purity, and what problems arise from impure render functions?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          A <strong>pure component</strong> is one whose render output depends only on its props and state — given the same props and state, it always produces the same JSX output, and it does not modify any external state or variables during rendering.<br><br>
+          React encourages purity because:<br>
+          1. React may call render multiple times (e.g., during Strict Mode double-invocation).<br>
+          2. Concurrent Mode may pause and resume rendering.<br>
+          3. Pure renders are predictable, testable, and allow performance optimizations like memoization.<br><br>
+          Problems from impure render functions include: inconsistent UI between renders, hard-to-trace bugs, and breaking React's internal optimizations. Side effects belong in <code>useEffect</code>, not in the render body.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2>Project Structure & Setup</h2>
+  </div>
+
+  <h3>Creating a React App</h3>
+  <pre><code>npx create-react-app app-name
+cd app-name
+npm start</code></pre>
+
+  <h3>Project Structure</h3>
+  <ul>
+    <li><strong><code>src/</code></strong> — All your components, styles, and logic lives here.
+      <ul>
+        <li><code>App.js</code> — The main/root component.</li>
+        <li><code>index.js</code> — Entry point; renders the React app into the DOM.</li>
+      </ul>
+    </li>
+    <li><strong><code>public/</code></strong> — Static assets (images, manifest files, <code>index.html</code>).</li>
+    <li><strong><code>package.json</code></strong> — Manages dependencies and npm scripts.</li>
+  </ul>
+
+  <div class="note"><strong>Important:</strong> Everything React renders gets injected inside the <code>root</code> element in <code>public/index.html</code>. The entry point <code>index.js</code> calls <code>ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</code>.</div>
+
+  <h3>Prerequisites</h3>
+  <ul>
+    <li>Install <strong>Node.js</strong> (mandatory) — verify with <code>node -v</code> and <code>npm -v</code>.</li>
+    <li>Visual Studio Code (recommended editor).</li>
+    <li>For an existing project: <code>npm install</code> to install dependencies.</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2>Props</h2>
+  </div>
+
+  <p>Props (short for <strong>properties</strong>) are how you pass data from a <strong>parent component to a child component</strong>. They make components dynamic and reusable.</p>
+
+  <h3>Basic Usage</h3>
+  <pre><code>function Greeting({ name }) {
+  return &lt;h1&gt;Hello, {name}!&lt;/h1&gt;;
+}
+
+function App() {
+  return &lt;Greeting name="John" /&gt;;
+}</code></pre>
+
+  <h3>Key Characteristics of Props</h3>
+  <ul>
+    <li><strong>Read-Only / Immutable</strong>: A child component <em>must never</em> modify its props. Props flow one direction: parent → child.</li>
+    <li><strong>JavaScript Objects</strong>: Under the hood, props are a single object passed to the component function. You access individual properties via dot notation or destructuring.</li>
+    <li><strong>Reusability</strong>: By changing props, the same component renders differently.</li>
+  </ul>
+
+  <h3>Destructuring Props</h3>
+  <pre><code>// Destructure in the function parameter (preferred)
+function UserCard({ name, age, role }) {
+  return &lt;div&gt;{name}, {age}, {role}&lt;/div&gt;;
+}
+
+// Destructure in the function body
+function UserCard(props) {
+  const { name, age, role } = props;
+  return &lt;div&gt;{name}, {age}, {role}&lt;/div&gt;;
+}</code></pre>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 7</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">Props are described as "immutable." What exactly does this mean in React, and what should a child component do instead of modifying props if it needs to update data?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          Immutability of props means the child component must not directly assign to or modify the props object it receives. For example, doing <code>props.name = "newName"</code> inside a child is illegal in React's model.<br><br>
+          This enforces React's <strong>unidirectional data flow</strong> — data flows down from parent to child, never the other way. This makes the app predictable and debuggable.<br><br>
+          If a child needs to update something, the parent should:<br>
+          1. Define a state variable (<code>useState</code>).<br>
+          2. Pass a <strong>callback function</strong> as a prop to the child.<br>
+          3. The child calls that callback, which updates the parent's state, causing a re-render with new props.<br>
+          This pattern is called "lifting state up."
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Write a <code>ProductCard</code> component that accepts <code>name</code>, <code>price</code>, and <code>inStock</code> as props and conditionally renders "In Stock" or "Out of Stock" based on the <code>inStock</code> boolean.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <pre>function ProductCard({ name, price, inStock }) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;Price: ${price}&lt;/p&gt;
+      &lt;p&gt;{inStock ? "✅ In Stock" : "❌ Out of Stock"}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Usage:
+&lt;ProductCard name="Laptop" price={999} inStock={true} /&gt;
+&lt;ProductCard name="Keyboard" price={49} inStock={false} /&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2>React Hooks — useState, useEffect, useRef</h2>
+  </div>
+
+  <p>React Hooks are functions that let <strong>functional components</strong> use React state and lifecycle features. They eliminate the need for class components.</p>
+
+  <h3>useState</h3>
+  <p>Declares a <strong>state variable</strong>. When state changes, React automatically re-renders the component.</p>
+  <pre><code>import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);  // [value, setter]
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increment&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+  <ul>
+    <li><code>useState(initialValue)</code> returns a 2-element array: current value and a setter function.</li>
+    <li>Calling the setter triggers a re-render with the new value.</li>
+    <li><strong>Never mutate state directly</strong> (<code>count = 5</code> won't work) — always use the setter.</li>
+  </ul>
+
+  <h3>useEffect</h3>
+  <p>Handles <strong>side effects</strong> — things that happen outside of rendering, like fetching data, setting up subscriptions, or manually updating the DOM.</p>
+  <pre><code>import { useEffect, useState } from 'react';
+
+useEffect(() => {
+  // Side effect code here
+  console.log("Effect ran");
+
+  return () => {
+    // Cleanup function (optional) — runs before next effect or on unmount
+    console.log("Cleanup");
+  };
+}, [dependency]);  // Dependency array</code></pre>
+
+  <table>
+    <tr><th>Dependency Array</th><th>When Effect Runs</th></tr>
+    <tr><td>Omitted entirely</td><td>After every render</td></tr>
+    <tr><td><code>[]</code> (empty)</td><td>Once, after the initial render (componentDidMount equivalent)</td></tr>
+    <tr><td><code>[a, b]</code></td><td>After initial render, and whenever <code>a</code> or <code>b</code> changes</td></tr>
+  </table>
+
+  <pre><code>// Clock example — runs cleanup on unmount
+useEffect(() => {
+  const interval = setInterval(showDate, 1000);
+
+  return () => {
+    clearInterval(interval);  // Cleanup: stop the interval
+  };
+}, [time]);  // Re-runs when 'time' changes</code></pre>
+
+  <h3>useRef</h3>
+  <p><code>useRef</code> stores a mutable value that <strong>does not trigger a re-render</strong> when changed. The value persists across renders. The actual value lives in <code>ref.current</code>.</p>
+  <pre><code>import { useRef } from 'react';
+
+function Timer() {
+  const intervalRef = useRef(null);
+
+  const start = () => {
+    intervalRef.current = setInterval(() => console.log("tick"), 1000);
+  };
+
+  const stop = () => {
+    clearInterval(intervalRef.current);
+  };
+
+  return &lt;&gt;&lt;button onClick={start}&gt;Start&lt;/button&gt;&lt;button onClick={stop}&gt;Stop&lt;/button&gt;&lt;/&gt;;
+}</code></pre>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Hook</th><th>Purpose</th><th>Triggers Re-render?</th></tr>
+    <tr><td><code>useState</code></td><td>"I want React to re-render when this changes"</td><td>Yes</td></tr>
+    <tr><td><code>useEffect</code></td><td>"Run this after render or when something changes"</td><td>No (it runs after render)</td></tr>
+    <tr><td><code>useRef</code></td><td>"Remember this value without re-rendering"</td><td>No</td></tr>
+  </table>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 8</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">Explain the three different behaviors of <code>useEffect</code> based on what you pass as the dependency array. Write a component that fetches user data from an API URL exactly once when it mounts.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          Three behaviors:<br>
+          1. <strong>No dependency array</strong>: Effect runs after every single render.<br>
+          2. <strong>Empty array <code>[]</code></strong>: Effect runs only once, after the component first mounts (equivalent to <code>componentDidMount</code> in class components).<br>
+          3. <strong>Array with values <code>[a, b]</code></strong>: Effect runs after mount and then again whenever any value in the array changes.<br><br>
+          Component that fetches once on mount:
+          <pre>import { useState, useEffect } from 'react';
+
+function UserProfile({ userId }) {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    fetch(`https://api.example.com/users/${userId}`)
+      .then(res =&gt; res.json())
+      .then(data =&gt; setUser(data))
+      .catch(err =&gt; console.error(err));
+  }, []);  // Empty array — runs once on mount
+
+  if (!user) return &lt;p&gt;Loading...&lt;/p&gt;;
+  return &lt;h1&gt;{user.name}&lt;/h1&gt;;
+}</pre>
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">When would you choose <code>useRef</code> over <code>useState</code>? Give a concrete example where using <code>useState</code> instead of <code>useRef</code> would cause a bug or performance issue.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          Use <code>useRef</code> when you need to store a value that should persist across renders but whose change should <em>not</em> cause a re-render. Common use cases: storing a timer ID, storing the previous value of a prop, or holding a direct reference to a DOM element.<br><br>
+          <strong>Bug scenario with useState:</strong>
+          <pre>// BAD: using useState for a timer ID
+const [timerId, setTimerId] = useState(null);
+
+const startTimer = () => {
+  const id = setInterval(() => console.log("tick"), 500);
+  setTimerId(id);  // This causes a RE-RENDER every time!
+  // The re-render might reset other state or cause unexpected behavior
+};
+
+// GOOD: use useRef — no re-render when timerId changes
+const timerIdRef = useRef(null);
+const startTimer = () => {
+  timerIdRef.current = setInterval(() => console.log("tick"), 500);
+  // No re-render triggered
+};</pre>
+          The issue: calling <code>setTimerId</code> triggers a re-render unnecessarily. Since the timer ID is never displayed in the UI, storing it in state is wasteful and can cause subtle bugs if the re-render disrupts other state.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">What is the purpose of the cleanup function returned from <code>useEffect</code>? What happens if you forget to clean up a <code>setInterval</code> in a component that gets unmounted?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          The cleanup function runs either:<br>
+          - Before the effect runs again (if dependencies changed), or<br>
+          - When the component is removed from the DOM (unmounted).<br><br>
+          If you forget to clean up a <code>setInterval</code>:
+          <pre>useEffect(() => {
+  // BAD — no cleanup
+  const interval = setInterval(() => {
+    setCount(c =&gt; c + 1);
+  }, 1000);
+  // interval never cleared!
+}, []);</pre>
+          After the component unmounts, the interval keeps running. It tries to call <code>setCount</code> on an unmounted component, causing a React warning: "Can't perform a state update on an unmounted component." This is a <strong>memory leak</strong> — the interval persists in memory, consuming resources indefinitely.<br><br>
+          Correct version:
+          <pre>useEffect(() => {
+  const interval = setInterval(() => setCount(c =&gt; c + 1), 1000);
+  return () =&gt; clearInterval(interval);  // Cleanup
+}, []);</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <h2>useContext & Prop Drilling</h2>
+  </div>
+
+  <p><strong>Prop drilling</strong> is the problem that occurs when you need to pass data through multiple layers of components that don't directly need it, just to reach a deeply nested component that does. It makes code messy and hard to maintain.</p>
+
+  <h3>useContext solves this</h3>
+  <p>React Context creates a global state accessible by any component in the tree, without manually passing it through every level.</p>
+
+  <h3>Three Steps to Use Context</h3>
+  <ol>
+    <li><strong>Create</strong> the context using <code>createContext()</code></li>
+    <li><strong>Provide</strong> the value using <code>&lt;Context.Provider value={...}&gt;</code></li>
+    <li><strong>Consume</strong> the value using <code>useContext()</code></li>
+  </ol>
+
+  <pre><code>import React, { createContext, useContext, useState } from 'react';
+
+// Step 1: Create
+const ThemeContext = createContext();
+
+// Step 2: Provide (wraps the component tree)
+function App() {
+  const [theme, setTheme] = useState("dark");
+  return (
+    &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+      &lt;Page /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// Step 3: Consume (anywhere in the tree — no prop drilling!)
+function Button() {
+  const { theme } = useContext(ThemeContext);
+  return &lt;button className={theme}&gt;Click me&lt;/button&gt;;
+}</code></pre>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 9</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">Describe prop drilling. In a component tree of depth 5 (A → B → C → D → E), if E needs a value from A, how many components would need to receive the prop in prop drilling vs. using Context? What are the drawbacks of prop drilling?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>Prop drilling</strong> is when a prop is passed through intermediate components that don't use it, just so it reaches a deeply nested component.<br><br>
+          In the A→B→C→D→E tree:<br>
+          - With prop drilling: A, B, C, D, and E all receive the prop = <strong>5 components</strong>. B, C, and D receive it purely to pass it along — they don't use it.<br>
+          - With Context: Only A (Provider) and E (Consumer) are involved = <strong>2 components</strong>. B, C, D are unaware of the value.<br><br>
+          Drawbacks of prop drilling:<br>
+          1. Code becomes verbose and repetitive.<br>
+          2. Refactoring is hard — renaming a prop requires changes in every intermediate component.<br>
+          3. Intermediate components become unnecessarily coupled to data they don't use.<br>
+          4. Harder to read and maintain at scale.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2>Key Props</h2>
+  </div>
+
+  <p>The <code>key</code> prop is a special React attribute used to <strong>uniquely identify elements in a list</strong>. It is used internally by React during reconciliation to efficiently determine which items changed, were added, or were removed.</p>
+
+  <h3>Rules for Keys</h3>
+  <ul>
+    <li>Must be <strong>unique among siblings</strong> in the same list.</li>
+    <li>Should be <strong>stable</strong> — the same item should have the same key across renders.</li>
+    <li>Prefer a <strong>unique ID from your data</strong> over the array index.</li>
+  </ul>
+
+  <h3>Why Not Use Index as Key?</h3>
+  <p>If the list is dynamic (items are added, removed, or reordered), using the index causes bugs:</p>
+  <ul>
+    <li>Incorrect component re-renders — React may reuse the wrong component instance.</li>
+    <li>Loss of component state — React thinks item 0 is still item 0, even if it changed.</li>
+  </ul>
+  <pre><code>// BAD — don't use index for dynamic lists
+{items.map((item, index) =&gt; &lt;Item key={index} data={item} /&gt;)}
+
+// GOOD — use a unique stable ID
+{items.map((item) =&gt; &lt;Item key={item.id} data={item} /&gt;)}</code></pre>
+
+  <div class="key-insight">Keys are not passed as props to the child component. They are React-internal. If your component needs the ID, pass it as a separate prop: <code>&lt;Item key={item.id} id={item.id} /&gt;</code></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2>Reactstrap & Form Handling</h2>
+  </div>
+
+  <p><strong>Reactstrap</strong> is a React component library for <strong>Bootstrap</strong>. It provides pre-built styled React components (forms, buttons, alerts, etc.) powered by Bootstrap's CSS.</p>
+
+  <h3>Setup</h3>
+  <pre><code>npm install reactstrap bootstrap
+
+// In src/index.js — import Bootstrap CSS globally:
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+// Use components:
+import { Container, Form, Label, Input, Button } from 'reactstrap';</code></pre>
+
+  <h3>Form Handling</h3>
+  <pre><code>import { Form, FormGroup, Label, Input, Button } from 'reactstrap';
+
+function MyForm() {
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault();
+    // handle submission
+  };
+
+  return (
+    &lt;Form onSubmit={handleSubmit}&gt;
+      &lt;FormGroup className="my-custom-form-group"&gt;
+        &lt;Label for="username"&gt;Username&lt;/Label&gt;
+        &lt;Input type="text" id="username" className="my-custom-input" /&gt;
+      &lt;/FormGroup&gt;
+      &lt;Button type="submit"&gt;Submit&lt;/Button&gt;
+    &lt;/Form&gt;
+  );
+}</code></pre>
+
+  <h3>Other Reactstrap Components</h3>
+  <pre><code>&lt;Alert color="success"&gt;Sample Success Alert Text&lt;/Alert&gt;
+&lt;Media tag="a" href="https://..."&gt;Media Link&lt;/Media&gt;</code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <h2>API Support — Fetch & Axios</h2>
+  </div>
+
+  <p>React apps communicate with backend APIs using either the <strong>native Fetch API</strong> or the <strong>Axios library</strong>.</p>
+
+  <h3>Fetch</h3>
+  <p>Built into modern browsers. Returns a Promise that resolves to a Response object. You must call <code>.json()</code> to extract the body.</p>
+  <pre><code>fetch('https://api.example.com/users/1')
+  .then(response =&gt; response.json())   // Parse JSON body
+  .then(data =&gt; console.log(data))
+  .catch(error =&gt; console.error(error));</code></pre>
+
+  <h3>Axios</h3>
+  <p>A popular promise-based HTTP client. More feature-rich than Fetch — supports interceptors, automatic JSON parsing, request cancellation, and better error handling.</p>
+  <pre><code>import axios from 'axios';
+
+axios.get('https://api.example.com/users/1')
+  .then(response =&gt; console.log(response.data))  // .data, not .json()
+  .catch(error =&gt; console.error(error));</code></pre>
+
+  <table>
+    <tr><th>Feature</th><th>Fetch</th><th>Axios</th></tr>
+    <tr><td>Built-in</td><td>Yes (browser native)</td><td>No (npm install axios)</td></tr>
+    <tr><td>JSON parsing</td><td>Manual (<code>.json()</code>)</td><td>Automatic (<code>response.data</code>)</td></tr>
+    <tr><td>Error handling</td><td>Only network errors are rejected; HTTP 404/500 still resolve</td><td>HTTP errors (4xx, 5xx) throw automatically</td></tr>
+    <tr><td>Interceptors</td><td>Not built-in</td><td>Supported</td></tr>
+    <tr><td>Request cancellation</td><td>AbortController</td><td>Built-in</td></tr>
+  </table>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 12</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">What is a key behavioral difference between Fetch and Axios when a server returns a 404 or 500 HTTP response? Show code that demonstrates this difference and how you would handle it correctly with Fetch.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>Key difference:</strong> Axios automatically rejects the promise for any HTTP error status (4xx, 5xx). Fetch only rejects for network failures — it considers any HTTP response, including 404 or 500, as a <em>successful fetch</em>. You must manually check <code>response.ok</code>.<br><br>
+          <pre>// Fetch — WRONG (404 won't be caught by .catch)
+fetch('/api/nonexistent')
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data))  // Still runs on 404!
+  .catch(err =&gt; console.error(err)); // Never triggered for 404
+
+// Fetch — CORRECT
+fetch('/api/nonexistent')
+  .then(res =&gt; {
+    if (!res.ok) {
+      throw new Error(`HTTP error! Status: ${res.status}`);
+    }
+    return res.json();
+  })
+  .then(data =&gt; console.log(data))
+  .catch(err =&gt; console.error(err));  // Now catches 404/500 too</pre>
+          With Axios, no manual check is needed — it handles this automatically.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <h2>RESTful API</h2>
+  </div>
+
+  <p><strong>REST</strong> (Representational State Transfer) is an <strong>architectural style</strong> for designing networked applications. A <strong>RESTful API</strong> is a server-side API built on REST principles.</p>
+
+  <h3>Core REST Principles</h3>
+  <ul>
+    <li><strong>Client-Server Architecture</strong> — separation of concerns between UI and data storage.</li>
+    <li><strong>Stateless Design</strong> — the server does not store client session state. Each request must contain all information needed.</li>
+    <li><strong>Standard HTTP Methods</strong> for CRUD: <code>GET</code> (Read), <code>POST</code> (Create), <code>PUT</code> (Update), <code>DELETE</code> (Delete).</li>
+    <li><strong>Resource-Based</strong> — resources (users, products, orders) are identified by URIs: <code>/users/123</code>.</li>
+    <li><strong>Cacheability</strong> — responses should indicate whether they can be cached.</li>
+    <li><strong>Layered System</strong> — client doesn't need to know if it's talking to an origin server or intermediary.</li>
+    <li><strong>Data Format</strong> — typically JSON or XML.</li>
+  </ul>
+
+  <h3>Example</h3>
+  <pre><code>// Request:
+GET /api/v1/books/1
+
+// Response:
+{
+  "id": 1,
+  "title": "RESTful Design",
+  "author": "John Doe"
+}</code></pre>
+
+  <h3>HTTP Response Codes</h3>
+  <ul>
+    <li><strong>2xx</strong> — Success: 200 OK, 201 Created, 204 No Content</li>
+    <li><strong>4xx</strong> — Client error: 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found</li>
+    <li><strong>5xx</strong> — Server error: 500 Internal Server Error</li>
+  </ul>
+
+  <h3>Best Practices</h3>
+  <ul>
+    <li>Use proper HTTP status codes.</li>
+    <li>Keep it stateless — no session storage on the server.</li>
+    <li>Use pagination for large datasets.</li>
+    <li>Secure with HTTPS, authentication, and input validation.</li>
+    <li>Provide clear error messages.</li>
+  </ul>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 13</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">What does "stateless" mean in the context of a RESTful API? What are the benefits and any trade-offs of statelessness?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>Stateless</strong> means the server does not store any information about previous client requests. Every HTTP request from a client must contain all the information the server needs to process it (credentials, context, data — everything).<br><br>
+          <strong>Benefits:</strong><br>
+          1. <strong>Scalability</strong> — any server instance can handle any request since no session state is stored on a specific server. Makes horizontal scaling trivial.<br>
+          2. <strong>Visibility</strong> — each request is self-describing, making monitoring and debugging easier.<br>
+          3. <strong>Reliability</strong> — easier to recover from server crashes since no state needs to be recovered.<br><br>
+          <strong>Trade-offs:</strong><br>
+          1. Larger requests — authentication tokens (e.g., JWT) must be sent with every request, increasing payload size.<br>
+          2. Cannot rely on server-side session for some behaviors (e.g., shopping cart must live in the database or client, not server memory).
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Design the REST API endpoints for a library management system. Define URIs and HTTP methods for: listing all books, getting a specific book, adding a new book, updating a book's details, and deleting a book.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <pre>GET    /api/v1/books          → List all books (with pagination: ?page=1&limit=20)
+GET    /api/v1/books/:id       → Get a specific book by ID
+POST   /api/v1/books           → Add a new book (body: { title, author, isbn })
+PUT    /api/v1/books/:id       → Replace/update a book's full record
+PATCH  /api/v1/books/:id       → Partially update a book (e.g., just the title)
+DELETE /api/v1/books/:id       → Delete a book</pre>
+          Response codes:<br>
+          - GET list → 200 OK<br>
+          - POST create → 201 Created, with Location header pointing to new resource<br>
+          - DELETE → 204 No Content (success, no body)<br>
+          - Not found → 404 Not Found<br>
+          - Invalid data → 400 Bad Request with error message
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <h2>React Router</h2>
+  </div>
+
+  <p>React Router is a library that enables <strong>client-side routing</strong> in React Single-Page Applications (SPAs). It maps URL paths to components without a full page reload.</p>
+
+  <h3>Installation</h3>
+  <pre><code>npm install react-router-dom@6</code></pre>
+
+  <h3>Core Components</h3>
+  <table>
+    <tr><th>Component</th><th>Role</th></tr>
+    <tr><td><code>&lt;BrowserRouter&gt;</code></td><td>Main wrapper; uses HTML5 History API for clean URLs</td></tr>
+    <tr><td><code>&lt;HashRouter&gt;</code></td><td>Uses hash portion of URL (<code>#/about</code>)</td></tr>
+    <tr><td><code>&lt;Routes&gt;</code></td><td>Container for all route definitions</td></tr>
+    <tr><td><code>&lt;Route&gt;</code></td><td>Maps a path to a component</td></tr>
+    <tr><td><code>&lt;Link&gt;</code></td><td>Navigation link (like <code>&lt;a&gt;</code> but no full reload)</td></tr>
+    <tr><td><code>&lt;NavLink&gt;</code></td><td>Like Link, but adds active styling when URL matches</td></tr>
+    <tr><td><code>&lt;Outlet&gt;</code></td><td>Renders nested child routes inside a parent layout</td></tr>
+  </table>
+
+  <pre><code>import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;nav&gt;
+        &lt;Link to="/"&gt;Home&lt;/Link&gt;
+        &lt;Link to="/about"&gt;About&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;  {/* Error route */}
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+
+  <h3>Dynamic Routes</h3>
+  <pre><code>// Define dynamic segment with :param
+&lt;Route path="/users/:userId" element={&lt;UserProfile /&gt;} /&gt;
+
+// Access the parameter with useParams
+import { useParams } from 'react-router-dom';
+
+function UserProfile() {
+  const { userId } = useParams();
+  return &lt;div&gt;User ID: {userId}&lt;/div&gt;;
+}</code></pre>
+
+  <h3>Programmatic Navigation — useNavigate</h3>
+  <pre><code>import { useNavigate } from 'react-router-dom';
+
+function LoginForm() {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    // ... login logic
+    navigate('/dashboard');  // Navigate programmatically
+    navigate(-1);            // Go back one step in history
+  };
+}</code></pre>
+
+  <h3>Nested Routes & Outlet</h3>
+  <pre><code>// Parent route with shared layout
+&lt;Route path="/dashboard" element={&lt;DashboardLayout /&gt;}&gt;
+  &lt;Route path="profile" element={&lt;Profile /&gt;} /&gt;
+  &lt;Route path="settings" element={&lt;Settings /&gt;} /&gt;
+&lt;/Route&gt;
+
+// DashboardLayout.js — Outlet renders whichever child matches
+function DashboardLayout() {
+  return (
+    &lt;div&gt;
+      &lt;Sidebar /&gt;
+      &lt;Outlet /&gt;  {/* Profile or Settings renders here */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 14</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">What is the difference between <code>&lt;Link&gt;</code> and a regular HTML <code>&lt;a&gt;</code> tag in a React SPA? What happens under the hood with each?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong><code>&lt;a href="..."&gt;</code></strong>: Causes a full browser navigation — the browser sends a new HTTP request to the server, downloads the full HTML/CSS/JS bundle, and re-initializes the entire React app. All React state is lost. This defeats the purpose of a Single-Page Application.<br><br>
+          <strong><code>&lt;Link to="..."&gt;</code></strong>: Intercepts the click event, prevents the browser's default navigation, and uses the HTML5 History API (<code>history.pushState()</code>) to update the URL without a server request. React Router then matches the new URL to a Route and renders the appropriate component. The rest of the app state is preserved.<br><br>
+          In short: <code>&lt;Link&gt;</code> enables true client-side routing — URL changes, component swaps, no full page load.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Explain the purpose of <code>&lt;Outlet&gt;</code> in React Router v6. Write a layout component called <code>AdminLayout</code> that shows a sidebar and renders nested routes.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <code>&lt;Outlet /&gt;</code> is a placeholder component that tells React Router where to render the matching child route's component inside a parent layout. It allows shared layouts (navigation bars, sidebars, footers) to persist across multiple sub-routes without re-mounting.<br>
+          <pre>// Route configuration
+&lt;Route path="/admin" element={&lt;AdminLayout /&gt;}&gt;
+  &lt;Route path="users" element={&lt;UserList /&gt;} /&gt;
+  &lt;Route path="reports" element={&lt;Reports /&gt;} /&gt;
+&lt;/Route&gt;
+
+// AdminLayout.js
+import { Outlet, Link } from 'react-router-dom';
+
+function AdminLayout() {
+  return (
+    &lt;div style={{ display: 'flex' }}&gt;
+      &lt;aside&gt;
+        &lt;h2&gt;Admin Panel&lt;/h2&gt;
+        &lt;Link to="/admin/users"&gt;Users&lt;/Link&gt;
+        &lt;Link to="/admin/reports"&gt;Reports&lt;/Link&gt;
+      &lt;/aside&gt;
+      &lt;main&gt;
+        &lt;Outlet /&gt;  {/* UserList or Reports renders here */}
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+          Navigating to <code>/admin/users</code> renders AdminLayout with UserList inside the Outlet. The sidebar stays mounted.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <h2>Testing with Jest</h2>
+  </div>
+
+  <p><strong>Jest</strong> is a JavaScript testing framework. It is particularly popular for React apps because it integrates with create-react-app by default. Unit testing validates that individual functions behave as expected in isolation.</p>
+
+  <h3>Setup</h3>
+  <pre><code>npm install --save-dev jest
+// Create test files: name.test.js or inside __tests__/ folder</code></pre>
+
+  <h3>Test Structure</h3>
+  <pre><code>describe("Sum Output", () =&gt; {
+  test("adds 1 + 2 to equal 3", () =&gt; {
+    expect(sum(1, 2)).toBe(3);
+  });
+  test("adds 1 + 5 to equal 6", () =&gt; {
+    expect(sum(1, 5)).toBe(6);
+  });
+});</code></pre>
+
+  <ul>
+    <li><code>describe()</code> — Groups related tests. Takes a description string and a callback.</li>
+    <li><code>test()</code> or <code>it()</code> — Defines a single test case. Takes a description and a callback.</li>
+    <li><code>expect(value)</code> — Wraps the value being tested.</li>
+    <li><strong>Matcher</strong> — Chained to expect to define expected behavior (e.g., <code>.toBe(3)</code>).</li>
+  </ul>
+
+  <h3>Jest Matchers</h3>
+  <table>
+    <tr><th>Matcher</th><th>Tests For</th></tr>
+    <tr><td><code>.toBe(value)</code></td><td>Strict equality (<code>===</code>)</td></tr>
+    <tr><td><code>.toEqual(obj)</code></td><td>Deep equality (for objects/arrays)</td></tr>
+    <tr><td><code>.toBeNull()</code></td><td>Value is null</td></tr>
+    <tr><td><code>.toBeUndefined()</code></td><td>Value is undefined</td></tr>
+    <tr><td><code>.toBeDefined()</code></td><td>Opposite of toBeUndefined</td></tr>
+    <tr><td><code>.toBeTruthy()</code></td><td>Truthy in a boolean context</td></tr>
+    <tr><td><code>.toBeFalsy()</code></td><td>Falsy in a boolean context</td></tr>
+    <tr><td><code>.toBeGreaterThan(n)</code></td><td>Greater than n</td></tr>
+    <tr><td><code>.toBeLessThan(n)</code></td><td>Less than n</td></tr>
+    <tr><td><code>.toMatch(/regex/)</code></td><td>String matches regex</td></tr>
+    <tr><td><code>.toContain(item)</code></td><td>Array contains item</td></tr>
+  </table>
+
+  <h3>Running Tests</h3>
+  <pre><code>npm test
+
+// Output:
+// PASS src/test_cases/sum.test.js
+//   Sum Output
+//     ✓ adds 1 + 2 to equal 3 (1 ms)
+//     ✓ adds 1 + 5 to equal 6</code></pre>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 15</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">Write Jest tests for a function <code>validateEmail(email)</code> that returns <code>true</code> for valid email addresses and <code>false</code> for invalid ones. Include at least 4 test cases that cover different scenarios (valid address, missing @, missing domain, empty string).</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <pre>// validateEmail.js
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+module.exports = validateEmail;
+
+// validateEmail.test.js
+const validateEmail = require('./validateEmail');
+
+describe("Email Validation", () =&gt; {
+  test("returns true for a valid email", () =&gt; {
+    expect(validateEmail("user@example.com")).toBeTruthy();
+  });
+
+  test("returns false for missing @ symbol", () =&gt; {
+    expect(validateEmail("userexample.com")).toBeFalsy();
+  });
+
+  test("returns false for missing domain", () =&gt; {
+    expect(validateEmail("user@")).toBeFalsy();
+  });
+
+  test("returns false for empty string", () =&gt; {
+    expect(validateEmail("")).toBeFalsy();
+  });
+
+  test("returns false for missing top-level domain", () =&gt; {
+    expect(validateEmail("user@example")).toBeFalsy();
+  });
+});</pre>
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Explain the difference between <code>.toBe()</code> and <code>.toEqual()</code> in Jest. Give an example where one passes and the other fails for the same data.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong><code>.toBe()</code></strong> uses <code>Object.is()</code> — essentially strict reference equality (<code>===</code>). Two objects with the same content are <em>not</em> the same object reference, so <code>.toBe()</code> fails.<br><br>
+          <strong><code>.toEqual()</code></strong> performs a deep recursive equality check — it compares the structure and values of objects/arrays, not their references.<br><br>
+          <pre>const obj = { name: "Alice" };
+
+// FAILS — different object references
+expect({ name: "Alice" }).toBe({ name: "Alice" });
+
+// PASSES — same content (deep equality)
+expect({ name: "Alice" }).toEqual({ name: "Alice" });
+
+// For primitives, they behave the same:
+expect(5).toBe(5);        // PASSES
+expect(5).toEqual(5);     // PASSES</pre>
+          Rule of thumb: use <code>.toBe()</code> for primitives (numbers, strings, booleans), and <code>.toEqual()</code> for objects and arrays.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s16">
+  <div class="section-header">
+    <div class="section-num">16</div>
+    <h2>React Animation Libraries</h2>
+  </div>
+
+  <p>Animation improves UX by making transitions feel natural and drawing user attention. React has several animation libraries. The four covered in this module are:</p>
+
+  <h3>1. Framer Motion (Motion)</h3>
+  <p>The most popular React animation library. Uses a <strong>hybrid engine</strong> with hardware-accelerated animations. Supports CSS variables, gestures, scroll, layout, and exit animations.</p>
+  <pre><code>npm install motion
+import { motion } from "motion/react"
+
+// Basic animation
+&lt;motion.div animate={{ scale: 2 }} transition={{ duration: 2 }} /&gt;
+
+// Enter animation
+&lt;motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} /&gt;
+
+// Gestures
+&lt;motion.button
+  whileHover={{ scale: 1.1 }}
+  whileTap={{ scale: 0.95 }}
+/&gt;
+
+// Scroll-triggered
+&lt;motion.div
+  initial={{ opacity: 0 }}
+  whileInView={{ opacity: 1 }}
+/&gt;
+
+// Exit animation (requires AnimatePresence wrapper)
+import { AnimatePresence } from "motion/react"
+
+&lt;AnimatePresence&gt;
+  {show &amp;&amp; &lt;motion.div key="box" exit={{ opacity: 0 }} /&gt;}
+&lt;/AnimatePresence&gt;</code></pre>
+
+  <h3>2. React Spring</h3>
+  <p>A <strong>spring-physics-based</strong> animation library. Animations feel physically natural because they are driven by spring tension and friction, not pre-set durations. Cross-platform (web + native).</p>
+  <pre><code>npm install @react-spring/web
+import { useSpring, animated } from '@react-spring/web'
+
+// Basic animation from x=0 to x=100
+const springs = useSpring({
+  from: { x: 0 },
+  to: { x: 100 },
+});
+
+return &lt;animated.div style={{ ...springs }} /&gt;;
+
+// React to events
+const [springs, api] = useSpring(() =&gt; ({ from: { x: 0 } }));
+
+const handleClick = () =&gt; {
+  api.start({ from: { x: 0 }, to: { x: 200 } });
+};</code></pre>
+
+  <h3>3. React Move</h3>
+  <p>Designed for <strong>data-driven animations</strong> using D3.js's animation engine. Best for animating SVG and data visualizations. Exports two components: <code>NodeGroup</code> (for arrays of items) and <code>Animate</code> (for single items). Supports animation lifecycle events: <em>start, interrupt, end</em>.</p>
+  <pre><code>npm install react-move
+import { NodeGroup } from 'react-move'
+
+// start: initial state
+// enter: animate in
+// update: animate on data change
+// leave: animate out</code></pre>
+
+  <h3>4. Remotion</h3>
+  <p>For creating <strong>programmatic videos</strong> using React. (Mentioned in the module.)</p>
+
+  <h3>React Move vs React Motion Comparison</h3>
+  <table>
+    <tr><th></th><th>React Move</th><th>React Motion</th></tr>
+    <tr><td>Animation definition</td><td>Duration, delays, ease functions</td><td>Spring configurations</td></tr>
+    <tr><td>Value types</td><td>Numbers, colors, SVG paths, transforms</td><td>Numbers only (extra work for colors/paths)</td></tr>
+    <tr><td>Lifecycle</td><td>enter/update/leave with per-key timing</td><td>Style-based spring config</td></tr>
+  </table>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 16</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">What is the fundamental difference between spring-physics animations (React Spring) and duration-based animations (Framer Motion's <code>transition: { duration }</code>)? When would you prefer one over the other?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>Duration-based animations</strong> complete in a fixed amount of time regardless of the starting position or velocity. They follow a predefined easing curve (ease-in, ease-out, etc.) and feel controlled and deliberate. Good for UI transitions where timing precision matters (e.g., a modal sliding in over exactly 300ms).<br><br>
+          <strong>Spring-physics animations</strong> simulate real physical springs — they have <em>tension</em> (how stiff the spring is) and <em>friction</em> (how quickly it slows down). They don't have a fixed duration; they naturally overshoot and oscillate before settling. They feel organic and alive. They also handle interruption well — if you change the target mid-animation, the spring picks up from its current velocity smoothly.<br><br>
+          <strong>Use duration-based when:</strong> You need precise timing (synchronized with audio, specific delays, step-by-step tutorials).<br>
+          <strong>Use spring-based when:</strong> You want natural, fluid interactions that feel physically believable (drag-and-release, interactive cards, gesture responses).
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">Explain the purpose of <code>&lt;AnimatePresence&gt;</code> in Framer Motion. Why is exit animation impossible without it, and what problem does it solve at the DOM level?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          When React removes a component from the render tree (e.g., because a condition becomes false), it is <strong>immediately unmounted</strong> from the DOM — there is no opportunity for an animation to play first.<br><br>
+          <code>&lt;AnimatePresence&gt;</code> solves this by wrapping motion components and <strong>delaying their unmounting</strong>. When a component inside AnimatePresence would be removed, Framer Motion instead:<br>
+          1. Keeps the component mounted.<br>
+          2. Plays the <code>exit</code> animation defined on the motion component.<br>
+          3. Only removes the component from the DOM after the exit animation completes.<br><br>
+          Without <code>&lt;AnimatePresence&gt;</code>, the element disappears instantly when React unmounts it — before the exit animation has any chance to play. The <code>key</code> prop on the child is also required so AnimatePresence can track which item is entering/leaving.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="s17">
+  <div class="section-header">
+    <div class="section-num">17</div>
+    <h2>Redux & Redux Toolkit</h2>
+  </div>
+
+  <p><strong>Redux</strong> is a JavaScript library for <strong>predictable and maintainable global state management</strong>. It maintains a single, centralized store for the entire app's state. <strong>Redux Toolkit (RTK)</strong> is the official, recommended way to write Redux — it simplifies the API and bakes in best practices.</p>
+
+  <h3>Why Redux?</h3>
+  <ul>
+    <li>When multiple components need to share and update the same state.</li>
+    <li>When state management becomes complex with useContext alone.</li>
+    <li>Provides a structured, debuggable, and maintainable codebase.</li>
+    <li>Time-travel debugging — you can replay every action that led to the current state.</li>
+  </ul>
+
+  <h3>Core Redux Concepts</h3>
+  <table>
+    <tr><th>Concept</th><th>Description</th></tr>
+    <tr><td><strong>Store</strong></td><td>The single JS object holding the entire app state. Created once.</td></tr>
+    <tr><td><strong>Action</strong></td><td>A plain JS object describing "what happened": <code>{ type: 'INCREMENT', payload: 1 }</code></td></tr>
+    <tr><td><strong>Reducer</strong></td><td>A pure function: <code>(state, action) → newState</code>. Calculates new state from old state + action.</td></tr>
+    <tr><td><strong>Dispatch</strong></td><td>The only way to trigger a state change: <code>store.dispatch(action)</code></td></tr>
+    <tr><td><strong>Selector</strong></td><td>A function that extracts a specific piece of state from the store.</td></tr>
+  </table>
+
+  <h3>Redux Data Flow</h3>
+  <p>UI event → dispatch(action) → Reducer computes new state → Store updates → UI re-renders with new data.</p>
+  <div class="key-insight"><strong>Golden Rule:</strong> Never directly modify the state in the Redux store. The only way to change state is to dispatch an action. The store runs the reducer and the reducer returns a <em>new</em> state object.</div>
+
+  <h3>Redux Toolkit Usage</h3>
+  <pre><code>npm install redux @reduxjs/toolkit react-redux
+
+// store.js — create the store
+import { configureStore, createSlice } from '@reduxjs/toolkit';
+
+const counterSlice = createSlice({
+  name: 'counter',
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) =&gt; { state.value += 1; },
+    decrement: (state) =&gt; { state.value -= 1; },
+    incrementByAmount: (state, action) =&gt; { state.value += action.payload; }
+  }
+});
+
+export const { increment, decrement, incrementByAmount } = counterSlice.actions;
+
+export const store = configureStore({
+  reducer: { counter: counterSlice.reducer }
+});
+
+// App.js — wrap app in Provider
+import { Provider } from 'react-redux';
+&lt;Provider store={store}&gt;&lt;App /&gt;&lt;/Provider&gt;
+
+// Counter.js — use in component
+import { useSelector, useDispatch } from 'react-redux';
+import { increment } from './store';
+
+function Counter() {
+  const count = useSelector((state) =&gt; state.counter.value);
+  const dispatch = useDispatch();
+  return (
+    &lt;div&gt;
+      {count}
+      &lt;button onClick={() =&gt; dispatch(increment())}&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+  <div class="exam-block">
+    <div class="exam-header">Exam Questions — Topic 17</div>
+    <div class="questions">
+      <div class="question">
+        <div class="q">Explain the complete Redux data flow in detail. Trace what happens from a user clicking a button to the UI updating with new state.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          Step-by-step Redux data flow:<br><br>
+          1. <strong>User interaction</strong>: User clicks a button in a React component.<br>
+          2. <strong>Dispatch</strong>: The event handler calls <code>dispatch(increment())</code>, sending an action object <code>{ type: 'counter/increment' }</code> to the Redux store.<br>
+          3. <strong>Reducer</strong>: The store passes the current state and the action to the root reducer. The reducer is a pure function — it does not mutate state directly. It returns a brand-new state object reflecting the change.<br>
+          4. <strong>Store update</strong>: The Redux store replaces its state with the new state returned by the reducer.<br>
+          5. <strong>Notify subscribers</strong>: The store notifies all subscribed components that state has changed.<br>
+          6. <strong>Re-render</strong>: Components using <code>useSelector</code> that selected the changed part of state re-render automatically with the new data.<br><br>
+          The UI never directly modifies state — it only dispatches actions. This one-directional flow makes the app predictable and easy to debug.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">When should you use Redux vs. useContext + useState? Describe a scenario where useContext is sufficient and one where Redux is the better choice.</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          <strong>useContext is sufficient when:</strong><br>
+          - You have relatively simple global data that doesn't change often (e.g., current theme: dark/light, logged-in user's name, language preference).<br>
+          - The update logic is simple — no complex reducers needed.<br>
+          - You don't need time-travel debugging, middleware, or predictable action logs.<br>
+          Example: A <code>ThemeContext</code> that toggles between light and dark mode across the app.<br><br>
+          <strong>Redux is the better choice when:</strong><br>
+          - Multiple unrelated components need to read <em>and</em> write to the same state.<br>
+          - State updates are complex with many possible actions and reducers.<br>
+          - You need middleware (e.g., Redux Thunk for async operations).<br>
+          - You want DevTools for debugging state transitions over time.<br>
+          - The app has large, normalized data (e.g., a list of 1000 products that multiple views filter, sort, and update).<br>
+          Example: A shopping cart where products can be added/removed from a product listing page, updated from a cart sidebar, and checked out from a checkout page — all updating the same state.
+        </div>
+      </div>
+      <div class="question">
+        <div class="q">What is the role of a reducer in Redux? Why must reducers be pure functions? What would go wrong if a reducer had side effects?</div>
+        <button class="toggle-btn" onclick="toggle(this)">Show Answer</button>
+        <div class="answer">
+          A <strong>reducer</strong> is a pure function with the signature <code>(currentState, action) → newState</code>. It takes the current state and a dispatched action, and returns the next state. It is the only place where state transitions are defined.<br><br>
+          <strong>Why pure functions are required:</strong><br>
+          1. <strong>Predictability</strong>: Same state + same action always → same output. This makes testing trivial and behavior deterministic.<br>
+          2. <strong>Time-travel debugging</strong>: Redux DevTools can replay past actions only if each reducer call produces the same result consistently. Impurity breaks replay.<br>
+          3. <strong>React rendering</strong>: Redux checks if state changed using shallow reference equality. If you mutate the existing state object instead of returning a new one, Redux won't detect the change, and connected components won't re-render.<br><br>
+          <strong>What goes wrong with side effects in reducers:</strong><br>
+          - API calls inside a reducer would fire on every state comparison or replay — unpredictable and repeated network requests.<br>
+          - Writing to external storage (localStorage, databases) during state transitions breaks reproducibility.<br>
+          - Side effects belong in <strong>Redux Thunk</strong> (middleware) or <strong>Redux Saga</strong>, not in reducers.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  MIT Manipal · Front-End Development with React (L7–L16) · Study Guide
+</footer>
+
+<script>
+  function toggle(btn) {
+    const answer = btn.nextElementSibling;
+    if (answer.style.display === 'block') {
+      answer.style.display = 'none';
+      btn.textContent = 'Show Answer';
+    } else {
+      answer.style.display = 'block';
+      btn.textContent = 'Hide Answer';
+    }
+  }
+</script>
+</body>
+</html>
